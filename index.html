@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>グリちゃん's Study!</title>
+<script src="fbshim.js"></script><title>グリちゃん's Study!</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
@@ -962,7 +962,7 @@ function gardenView() {
   <div class="sect" style="margin-top:12px"><h2 class="label">Shop</h2><span class="meta">Earn coins by studying</span></div>
   <div class="filters gcats" role="tablist">${GCATS.map(([k, n, j]) => `<button class="pill" role="tab" data-a="gcat" data-v="${k}" aria-pressed="${U.cat === k}">${n}</button>`).join('')}</div>
   <div class="gshop">${GCAT[U.cat].map(itemCard).join('')}</div>${musicPanel}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Put something away and you get its coins back.</p><p class="note" style="margin-top:6px;opacity:.6">Build v18</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Put something away and you get its coins back.</p><p class="note" style="margin-top:6px;opacity:.6">Build v18${window.FBAuth ? ' · web' : ''}</p>`;
 }
 function homeGardenCard() {
   return `<button class="gcard" data-a="tab" data-v="garden" aria-label="Open your garden"><div class="gmini">${stageHTML(S.g, { mini: true })}</div>
@@ -2011,10 +2011,17 @@ function stickersView() {
     <p class="note" style="margin-top:14px">Coins come from reviews (1 each), correct quiz answers (2 each), cards you know well (5 each) and reading questions you get right (4 each, once per passage).</p>`;
 }
 function syncExplain() {
-  return { local: 'Progress is saved in this browser only. Sign in to Claude on both devices and open this page there to share progress between your phone and computer.',
+  return { local: window.FBAuth ? 'Progress is saved in this browser only. Sign in with Google below to share it between your phone and computer.' : 'Progress is saved in this browser only. Sign in to Claude on both devices and open this page there to share progress between your phone and computer.',
     syncing: 'Syncing with your account…', synced: 'Progress syncs between every device where you open this page while signed in to the same account.',
     slow: 'Your account could not be reached yet. Progress is still saved on this device and will sync when the connection returns.',
     error: 'The last sync failed. Progress is saved on this device, and syncing will try again after your next review.' }[syncState];
+}
+function fbAuthHTML() {
+  const A = window.FBAuth; if (!A) return '';
+  const u = A.user();
+  if (!A.ready) return '<p class="note">Checking sign-in…</p>';
+  return u ? `<div class="field"><label>Signed in<small>${esc(u.email || u.name)}</small></label><button class="btn" data-a="fbout">Sign out</button></div>`
+    : `<div class="field"><label>Sync across devices<small>Use the same Google account on each device.</small></label><button class="btn primary" data-a="fbin">Sign in with Google</button></div>${A.error ? `<p class="note" role="alert">${esc(A.error)}</p>` : ''}`;
 }
 function settingsView() {
   const s = S.settings, opt = (v, cur, label) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${label}</option>`;
@@ -2030,7 +2037,7 @@ function settingsView() {
     <div class="field"><label for="mtr">Track<small>Buy more in the Garden shop</small></label><select id="mtr">${TRACKS.filter(t => S.g.own[t.id]).map(t => `<option value="${t.id}" ${S.g.tr === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></div>
     <div class="field"><label for="gvol">Volume</label><input id="gvol" type="range" min="0" max="100" value="${Math.round(Music.vol * 100)}" style="width:55%"></div>
     <div class="field"><label id="hpl">Vibration<small>A tiny buzz on answers (works on most Android phones)</small></label><button class="switch" role="switch" aria-labelledby="hpl" aria-checked="${s.haptics !== false}" data-a="haptics"></button></div></div>
-    <details class="panel"><summary>Sync and backup</summary><p class="note">${esc(syncExplain())}</p>
+    <details class="panel"${window.FBAuth ? ' open' : ''}><summary>Sync and backup</summary>${fbAuthHTML()}<p class="note">${esc(syncExplain())}</p>
       <p class="note" style="margin-top:10px">Copy your progress as text, or paste text from another device and press Import. Imported progress is merged with what is here.</p>
       <textarea id="xfer" spellcheck="false" aria-label="Progress backup text">${esc(ui.exportText)}</textarea>
       <div class="btns"><button class="btn" data-a="export">Export</button><button class="btn" data-a="import">Import</button></div><p class="note" id="xmsg"></p></details>
@@ -2080,6 +2087,8 @@ document.addEventListener('click', e => {
   if (a === 'garr') { ui.g.arr = !ui.g.arr; ui.g.sel = null; if (ui.g.arr) gSayB('arrange'); render(); return; }
   if (a === 'bchat') { gSayB('chat'); const b = $('.gtop .bubble'); if (b) { b.outerHTML = bubble(ui.g.greet, 'g' + ui.g.gk); typeBubbles(); } return; }
   if (a === 'bsay') { if (el.classList.contains('typing')) el.dataset.skip = '1'; else el.classList.toggle('sen'); return; }
+  if (a === 'fbin') { window.FBAuth.signIn(); return; }
+  if (a === 'fbout') { window.FBAuth.signOut(); return; }
   if (a === 'bvoice') { Bau.on = !Bau.on; Bau.save(); if (Bau.on) { Bau.unlock(); setTimeout(() => ['わ','ん'].forEach((c, i) => setTimeout(() => Bau.blip(c), i * 110)), 60); } render(); return; }
   if (a === 'ben') { Bau.en = !Bau.en; Bau.save(); render(); return; }
   if (a === 'gput') { const i = S.g.p.findIndex(q => q[3] === ui.g.sel); if (i >= 0) { S.g.spent = Math.max(0, S.g.spent - GALL[S.g.p[i][0]].p); S.g.p.splice(i, 1); ui.g.sel = null; gSave(); render(); } return; }
@@ -2283,6 +2292,10 @@ async function boot() {
   }
   for (const c of DATA) { BY[c.id] = c; (DECK_IDS[deckKeyOf(c)] ||= []).push(c.id); }
   render(); initSync();
+  if (window.FBAuth) window.FBAuth.onChange(() => {
+    if (window.FBAuth.user()) { initSync(); } else if (dbDoc) { location.reload(); return; }
+    if (ui.view === 'settings') render();
+  });
 }
 boot();
 })();
