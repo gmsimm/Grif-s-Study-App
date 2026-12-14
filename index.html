@@ -2020,7 +2020,7 @@ function fbAuthHTML() {
   const A = window.FBAuth; if (!A) return '';
   const u = A.user();
   if (!A.ready) return '<p class="note">Checking sign-in…</p>';
-  return u ? `<div class="field"><label>Signed in<small>${esc(u.email || u.name)}</small></label><button class="btn" data-a="fbout">Sign out</button></div>`
+  return u ? `<div class="field"><label>Signed in<small>${esc(u.email || u.name)}</small></label><button class="btn" data-a="fbout">Sign out</button></div><div class="field"><label>Connection test<small>${esc(ui.fbtest || 'Checks that this page can reach the sync database.')}</small></label><button class="btn" data-a="fbtest">Test</button></div>`
     : `<div class="field"><label>Sync across devices<small>Use the same Google account on each device.</small></label><button class="btn primary" data-a="fbin">Sign in with Google</button></div>${A.error ? `<p class="note" role="alert">${esc(A.error)}</p>` : ''}`;
 }
 function settingsView() {
@@ -2088,6 +2088,7 @@ document.addEventListener('click', e => {
   if (a === 'bchat') { gSayB('chat'); const b = $('.gtop .bubble'); if (b) { b.outerHTML = bubble(ui.g.greet, 'g' + ui.g.gk); typeBubbles(); } return; }
   if (a === 'bsay') { if (el.classList.contains('typing')) el.dataset.skip = '1'; else el.classList.toggle('sen'); return; }
   if (a === 'fbin') { window.FBAuth.signIn(); return; }
+  if (a === 'fbtest') { ui.fbtest = 'Testing… (up to 20 seconds)'; render(); window.FBAuth.test().then(r => { ui.fbtest = r; render(); }); return; }
   if (a === 'fbout') { window.FBAuth.signOut(); return; }
   if (a === 'bvoice') { Bau.on = !Bau.on; Bau.save(); if (Bau.on) { Bau.unlock(); setTimeout(() => ['わ','ん'].forEach((c, i) => setTimeout(() => Bau.blip(c), i * 110)), 60); } render(); return; }
   if (a === 'ben') { Bau.en = !Bau.en; Bau.save(); render(); return; }

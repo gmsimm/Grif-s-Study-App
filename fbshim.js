@@ -25,6 +25,16 @@
         listeners.forEach(function (f) { try { f(); } catch (x) {} });
       }
     },
+    test: async function () {
+      var m = await load(); if (!m) return 'Could not load Firebase from Google (blocked or offline).';
+      if (!user) return 'Not signed in.';
+      var out = [];
+      var wd = function (p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'timeout-after-' + ms / 1000 + 's' }); }, ms); })]); };
+      var ref = m.fs.doc(m.db, 'users/' + user.uid + '/test');
+      try { await wd(m.fs.setDoc(ref, { t: Date.now() }), 9000); out.push('write OK'); } catch (e) { out.push('write FAILED: ' + (e.code || e.message)); }
+      try { await wd(m.fs.getDocFromServer(ref), 9000); out.push('read OK'); } catch (e) { out.push('read FAILED: ' + (e.code || e.message)); }
+      return out.join(' · ');
+    },
     signOut: async function () { var m = await load(); if (m) await m.auth_.signOut(m.auth); }
   };
   var loading = null, authReady;
