@@ -34,7 +34,7 @@
     loading = (async function () {
       try {
         var a = await import(B + 'firebase-app.js'), au = await import(B + 'firebase-auth.js'), fs = await import(B + 'firebase-firestore.js');
-        var app = a.initializeApp(CFG), auth = au.getAuth(app), db = fs.getFirestore(app);
+        var app = a.initializeApp(CFG), auth = au.getAuth(app), db = fs.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
         fb = { app: app, auth: auth, auth_: au, db: db, fs: fs };
         au.onAuthStateChanged(auth, function (u) {
           var was = user && user.uid; user = u; AUTH.ready = true; authReady();
