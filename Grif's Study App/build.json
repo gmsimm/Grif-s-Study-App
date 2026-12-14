@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "b-001",
+  "l": 5,
+  "en": "I eat breakfast at home every morning.",
+  "ch": [
+   "毎朝",
+   "家で",
+   "朝ごはんを",
+   "食べます。"
+  ],
+  "f": [
+   "{毎朝|まいあさ}",
+   "{家|いえ}で",
+   "{朝|あさ}ごはんを",
+   "{食|た}べます。"
+  ],
+  "ro": "Maiasa ie de asagohan o tabemasu."
+ },
+ {
+  "id": "b-002",
+  "l": 5,
+  "en": "Yesterday I studied English at school.",
+  "ch": [
+   "私は",
+   "昨日",
+   "学校で",
+   "英語を",
+   "勉強しました。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{昨日|きのう}",
+   "{学校|がっこう}で",
+   "{英語|えいご}を",
+   "{勉強|べんきょう}しました。"
+  ],
+  "ro": "Watashi wa kinō gakkō de eigo o benkyō shimashita."
+ },
+ {
+  "id": "b-003",
+  "l": 5,
+  "en": "Mr. Tanaka is a very kind teacher.",
+  "ch": [
+   "田中さんは",
+   "とても",
+   "優しい",
+   "先生です。"
+  ],
+  "f": [
+   "{田中|たなか}さんは",
+   "とても",
+   "{優|やさ}しい",
+   "{先生|せんせい}です。"
+  ],
+  "ro": "Tanaka-san wa totemo yasashii sensei desu."
+ },
+ {
+  "id": "b-004",
+  "l": 5,
+  "en": "I wait for the train at the station with my friend.",
+  "ch": [
+   "友達と",
+   "駅で",
+   "電車を",
+   "待ちます。"
+  ],
+  "f": [
+   "{友達|ともだち}と",
+   "{駅|えき}で",
+   "{電車|でんしゃ}を",
+   "{待|ま}ちます。"
+  ],
+  "ro": "Tomodachi to eki de densha o machimasu."
+ },
+ {
+  "id": "b-005",
+  "l": 5,
+  "en": "I want to buy a new game tomorrow.",
+  "ch": [
+   "私は",
+   "明日",
+   "新しい",
+   "ゲームを",
+   "買いたいです。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{明日|あした}",
+   "{新|あたら}しい",
+   "ゲームを",
+   "{買|か}いたいです。"
+  ],
+  "ro": "Watashi wa ashita atarashii gēmu o kaitai desu."
+ },
+ {
+  "id": "b-006",
+  "l": 5,
+  "en": "I am reading a book at the library now.",
+  "ch": [
+   "私は",
+   "今",
+   "図書館で",
+   "本を",
+   "読んでいます。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{今|いま}",
+   "{図書館|としょかん}で",
+   "{本|ほん}を",
+   "{読|よ}んでいます。"
+  ],
+  "ro": "Watashi wa ima toshokan de hon o yonde imasu."
+ },
+ {
+  "id": "b-007",
+  "l": 5,
+  "en": "Excuse me, please write your name here.",
+  "ch": [
+   "すみません、",
+   "ここに",
+   "名前を",
+   "書いてください。"
+  ],
+  "f": [
+   "すみません、",
+   "ここに",
+   "{名前|なまえ}を",
+   "{書|か}いてください。"
+  ],
+  "ro": "Sumimasen, koko ni namae o kaite kudasai."
+ },
+ {
+  "id": "b-008",
+  "l": 5,
+  "en": "I go to school by bus every day.",
+  "ch": [
+   "私は",
+   "毎日",
+   "バスで",
+   "学校へ",
+   "行きます。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{毎日|まいにち}",
+   "バスで",
+   "{学校|がっこう}へ",
+   "{行|い}きます。"
+  ],
+  "ro": "Watashi wa mainichi basu de gakkō e ikimasu."
+ },
+ {
+  "id": "b-009",
+  "l": 5,
+  "en": "I watched a movie at home on Sunday.",
+  "ch": [
+   "私は",
+   "日曜日に",
+   "家で",
+   "映画を",
+   "見ました。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{日曜日|にちようび}に",
+   "{家|いえ}で",
+   "{映画|えいが}を",
+   "{見|み}ました。"
+  ],
+  "ro": "Watashi wa nichiyōbi ni ie de eiga o mimashita."
+ },
+ {
+  "id": "b-010",
+  "l": 5,
+  "en": "This red bag is mine.",
+  "ch": [
+   "この",
+   "赤い",
+   "かばんは",
+   "私のです。"
+  ],
+  "f": [
+   "この",
+   "{赤|あか}い",
+   "かばんは",
+   "{私|わたし}のです。"
+  ],
+  "ro": "Kono akai kaban wa watashi no desu."
+ },
+ {
+  "id": "b-011",
+  "l": 5,
+  "en": "I want to go to Kyoto during summer vacation.",
+  "ch": [
+   "私は",
+   "夏休みに",
+   "京都へ",
+   "行きたいです。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{夏休|なつやす}みに",
+   "{京都|きょうと}へ",
+   "{行|い}きたいです。"
+  ],
+  "ro": "Watashi wa natsuyasumi ni Kyōto e ikitai desu."
+ },
+ {
+  "id": "b-012",
+  "l": 5,
+  "en": "Every night I take a shower and then go to bed.",
+  "ch": [
+   "毎晩、",
+   "シャワーを",
+   "浴びてから",
+   "寝ます。"
+  ],
+  "f": [
+   "{毎晩|まいばん}、",
+   "シャワーを",
+   "{浴|あ}びてから",
+   "{寝|ね}ます。"
+  ],
+  "ro": "Maiban, shawā o abite kara nemasu."
+ },
+ {
+  "id": "b-013",
+  "l": 5,
+  "en": "After eating breakfast, I go to school.",
+  "ch": [
+   "朝ごはんを",
+   "食べてから、",
+   "学校へ",
+   "行きます。"
+  ],
+  "f": [
+   "{朝|あさ}ごはんを",
+   "{食|た}べてから、",
+   "{学校|がっこう}へ",
+   "{行|い}きます。"
+  ],
+  "ro": "Asagohan o tabete kara, gakkō e ikimasu."
+ },
+ {
+  "id": "b-014",
+  "l": 5,
+  "en": "I bought water and bread at the convenience store.",
+  "ch": [
+   "私は",
+   "コンビニで",
+   "水とパンを",
+   "買いました。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "コンビニで",
+   "{水|みず}とパンを",
+   "{買|か}いました。"
+  ],
+  "ro": "Watashi wa konbini de mizu to pan o kaimashita."
+ },
+ {
+  "id": "b-015",
+  "l": 5,
+  "en": "My smartphone is new and light.",
+  "ch": [
+   "私の",
+   "スマホは",
+   "新しくて",
+   "軽いです。"
+  ],
+  "f": [
+   "{私|わたし}の",
+   "スマホは",
+   "{新|あたら}しくて",
+   "{軽|かる}いです。"
+  ],
+  "ro": "Watashi no sumaho wa atarashikute karui desu."
+ },
+ {
+  "id": "b-016",
+  "l": 5,
+  "en": "The teacher is speaking English in the classroom.",
+  "ch": [
+   "教室で",
+   "先生が",
+   "英語を",
+   "話しています。"
+  ],
+  "f": [
+   "{教室|きょうしつ}で",
+   "{先生|せんせい}が",
+   "{英語|えいご}を",
+   "{話|はな}しています。"
+  ],
+  "ro": "Kyōshitsu de sensei ga eigo o hanashite imasu."
+ },
+ {
+  "id": "b-017",
+  "l": 5,
+  "en": "Teacher, it's hot, so please open the window.",
+  "ch": [
+   "先生、",
+   "暑いですから、",
+   "窓を",
+   "開けてください。"
+  ],
+  "f": [
+   "{先生|せんせい}、",
+   "{暑|あつ}いですから、",
+   "{窓|まど}を",
+   "{開|あ}けてください。"
+  ],
+  "ro": "Sensei, atsui desu kara, mado o akete kudasai."
+ },
+ {
+  "id": "b-018",
+  "l": 5,
+  "en": "My older brother has a big TV.",
+  "ch": [
+   "私の",
+   "兄は",
+   "大きい",
+   "テレビを",
+   "持っています。"
+  ],
+  "f": [
+   "{私|わたし}の",
+   "{兄|あに}は",
+   "{大|おお}きい",
+   "テレビを",
+   "{持|も}っています。"
+  ],
+  "ro": "Watashi no ani wa ōkii terebi o motte imasu."
+ },
+ {
+  "id": "b-019",
+  "l": 5,
+  "en": "On Saturday I play with my dog at the park.",
+  "ch": [
+   "私は",
+   "土曜日に",
+   "公園で",
+   "犬と",
+   "遊びます。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{土曜日|どようび}に",
+   "{公園|こうえん}で",
+   "{犬|いぬ}と",
+   "{遊|あそ}びます。"
+  ],
+  "ro": "Watashi wa doyōbi ni kōen de inu to asobimasu."
+ },
+ {
+  "id": "b-020",
+  "l": 5,
+  "en": "This ramen is very delicious.",
+  "ch": [
+   "この",
+   "ラーメンは",
+   "とても",
+   "おいしいです。"
+  ],
+  "f": [
+   "この",
+   "ラーメンは",
+   "とても",
+   "おいしいです。"
+  ],
+  "ro": "Kono rāmen wa totemo oishii desu."
+ },
+ {
+  "id": "b-021",
+  "l": 5,
+  "en": "Every day I go to bed at ten and get up at six.",
+  "ch": [
+   "毎日",
+   "十時に",
+   "寝て、",
+   "六時に",
+   "起きます。"
+  ],
+  "f": [
+   "{毎日|まいにち}",
+   "{十時|じゅうじ}に",
+   "{寝|ね}て、",
+   "{六時|ろくじ}に",
+   "{起|お}きます。"
+  ],
+  "ro": "Mainichi jūji ni nete, rokuji ni okimasu."
+ },
+ {
+  "id": "b-022",
+  "l": 5,
+  "en": "Next week a friend from America is coming to Japan.",
+  "ch": [
+   "来週、",
+   "アメリカの",
+   "友達が",
+   "日本に",
+   "来ます。"
+  ],
+  "f": [
+   "{来週|らいしゅう}、",
+   "アメリカの",
+   "{友達|ともだち}が",
+   "{日本|にほん}に",
+   "{来|き}ます。"
+  ],
+  "ro": "Raishū, Amerika no tomodachi ga Nihon ni kimasu."
+ },
+ {
+  "id": "b-023",
+  "l": 5,
+  "en": "I have a lot of homework today.",
+  "ch": [
+   "今日は",
+   "宿題が",
+   "たくさん",
+   "あります。"
+  ],
+  "f": [
+   "{今日|きょう}は",
+   "{宿題|しゅくだい}が",
+   "たくさん",
+   "あります。"
+  ],
+  "ro": "Kyō wa shukudai ga takusan arimasu."
+ },
+ {
+  "id": "b-024",
+  "l": 5,
+  "en": "I borrowed a Japanese book at the library yesterday.",
+  "ch": [
+   "昨日",
+   "図書館で",
+   "日本語の",
+   "本を",
+   "借りました。"
+  ],
+  "f": [
+   "{昨日|きのう}",
+   "{図書館|としょかん}で",
+   "{日本語|にほんご}の",
+   "{本|ほん}を",
+   "{借|か}りました。"
+  ],
+  "ro": "Kinō toshokan de nihongo no hon o karimashita."
+ },
+ {
+  "id": "b-025",
+  "l": 5,
+  "en": "My mother drinks coffee every morning.",
+  "ch": [
+   "母は",
+   "毎朝",
+   "コーヒーを",
+   "飲みます。"
+  ],
+  "f": [
+   "{母|はは}は",
+   "{毎朝|まいあさ}",
+   "コーヒーを",
+   "{飲|の}みます。"
+  ],
+  "ro": "Haha wa maiasa kōhī o nomimasu."
+ },
+ {
+  "id": "b-026",
+  "l": 5,
+  "en": "I met a friend in front of the station.",
+  "ch": [
+   "私は",
+   "駅の前で",
+   "友達に",
+   "会いました。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{駅|えき}の{前|まえ}で",
+   "{友達|ともだち}に",
+   "{会|あ}いました。"
+  ],
+  "ro": "Watashi wa eki no mae de tomodachi ni aimashita."
+ },
+ {
+  "id": "b-027",
+  "l": 5,
+  "en": "The last person, please turn off the room light.",
+  "ch": [
+   "最後の",
+   "人は",
+   "部屋の",
+   "電気を",
+   "消してください。"
+  ],
+  "f": [
+   "{最後|さいご}の",
+   "{人|ひと}は",
+   "{部屋|へや}の",
+   "{電気|でんき}を",
+   "{消|け}してください。"
+  ],
+  "ro": "Saigo no hito wa heya no denki o keshite kudasai."
+ },
+ {
+  "id": "b-028",
+  "l": 5,
+  "en": "I like small cats.",
+  "ch": [
+   "私は",
+   "小さい",
+   "猫が",
+   "好きです。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{小|ちい}さい",
+   "{猫|ねこ}が",
+   "{好|す}きです。"
+  ],
+  "ro": "Watashi wa chiisai neko ga suki desu."
+ },
+ {
+  "id": "b-029",
+  "l": 5,
+  "en": "I play games on my smartphone every day.",
+  "ch": [
+   "私は",
+   "毎日",
+   "スマホで",
+   "ゲームを",
+   "します。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{毎日|まいにち}",
+   "スマホで",
+   "ゲームを",
+   "します。"
+  ],
+  "ro": "Watashi wa mainichi sumaho de gēmu o shimasu."
+ },
+ {
+  "id": "b-030",
+  "l": 5,
+  "en": "It is ten minutes on foot from my house to the station.",
+  "ch": [
+   "家から",
+   "駅まで",
+   "歩いて",
+   "十分です。"
+  ],
+  "f": [
+   "{家|いえ}から",
+   "{駅|えき}まで",
+   "{歩|ある}いて",
+   "{十分|じゅっぷん}です。"
+  ],
+  "ro": "Ie kara eki made aruite juppun desu."
+ },
+ {
+  "id": "b-031",
+  "l": 4,
+  "en": "Because it rained yesterday, I played games at home.",
+  "ch": [
+   "昨日は",
+   "雨だったので、",
+   "家で",
+   "ゲームを",
+   "しました。"
+  ],
+  "f": [
+   "{昨日|きのう}は",
+   "{雨|あめ}だったので、",
+   "{家|いえ}で",
+   "ゲームを",
+   "しました。"
+  ],
+  "ro": "Kinō wa ame datta node, ie de gēmu o shimashita."
+ },
+ {
+  "id": "b-032",
+  "l": 4,
+  "en": "Because I want to get good at Japanese, I study every day.",
+  "ch": [
+   "日本語が",
+   "上手に",
+   "なりたいので、",
+   "毎日",
+   "勉強しています。"
+  ],
+  "f": [
+   "{日本語|にほんご}が",
+   "{上手|じょうず}に",
+   "なりたいので、",
+   "{毎日|まいにち}",
+   "{勉強|べんきょう}しています。"
+  ],
+  "ro": "Nihongo ga jōzu ni naritai node, mainichi benkyō shite imasu."
+ },
+ {
+  "id": "b-033",
+  "l": 4,
+  "en": "I think it will rain tomorrow.",
+  "ch": [
+   "明日は",
+   "雨が",
+   "降ると",
+   "思います。"
+  ],
+  "f": [
+   "{明日|あした}は",
+   "{雨|あめ}が",
+   "{降|ふ}ると",
+   "{思|おも}います。"
+  ],
+  "ro": "Ashita wa ame ga furu to omoimasu."
+ },
+ {
+  "id": "b-034",
+  "l": 4,
+  "en": "I'm thinking of buying a new computer next month.",
+  "ch": [
+   "私は",
+   "来月",
+   "新しい",
+   "パソコンを",
+   "買おうと",
+   "思っています。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{来月|らいげつ}",
+   "{新|あたら}しい",
+   "パソコンを",
+   "{買|か}おうと",
+   "{思|おも}っています。"
+  ],
+  "ro": "Watashi wa raigetsu atarashii pasokon o kaō to omotte imasu."
+ },
+ {
+  "id": "b-035",
+  "l": 4,
+  "en": "I left my umbrella on the train this morning.",
+  "ch": [
+   "今朝",
+   "電車の中で",
+   "傘を",
+   "忘れてしまいました。"
+  ],
+  "f": [
+   "{今朝|けさ}",
+   "{電車|でんしゃ}の{中|なか}で",
+   "{傘|かさ}を",
+   "{忘|わす}れてしまいました。"
+  ],
+  "ro": "Kesa densha no naka de kasa o wasurete shimaimashita."
+ },
+ {
+  "id": "b-036",
+  "l": 4,
+  "en": "Teacher, may I ask a question now?",
+  "ch": [
+   "今、",
+   "先生に",
+   "質問しても",
+   "いいですか。"
+  ],
+  "f": [
+   "{今|いま}、",
+   "{先生|せんせい}に",
+   "{質問|しつもん}しても",
+   "いいですか。"
+  ],
+  "ro": "Ima, sensei ni shitsumon shite mo ii desu ka."
+ },
+ {
+  "id": "b-037",
+  "l": 4,
+  "en": "Excuse me, but please tell me how to read this kanji.",
+  "ch": [
+   "すみませんが、",
+   "この",
+   "漢字の",
+   "読み方を",
+   "教えてください。"
+  ],
+  "f": [
+   "すみませんが、",
+   "この",
+   "{漢字|かんじ}の",
+   "{読|よ}み{方|かた}を",
+   "{教|おし}えてください。"
+  ],
+  "ro": "Sumimasen ga, kono kanji no yomikata o oshiete kudasai."
+ },
+ {
+  "id": "b-038",
+  "l": 4,
+  "en": "I'm tired, so I'll go to bed early today.",
+  "ch": [
+   "今日は",
+   "疲れたので、",
+   "早く",
+   "寝ます。"
+  ],
+  "f": [
+   "{今日|きょう}は",
+   "{疲|つか}れたので、",
+   "{早|はや}く",
+   "{寝|ね}ます。"
+  ],
+  "ro": "Kyō wa tsukareta node, hayaku nemasu."
+ },
+ {
+  "id": "b-039",
+  "l": 4,
+  "en": "Since coming to Japan, I have been eating natto every morning.",
+  "ch": [
+   "日本に",
+   "来てから、",
+   "毎朝",
+   "納豆を",
+   "食べています。"
+  ],
+  "f": [
+   "{日本|にほん}に",
+   "{来|き}てから、",
+   "{毎朝|まいあさ}",
+   "{納豆|なっとう}を",
+   "{食|た}べています。"
+  ],
+  "ro": "Nihon ni kite kara, maiasa nattō o tabete imasu."
+ },
+ {
+  "id": "b-040",
+  "l": 4,
+  "en": "The book my friend lent me is very interesting.",
+  "ch": [
+   "友達が",
+   "貸してくれた",
+   "本は",
+   "とても",
+   "面白いです。"
+  ],
+  "f": [
+   "{友達|ともだち}が",
+   "{貸|か}してくれた",
+   "{本|ほん}は",
+   "とても",
+   "{面白|おもしろ}いです。"
+  ],
+  "ro": "Tomodachi ga kashite kureta hon wa totemo omoshiroi desu."
+ },
+ {
+  "id": "b-041",
+  "l": 4,
+  "en": "The train was late this morning, so I was late for class.",
+  "ch": [
+   "今朝は",
+   "電車が",
+   "遅れたので、",
+   "授業に",
+   "遅れました。"
+  ],
+  "f": [
+   "{今朝|けさ}は",
+   "{電車|でんしゃ}が",
+   "{遅|おく}れたので、",
+   "{授業|じゅぎょう}に",
+   "{遅|おく}れました。"
+  ],
+  "ro": "Kesa wa densha ga okureta node, jugyō ni okuremashita."
+ },
+ {
+  "id": "b-042",
+  "l": 4,
+  "en": "Before a trip, you have to book a hotel.",
+  "ch": [
+   "旅行の",
+   "前に、",
+   "ホテルを",
+   "予約しなければ",
+   "なりません。"
+  ],
+  "f": [
+   "{旅行|りょこう}の",
+   "{前|まえ}に、",
+   "ホテルを",
+   "{予約|よやく}しなければ",
+   "なりません。"
+  ],
+  "ro": "Ryokō no mae ni, hoteru o yoyaku shinakereba narimasen."
+ },
+ {
+  "id": "b-043",
+  "l": 4,
+  "en": "I ate the lunch box I bought at the station on the train.",
+  "ch": [
+   "駅で",
+   "買った",
+   "お弁当を",
+   "電車の中で",
+   "食べました。"
+  ],
+  "f": [
+   "{駅|えき}で",
+   "{買|か}った",
+   "お{弁当|べんとう}を",
+   "{電車|でんしゃ}の{中|なか}で",
+   "{食|た}べました。"
+  ],
+  "ro": "Eki de katta obentō o densha no naka de tabemashita."
+ },
+ {
+  "id": "b-044",
+  "l": 4,
+  "en": "I plan to travel to Tokyo with friends next year.",
+  "ch": [
+   "私は",
+   "来年",
+   "友達と",
+   "東京へ",
+   "旅行に",
+   "行くつもりです。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{来年|らいねん}",
+   "{友達|ともだち}と",
+   "{東京|とうきょう}へ",
+   "{旅行|りょこう}に",
+   "{行|い}くつもりです。"
+  ],
+  "ro": "Watashi wa rainen tomodachi to Tōkyō e ryokō ni iku tsumori desu."
+ },
+ {
+  "id": "b-045",
+  "l": 4,
+  "en": "The new game is more fun than the old game.",
+  "ch": [
+   "新しい",
+   "ゲームは",
+   "古い",
+   "ゲームより",
+   "面白いです。"
+  ],
+  "f": [
+   "{新|あたら}しい",
+   "ゲームは",
+   "{古|ふる}い",
+   "ゲームより",
+   "{面白|おもしろ}いです。"
+  ],
+  "ro": "Atarashii gēmu wa furui gēmu yori omoshiroi desu."
+ },
+ {
+  "id": "b-046",
+  "l": 4,
+  "en": "I was called by name by the teacher.",
+  "ch": [
+   "私は",
+   "先生に",
+   "名前を",
+   "呼ばれました。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{先生|せんせい}に",
+   "{名前|なまえ}を",
+   "{呼|よ}ばれました。"
+  ],
+  "ro": "Watashi wa sensei ni namae o yobaremashita."
+ },
+ {
+  "id": "b-047",
+  "l": 4,
+  "en": "My phone battery is about to die, so please lend me a charger.",
+  "ch": [
+   "スマホの",
+   "電池が",
+   "切れそうなので、",
+   "充電器を",
+   "貸してください。"
+  ],
+  "f": [
+   "スマホの",
+   "{電池|でんち}が",
+   "{切|き}れそうなので、",
+   "{充電器|じゅうでんき}を",
+   "{貸|か}してください。"
+  ],
+  "ro": "Sumaho no denchi ga kiresō na node, jūdenki o kashite kudasai."
+ },
+ {
+  "id": "b-048",
+  "l": 4,
+  "en": "The clothes I bought online arrived yesterday.",
+  "ch": [
+   "昨日、",
+   "ネットで",
+   "買った",
+   "服が",
+   "届きました。"
+  ],
+  "f": [
+   "{昨日|きのう}、",
+   "ネットで",
+   "{買|か}った",
+   "{服|ふく}が",
+   "{届|とど}きました。"
+  ],
+  "ro": "Kinō, netto de katta fuku ga todokimashita."
+ },
+ {
+  "id": "b-049",
+  "l": 4,
+  "en": "It's raining, so you should take an umbrella.",
+  "ch": [
+   "雨が",
+   "降っているから、",
+   "傘を",
+   "持って行った",
+   "ほうが",
+   "いいです。"
+  ],
+  "f": [
+   "{雨|あめ}が",
+   "{降|ふ}っているから、",
+   "{傘|かさ}を",
+   "{持|も}って{行|い}った",
+   "ほうが",
+   "いいです。"
+  ],
+  "ro": "Ame ga futte iru kara, kasa o motte itta hō ga ii desu."
+ },
+ {
+  "id": "b-050",
+  "l": 4,
+  "en": "He eats while playing games.",
+  "ch": [
+   "彼は",
+   "ゲームを",
+   "しながら",
+   "ご飯を",
+   "食べます。"
+  ],
+  "f": [
+   "{彼|かれ}は",
+   "ゲームを",
+   "しながら",
+   "ご{飯|はん}を",
+   "{食|た}べます。"
+  ],
+  "ro": "Kare wa gēmu o shinagara gohan o tabemasu."
+ },
+ {
+  "id": "b-051",
+  "l": 4,
+  "en": "When my older brother was a high school student, he played soccer every day.",
+  "ch": [
+   "兄は",
+   "高校生の",
+   "とき、",
+   "毎日",
+   "サッカーを",
+   "していました。"
+  ],
+  "f": [
+   "{兄|あに}は",
+   "{高校生|こうこうせい}の",
+   "とき、",
+   "{毎日|まいにち}",
+   "サッカーを",
+   "していました。"
+  ],
+  "ro": "Ani wa kōkōsei no toki, mainichi sakkā o shite imashita."
+ },
+ {
+  "id": "b-052",
+  "l": 4,
+  "en": "Writing emails in Japanese is difficult.",
+  "ch": [
+   "日本語で",
+   "メールを",
+   "書くのは",
+   "難しいです。"
+  ],
+  "f": [
+   "{日本語|にほんご}で",
+   "メールを",
+   "{書|か}くのは",
+   "{難|むずか}しいです。"
+  ],
+  "ro": "Nihongo de mēru o kaku no wa muzukashii desu."
+ },
+ {
+  "id": "b-053",
+  "l": 4,
+  "en": "When you arrive at school, please call me.",
+  "ch": [
+   "学校に",
+   "着いたら、",
+   "私に",
+   "電話してください。"
+  ],
+  "f": [
+   "{学校|がっこう}に",
+   "{着|つ}いたら、",
+   "{私|わたし}に",
+   "{電話|でんわ}してください。"
+  ],
+  "ro": "Gakkō ni tsuitara, watashi ni denwa shite kudasai."
+ },
+ {
+  "id": "b-054",
+  "l": 4,
+  "en": "I ate too much ramen yesterday and my stomach started to hurt.",
+  "ch": [
+   "昨日",
+   "ラーメンを",
+   "食べすぎて、",
+   "お腹が",
+   "痛くなりました。"
+  ],
+  "f": [
+   "{昨日|きのう}",
+   "ラーメンを",
+   "{食|た}べすぎて、",
+   "お{腹|なか}が",
+   "{痛|いた}くなりました。"
+  ],
+  "ro": "Kinō rāmen o tabesugite, onaka ga itaku narimashita."
+ },
+ {
+  "id": "b-055",
+  "l": 4,
+  "en": "I bought a new tablet in order to watch videos.",
+  "ch": [
+   "私は",
+   "動画を",
+   "見るために、",
+   "新しい",
+   "タブレットを",
+   "買いました。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "{動画|どうが}を",
+   "{見|み}るために、",
+   "{新|あたら}しい",
+   "タブレットを",
+   "{買|か}いました。"
+  ],
+  "ro": "Watashi wa dōga o miru tame ni, atarashii taburetto o kaimashita."
+ },
+ {
+  "id": "b-056",
+  "l": 4,
+  "en": "After the exam ends, I want to go to the arcade with friends.",
+  "ch": [
+   "試験が",
+   "終わったら、",
+   "友達と",
+   "ゲームセンターへ",
+   "行きたいです。"
+  ],
+  "f": [
+   "{試験|しけん}が",
+   "{終|お}わったら、",
+   "{友達|ともだち}と",
+   "ゲームセンターへ",
+   "{行|い}きたいです。"
+  ],
+  "ro": "Shiken ga owattara, tomodachi to gēmu sentā e ikitai desu."
+ },
+ {
+  "id": "b-057",
+  "l": 4,
+  "en": "Because this app is easy to use, even children can use it.",
+  "ch": [
+   "この",
+   "アプリは",
+   "使い方が",
+   "簡単なので、",
+   "子どもにも",
+   "使えます。"
+  ],
+  "f": [
+   "この",
+   "アプリは",
+   "{使|つか}い{方|かた}が",
+   "{簡単|かんたん}なので、",
+   "{子|こ}どもにも",
+   "{使|つか}えます。"
+  ],
+  "ro": "Kono apuri wa tsukaikata ga kantan na node, kodomo ni mo tsukaemasu."
+ },
+ {
+  "id": "b-058",
+  "l": 4,
+  "en": "I haven't done my homework yet.",
+  "ch": [
+   "私は",
+   "まだ",
+   "宿題を",
+   "していません。"
+  ],
+  "f": [
+   "{私|わたし}は",
+   "まだ",
+   "{宿題|しゅくだい}を",
+   "していません。"
+  ],
+  "ro": "Watashi wa mada shukudai o shite imasen."
+ },
+ {
+  "id": "b-059",
+  "l": 4,
+  "en": "Everyone, please wait quietly until the teacher comes.",
+  "ch": [
+   "皆さんは",
+   "先生が",
+   "来るまで、",
+   "静かに",
+   "待っていてください。"
+  ],
+  "f": [
+   "{皆|みな}さんは",
+   "{先生|せんせい}が",
+   "{来|く}るまで、",
+   "{静|しず}かに",
+   "{待|ま}っていてください。"
+  ],
+  "ro": "Minasan wa sensei ga kuru made, shizuka ni matte ite kudasai."
+ },
+ {
+  "id": "b-060",
+  "l": 4,
+  "en": "The curry my mother made for me was a little spicy.",
+  "ch": [
+   "母が",
+   "作ってくれた",
+   "カレーは",
+   "少し",
+   "辛かったです。"
+  ],
+  "f": [
+   "{母|はは}が",
+   "{作|つく}ってくれた",
+   "カレーは",
+   "{少|すこ}し",
+   "{辛|から}かったです。"
+  ],
+  "ro": "Haha ga tsukutte kureta karē wa sukoshi karakatta desu."
+ }
+]
