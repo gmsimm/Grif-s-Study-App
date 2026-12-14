@@ -2014,7 +2014,7 @@ function syncExplain() {
   return { local: window.FBAuth ? 'Progress is saved in this browser only. Sign in with Google below to share it between your phone and computer.' : 'Progress is saved in this browser only. Sign in to Claude on both devices and open this page there to share progress between your phone and computer.',
     syncing: 'Syncing with your account…', synced: 'Progress syncs between every device where you open this page while signed in to the same account.',
     slow: 'Your account could not be reached yet. Progress is still saved on this device and will sync when the connection returns.',
-    error: 'The last sync failed. Progress is saved on this device, and syncing will try again after your next review.' }[syncState];
+    error: 'The last sync failed' + (syncErr ? ' (' + syncErr + ')' : '') + '. Progress is saved on this device, and syncing will try again after your next review.' }[syncState];
 }
 function fbAuthHTML() {
   const A = window.FBAuth; if (!A) return '';
@@ -2222,7 +2222,7 @@ function doImport() {
     $('#xmsg').textContent = res.changed ? 'Imported and merged.' : 'Nothing new in that backup.';
   } catch (err) { msg.textContent = 'That text is not a valid backup.'; }
 }
-let dbDoc = null, pushTimer = null, pushing = false, version = 0, loadTimer = null;
+let syncErr = '', dbDoc = null, pushTimer = null, pushing = false, version = 0, loadTimer = null;
 function setSync(s) { syncState = s; const chip = $('#syncchip'); if (chip) { chip.dataset.s = s; chip.lastChild.textContent = SYNC_TEXT[s]; } }
 function schedulePush(ms) { if (!dbDoc) return; clearTimeout(pushTimer); pushTimer = setTimeout(doPush, ms); }
 async function doPush() {
@@ -2230,7 +2230,7 @@ async function doPush() {
   if (pushing) { schedulePush(800); return; }
   pushing = true; const v = version; setSync('syncing');
   try { await dbDoc.set(serialize()); setSync('synced'); if (version !== v) schedulePush(800); }
-  catch (e) { setSync('error'); }
+  catch (e) { syncErr = (e && (e.code || e.message)) || 'unknown'; setSync('error'); if (ui.view === 'settings') render(); }
   finally { pushing = false; }
 }
 async function initSync() {
@@ -2248,7 +2248,7 @@ async function initSync() {
       if (d) res = mergeIn(d); else res.needPush = Object.keys(S.cards).length > 0 || S.epoch > 0;
       if (res.changed) { saveLocal(); if (['home', 'settings', 'stickers'].includes(ui.view) || (ui.view === 'garden' && !gdrag)) render(); }
       if (res.needPush) schedulePush(300); else if (!pushing && !snap.metadata.fromCache) setSync('synced');
-    }, () => { clearTimeout(loadTimer); setSync('error'); });
+    }, e => { clearTimeout(loadTimer); syncErr = (e && (e.code || e.message)) || 'unknown'; setSync('error'); if (ui.view === 'settings') render(); });
   } catch (e) { /* stay local */ }
 }
 
