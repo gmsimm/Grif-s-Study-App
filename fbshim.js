@@ -30,7 +30,7 @@
       if (!user) return 'Not signed in.';
       var out = [];
       var wd = function (p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'timeout-after-' + ms / 1000 + 's' }); }, ms); })]); };
-      var ref = m.fs.doc(m.db, 'users/' + user.uid + '/test');
+      var ref = m.fs.doc(m.db, 'users/' + user.uid + '/data/test');
       try { await wd(m.fs.setDoc(ref, { t: Date.now() }), 9000); out.push('write OK'); } catch (e) { out.push('write FAILED: ' + (e.code || e.message)); }
       try { await wd(m.fs.getDocFromServer(ref), 9000); out.push('read OK'); } catch (e) { out.push('read FAILED: ' + (e.code || e.message)); }
       return out.join(' · ');
@@ -61,7 +61,7 @@
     user: { id: uidP },
     db: {
       doc: function (path) {
-        var p = path.replace(/^data\//, '');
+        var p = path.replace(/^data\/users\/([^/]+)\/(.*)$/, 'users/$1/data/$2');
         var ref = function () { return fb.fs.doc(fb.db, p); };
         return {
           set: function (obj) { return fb.fs.setDoc(ref(), { json: JSON.stringify(obj), updated: Date.now() }); },
