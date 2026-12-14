@@ -1,0 +1,2942 @@
+[
+ {
+  "id": "cj-iku",
+  "ty": "u",
+  "w": "行く",
+  "r": "いく",
+  "ro": "iku",
+  "m": "to go",
+  "f": {
+   "masu": {
+    "w": "行きます",
+    "r": "いきます",
+    "ro": "ikimasu"
+   },
+   "nai": {
+    "w": "行かない",
+    "r": "いかない",
+    "ro": "ikanai"
+   },
+   "te": {
+    "w": "行って",
+    "r": "いって",
+    "ro": "itte"
+   },
+   "ta": {
+    "w": "行った",
+    "r": "いった",
+    "ro": "itta"
+   },
+   "nakatta": {
+    "w": "行かなかった",
+    "r": "いかなかった",
+    "ro": "ikanakatta"
+   },
+   "potential": {
+    "w": "行ける",
+    "r": "いける",
+    "ro": "ikeru"
+   },
+   "volitional": {
+    "w": "行こう",
+    "r": "いこう",
+    "ro": "ikou"
+   },
+   "ba": {
+    "w": "行けば",
+    "r": "いけば",
+    "ro": "ikeba"
+   }
+  }
+ },
+ {
+  "id": "cj-hanasu",
+  "ty": "u",
+  "w": "話す",
+  "r": "はなす",
+  "ro": "hanasu",
+  "m": "to speak",
+  "f": {
+   "masu": {
+    "w": "話します",
+    "r": "はなします",
+    "ro": "hanashimasu"
+   },
+   "nai": {
+    "w": "話さない",
+    "r": "はなさない",
+    "ro": "hanasanai"
+   },
+   "te": {
+    "w": "話して",
+    "r": "はなして",
+    "ro": "hanashite"
+   },
+   "ta": {
+    "w": "話した",
+    "r": "はなした",
+    "ro": "hanashita"
+   },
+   "nakatta": {
+    "w": "話さなかった",
+    "r": "はなさなかった",
+    "ro": "hanasanakatta"
+   },
+   "potential": {
+    "w": "話せる",
+    "r": "はなせる",
+    "ro": "hanaseru"
+   },
+   "volitional": {
+    "w": "話そう",
+    "r": "はなそう",
+    "ro": "hanasou"
+   },
+   "ba": {
+    "w": "話せば",
+    "r": "はなせば",
+    "ro": "hanaseba"
+   }
+  }
+ },
+ {
+  "id": "cj-kau",
+  "ty": "u",
+  "w": "買う",
+  "r": "かう",
+  "ro": "kau",
+  "m": "to buy",
+  "f": {
+   "masu": {
+    "w": "買います",
+    "r": "かいます",
+    "ro": "kaimasu"
+   },
+   "nai": {
+    "w": "買わない",
+    "r": "かわない",
+    "ro": "kawanai"
+   },
+   "te": {
+    "w": "買って",
+    "r": "かって",
+    "ro": "katte"
+   },
+   "ta": {
+    "w": "買った",
+    "r": "かった",
+    "ro": "katta"
+   },
+   "nakatta": {
+    "w": "買わなかった",
+    "r": "かわなかった",
+    "ro": "kawanakatta"
+   },
+   "potential": {
+    "w": "買える",
+    "r": "かえる",
+    "ro": "kaeru"
+   },
+   "volitional": {
+    "w": "買おう",
+    "r": "かおう",
+    "ro": "kaou"
+   },
+   "ba": {
+    "w": "買えば",
+    "r": "かえば",
+    "ro": "kaeba"
+   }
+  }
+ },
+ {
+  "id": "cj-matsu",
+  "ty": "u",
+  "w": "待つ",
+  "r": "まつ",
+  "ro": "matsu",
+  "m": "to wait",
+  "f": {
+   "masu": {
+    "w": "待ちます",
+    "r": "まちます",
+    "ro": "machimasu"
+   },
+   "nai": {
+    "w": "待たない",
+    "r": "またない",
+    "ro": "matanai"
+   },
+   "te": {
+    "w": "待って",
+    "r": "まって",
+    "ro": "matte"
+   },
+   "ta": {
+    "w": "待った",
+    "r": "まった",
+    "ro": "matta"
+   },
+   "nakatta": {
+    "w": "待たなかった",
+    "r": "またなかった",
+    "ro": "matanakatta"
+   },
+   "potential": {
+    "w": "待てる",
+    "r": "まてる",
+    "ro": "materu"
+   },
+   "volitional": {
+    "w": "待とう",
+    "r": "まとう",
+    "ro": "matou"
+   },
+   "ba": {
+    "w": "待てば",
+    "r": "まてば",
+    "ro": "mateba"
+   }
+  }
+ },
+ {
+  "id": "cj-shinu",
+  "ty": "u",
+  "w": "死ぬ",
+  "r": "しぬ",
+  "ro": "shinu",
+  "m": "to die",
+  "f": {
+   "masu": {
+    "w": "死にます",
+    "r": "しにます",
+    "ro": "shinimasu"
+   },
+   "nai": {
+    "w": "死なない",
+    "r": "しなない",
+    "ro": "shinanai"
+   },
+   "te": {
+    "w": "死んで",
+    "r": "しんで",
+    "ro": "shinde"
+   },
+   "ta": {
+    "w": "死んだ",
+    "r": "しんだ",
+    "ro": "shinda"
+   },
+   "nakatta": {
+    "w": "死ななかった",
+    "r": "しななかった",
+    "ro": "shinanakatta"
+   },
+   "potential": {
+    "w": "死ねる",
+    "r": "しねる",
+    "ro": "shineru"
+   },
+   "volitional": {
+    "w": "死のう",
+    "r": "しのう",
+    "ro": "shinou"
+   },
+   "ba": {
+    "w": "死ねば",
+    "r": "しねば",
+    "ro": "shineba"
+   }
+  }
+ },
+ {
+  "id": "cj-asobu",
+  "ty": "u",
+  "w": "遊ぶ",
+  "r": "あそぶ",
+  "ro": "asobu",
+  "m": "to play",
+  "f": {
+   "masu": {
+    "w": "遊びます",
+    "r": "あそびます",
+    "ro": "asobimasu"
+   },
+   "nai": {
+    "w": "遊ばない",
+    "r": "あそばない",
+    "ro": "asobanai"
+   },
+   "te": {
+    "w": "遊んで",
+    "r": "あそんで",
+    "ro": "asonde"
+   },
+   "ta": {
+    "w": "遊んだ",
+    "r": "あそんだ",
+    "ro": "asonda"
+   },
+   "nakatta": {
+    "w": "遊ばなかった",
+    "r": "あそばなかった",
+    "ro": "asobanakatta"
+   },
+   "potential": {
+    "w": "遊べる",
+    "r": "あそべる",
+    "ro": "asoberu"
+   },
+   "volitional": {
+    "w": "遊ぼう",
+    "r": "あそぼう",
+    "ro": "asobou"
+   },
+   "ba": {
+    "w": "遊べば",
+    "r": "あそべば",
+    "ro": "asobeba"
+   }
+  }
+ },
+ {
+  "id": "cj-yomu",
+  "ty": "u",
+  "w": "読む",
+  "r": "よむ",
+  "ro": "yomu",
+  "m": "to read",
+  "f": {
+   "masu": {
+    "w": "読みます",
+    "r": "よみます",
+    "ro": "yomimasu"
+   },
+   "nai": {
+    "w": "読まない",
+    "r": "よまない",
+    "ro": "yomanai"
+   },
+   "te": {
+    "w": "読んで",
+    "r": "よんで",
+    "ro": "yonde"
+   },
+   "ta": {
+    "w": "読んだ",
+    "r": "よんだ",
+    "ro": "yonda"
+   },
+   "nakatta": {
+    "w": "読まなかった",
+    "r": "よまなかった",
+    "ro": "yomanakatta"
+   },
+   "potential": {
+    "w": "読める",
+    "r": "よめる",
+    "ro": "yomeru"
+   },
+   "volitional": {
+    "w": "読もう",
+    "r": "よもう",
+    "ro": "yomou"
+   },
+   "ba": {
+    "w": "読めば",
+    "r": "よめば",
+    "ro": "yomeba"
+   }
+  }
+ },
+ {
+  "id": "cj-kaku",
+  "ty": "u",
+  "w": "書く",
+  "r": "かく",
+  "ro": "kaku",
+  "m": "to write",
+  "f": {
+   "masu": {
+    "w": "書きます",
+    "r": "かきます",
+    "ro": "kakimasu"
+   },
+   "nai": {
+    "w": "書かない",
+    "r": "かかない",
+    "ro": "kakanai"
+   },
+   "te": {
+    "w": "書いて",
+    "r": "かいて",
+    "ro": "kaite"
+   },
+   "ta": {
+    "w": "書いた",
+    "r": "かいた",
+    "ro": "kaita"
+   },
+   "nakatta": {
+    "w": "書かなかった",
+    "r": "かかなかった",
+    "ro": "kakanakatta"
+   },
+   "potential": {
+    "w": "書ける",
+    "r": "かける",
+    "ro": "kakeru"
+   },
+   "volitional": {
+    "w": "書こう",
+    "r": "かこう",
+    "ro": "kakou"
+   },
+   "ba": {
+    "w": "書けば",
+    "r": "かけば",
+    "ro": "kakeba"
+   }
+  }
+ },
+ {
+  "id": "cj-oyogu",
+  "ty": "u",
+  "w": "泳ぐ",
+  "r": "およぐ",
+  "ro": "oyogu",
+  "m": "to swim",
+  "f": {
+   "masu": {
+    "w": "泳ぎます",
+    "r": "およぎます",
+    "ro": "oyogimasu"
+   },
+   "nai": {
+    "w": "泳がない",
+    "r": "およがない",
+    "ro": "oyoganai"
+   },
+   "te": {
+    "w": "泳いで",
+    "r": "およいで",
+    "ro": "oyoide"
+   },
+   "ta": {
+    "w": "泳いだ",
+    "r": "およいだ",
+    "ro": "oyoida"
+   },
+   "nakatta": {
+    "w": "泳がなかった",
+    "r": "およがなかった",
+    "ro": "oyoganakatta"
+   },
+   "potential": {
+    "w": "泳げる",
+    "r": "およげる",
+    "ro": "oyogeru"
+   },
+   "volitional": {
+    "w": "泳ごう",
+    "r": "およごう",
+    "ro": "oyogou"
+   },
+   "ba": {
+    "w": "泳げば",
+    "r": "およげば",
+    "ro": "oyogeba"
+   }
+  }
+ },
+ {
+  "id": "cj-kaeru",
+  "ty": "u",
+  "w": "帰る",
+  "r": "かえる",
+  "ro": "kaeru",
+  "m": "to return home",
+  "f": {
+   "masu": {
+    "w": "帰ります",
+    "r": "かえります",
+    "ro": "kaerimasu"
+   },
+   "nai": {
+    "w": "帰らない",
+    "r": "かえらない",
+    "ro": "kaeranai"
+   },
+   "te": {
+    "w": "帰って",
+    "r": "かえって",
+    "ro": "kaette"
+   },
+   "ta": {
+    "w": "帰った",
+    "r": "かえった",
+    "ro": "kaetta"
+   },
+   "nakatta": {
+    "w": "帰らなかった",
+    "r": "かえらなかった",
+    "ro": "kaeranakatta"
+   },
+   "potential": {
+    "w": "帰れる",
+    "r": "かえれる",
+    "ro": "kaereru"
+   },
+   "volitional": {
+    "w": "帰ろう",
+    "r": "かえろう",
+    "ro": "kaerou"
+   },
+   "ba": {
+    "w": "帰れば",
+    "r": "かえれば",
+    "ro": "kaereba"
+   }
+  }
+ },
+ {
+  "id": "cj-hairu",
+  "ty": "u",
+  "w": "入る",
+  "r": "はいる",
+  "ro": "hairu",
+  "m": "to enter",
+  "f": {
+   "masu": {
+    "w": "入ります",
+    "r": "はいります",
+    "ro": "hairimasu"
+   },
+   "nai": {
+    "w": "入らない",
+    "r": "はいらない",
+    "ro": "hairanai"
+   },
+   "te": {
+    "w": "入って",
+    "r": "はいって",
+    "ro": "haitte"
+   },
+   "ta": {
+    "w": "入った",
+    "r": "はいった",
+    "ro": "haitta"
+   },
+   "nakatta": {
+    "w": "入らなかった",
+    "r": "はいらなかった",
+    "ro": "hairanakatta"
+   },
+   "potential": {
+    "w": "入れる",
+    "r": "はいれる",
+    "ro": "haireru"
+   },
+   "volitional": {
+    "w": "入ろう",
+    "r": "はいろう",
+    "ro": "hairou"
+   },
+   "ba": {
+    "w": "入れば",
+    "r": "はいれば",
+    "ro": "haireba"
+   }
+  }
+ },
+ {
+  "id": "cj-au",
+  "ty": "u",
+  "w": "会う",
+  "r": "あう",
+  "ro": "au",
+  "m": "to meet",
+  "f": {
+   "masu": {
+    "w": "会います",
+    "r": "あいます",
+    "ro": "aimasu"
+   },
+   "nai": {
+    "w": "会わない",
+    "r": "あわない",
+    "ro": "awanai"
+   },
+   "te": {
+    "w": "会って",
+    "r": "あって",
+    "ro": "atte"
+   },
+   "ta": {
+    "w": "会った",
+    "r": "あった",
+    "ro": "atta"
+   },
+   "nakatta": {
+    "w": "会わなかった",
+    "r": "あわなかった",
+    "ro": "awanakatta"
+   },
+   "potential": {
+    "w": "会える",
+    "r": "あえる",
+    "ro": "aeru"
+   },
+   "volitional": {
+    "w": "会おう",
+    "r": "あおう",
+    "ro": "aou"
+   },
+   "ba": {
+    "w": "会えば",
+    "r": "あえば",
+    "ro": "aeba"
+   }
+  }
+ },
+ {
+  "id": "cj-tsukau",
+  "ty": "u",
+  "w": "使う",
+  "r": "つかう",
+  "ro": "tsukau",
+  "m": "to use",
+  "f": {
+   "masu": {
+    "w": "使います",
+    "r": "つかいます",
+    "ro": "tsukaimasu"
+   },
+   "nai": {
+    "w": "使わない",
+    "r": "つかわない",
+    "ro": "tsukawanai"
+   },
+   "te": {
+    "w": "使って",
+    "r": "つかって",
+    "ro": "tsukatte"
+   },
+   "ta": {
+    "w": "使った",
+    "r": "つかった",
+    "ro": "tsukatta"
+   },
+   "nakatta": {
+    "w": "使わなかった",
+    "r": "つかわなかった",
+    "ro": "tsukawanakatta"
+   },
+   "potential": {
+    "w": "使える",
+    "r": "つかえる",
+    "ro": "tsukaeru"
+   },
+   "volitional": {
+    "w": "使おう",
+    "r": "つかおう",
+    "ro": "tsukaou"
+   },
+   "ba": {
+    "w": "使えば",
+    "r": "つかえば",
+    "ro": "tsukaeba"
+   }
+  }
+ },
+ {
+  "id": "cj-motsu",
+  "ty": "u",
+  "w": "持つ",
+  "r": "もつ",
+  "ro": "motsu",
+  "m": "to hold",
+  "f": {
+   "masu": {
+    "w": "持ちます",
+    "r": "もちます",
+    "ro": "mochimasu"
+   },
+   "nai": {
+    "w": "持たない",
+    "r": "もたない",
+    "ro": "motanai"
+   },
+   "te": {
+    "w": "持って",
+    "r": "もって",
+    "ro": "motte"
+   },
+   "ta": {
+    "w": "持った",
+    "r": "もった",
+    "ro": "motta"
+   },
+   "nakatta": {
+    "w": "持たなかった",
+    "r": "もたなかった",
+    "ro": "motanakatta"
+   },
+   "potential": {
+    "w": "持てる",
+    "r": "もてる",
+    "ro": "moteru"
+   },
+   "volitional": {
+    "w": "持とう",
+    "r": "もとう",
+    "ro": "motou"
+   },
+   "ba": {
+    "w": "持てば",
+    "r": "もてば",
+    "ro": "moteba"
+   }
+  }
+ },
+ {
+  "id": "cj-nomu",
+  "ty": "u",
+  "w": "飲む",
+  "r": "のむ",
+  "ro": "nomu",
+  "m": "to drink",
+  "f": {
+   "masu": {
+    "w": "飲みます",
+    "r": "のみます",
+    "ro": "nomimasu"
+   },
+   "nai": {
+    "w": "飲まない",
+    "r": "のまない",
+    "ro": "nomanai"
+   },
+   "te": {
+    "w": "飲んで",
+    "r": "のんで",
+    "ro": "nonde"
+   },
+   "ta": {
+    "w": "飲んだ",
+    "r": "のんだ",
+    "ro": "nonda"
+   },
+   "nakatta": {
+    "w": "飲まなかった",
+    "r": "のまなかった",
+    "ro": "nomanakatta"
+   },
+   "potential": {
+    "w": "飲める",
+    "r": "のめる",
+    "ro": "nomeru"
+   },
+   "volitional": {
+    "w": "飲もう",
+    "r": "のもう",
+    "ro": "nomou"
+   },
+   "ba": {
+    "w": "飲めば",
+    "r": "のめば",
+    "ro": "nomeba"
+   }
+  }
+ },
+ {
+  "id": "cj-tsukuru",
+  "ty": "u",
+  "w": "作る",
+  "r": "つくる",
+  "ro": "tsukuru",
+  "m": "to make",
+  "f": {
+   "masu": {
+    "w": "作ります",
+    "r": "つくります",
+    "ro": "tsukurimasu"
+   },
+   "nai": {
+    "w": "作らない",
+    "r": "つくらない",
+    "ro": "tsukuranai"
+   },
+   "te": {
+    "w": "作って",
+    "r": "つくって",
+    "ro": "tsukutte"
+   },
+   "ta": {
+    "w": "作った",
+    "r": "つくった",
+    "ro": "tsukutta"
+   },
+   "nakatta": {
+    "w": "作らなかった",
+    "r": "つくらなかった",
+    "ro": "tsukuranakatta"
+   },
+   "potential": {
+    "w": "作れる",
+    "r": "つくれる",
+    "ro": "tsukureru"
+   },
+   "volitional": {
+    "w": "作ろう",
+    "r": "つくろう",
+    "ro": "tsukurou"
+   },
+   "ba": {
+    "w": "作れば",
+    "r": "つくれば",
+    "ro": "tsukureba"
+   }
+  }
+ },
+ {
+  "id": "cj-aruku",
+  "ty": "u",
+  "w": "歩く",
+  "r": "あるく",
+  "ro": "aruku",
+  "m": "to walk",
+  "f": {
+   "masu": {
+    "w": "歩きます",
+    "r": "あるきます",
+    "ro": "arukimasu"
+   },
+   "nai": {
+    "w": "歩かない",
+    "r": "あるかない",
+    "ro": "arukanai"
+   },
+   "te": {
+    "w": "歩いて",
+    "r": "あるいて",
+    "ro": "aruite"
+   },
+   "ta": {
+    "w": "歩いた",
+    "r": "あるいた",
+    "ro": "aruita"
+   },
+   "nakatta": {
+    "w": "歩かなかった",
+    "r": "あるかなかった",
+    "ro": "arukanakatta"
+   },
+   "potential": {
+    "w": "歩ける",
+    "r": "あるける",
+    "ro": "arukeru"
+   },
+   "volitional": {
+    "w": "歩こう",
+    "r": "あるこう",
+    "ro": "arukou"
+   },
+   "ba": {
+    "w": "歩けば",
+    "r": "あるけば",
+    "ro": "arukeba"
+   }
+  }
+ },
+ {
+  "id": "cj-tatsu",
+  "ty": "u",
+  "w": "立つ",
+  "r": "たつ",
+  "ro": "tatsu",
+  "m": "to stand",
+  "f": {
+   "masu": {
+    "w": "立ちます",
+    "r": "たちます",
+    "ro": "tachimasu"
+   },
+   "nai": {
+    "w": "立たない",
+    "r": "たたない",
+    "ro": "tatanai"
+   },
+   "te": {
+    "w": "立って",
+    "r": "たって",
+    "ro": "tatte"
+   },
+   "ta": {
+    "w": "立った",
+    "r": "たった",
+    "ro": "tatta"
+   },
+   "nakatta": {
+    "w": "立たなかった",
+    "r": "たたなかった",
+    "ro": "tatanakatta"
+   },
+   "potential": {
+    "w": "立てる",
+    "r": "たてる",
+    "ro": "tateru"
+   },
+   "volitional": {
+    "w": "立とう",
+    "r": "たとう",
+    "ro": "tatou"
+   },
+   "ba": {
+    "w": "立てば",
+    "r": "たてば",
+    "ro": "tateba"
+   }
+  }
+ },
+ {
+  "id": "cj-noru",
+  "ty": "u",
+  "w": "乗る",
+  "r": "のる",
+  "ro": "noru",
+  "m": "to ride",
+  "f": {
+   "masu": {
+    "w": "乗ります",
+    "r": "のります",
+    "ro": "norimasu"
+   },
+   "nai": {
+    "w": "乗らない",
+    "r": "のらない",
+    "ro": "noranai"
+   },
+   "te": {
+    "w": "乗って",
+    "r": "のって",
+    "ro": "notte"
+   },
+   "ta": {
+    "w": "乗った",
+    "r": "のった",
+    "ro": "notta"
+   },
+   "nakatta": {
+    "w": "乗らなかった",
+    "r": "のらなかった",
+    "ro": "noranakatta"
+   },
+   "potential": {
+    "w": "乗れる",
+    "r": "のれる",
+    "ro": "noreru"
+   },
+   "volitional": {
+    "w": "乗ろう",
+    "r": "のろう",
+    "ro": "norou"
+   },
+   "ba": {
+    "w": "乗れば",
+    "r": "のれば",
+    "ro": "noreba"
+   }
+  }
+ },
+ {
+  "id": "cj-yasumu",
+  "ty": "u",
+  "w": "休む",
+  "r": "やすむ",
+  "ro": "yasumu",
+  "m": "to rest",
+  "f": {
+   "masu": {
+    "w": "休みます",
+    "r": "やすみます",
+    "ro": "yasumimasu"
+   },
+   "nai": {
+    "w": "休まない",
+    "r": "やすまない",
+    "ro": "yasumanai"
+   },
+   "te": {
+    "w": "休んで",
+    "r": "やすんで",
+    "ro": "yasunde"
+   },
+   "ta": {
+    "w": "休んだ",
+    "r": "やすんだ",
+    "ro": "yasunda"
+   },
+   "nakatta": {
+    "w": "休まなかった",
+    "r": "やすまなかった",
+    "ro": "yasumanakatta"
+   },
+   "potential": {
+    "w": "休める",
+    "r": "やすめる",
+    "ro": "yasumeru"
+   },
+   "volitional": {
+    "w": "休もう",
+    "r": "やすもう",
+    "ro": "yasumou"
+   },
+   "ba": {
+    "w": "休めば",
+    "r": "やすめば",
+    "ro": "yasumeba"
+   }
+  }
+ },
+ {
+  "id": "cj-taberu",
+  "ty": "ru",
+  "w": "食べる",
+  "r": "たべる",
+  "ro": "taberu",
+  "m": "to eat",
+  "f": {
+   "masu": {
+    "w": "食べます",
+    "r": "たべます",
+    "ro": "tabemasu"
+   },
+   "nai": {
+    "w": "食べない",
+    "r": "たべない",
+    "ro": "tabenai"
+   },
+   "te": {
+    "w": "食べて",
+    "r": "たべて",
+    "ro": "tabete"
+   },
+   "ta": {
+    "w": "食べた",
+    "r": "たべた",
+    "ro": "tabeta"
+   },
+   "nakatta": {
+    "w": "食べなかった",
+    "r": "たべなかった",
+    "ro": "tabenakatta"
+   },
+   "potential": {
+    "w": "食べられる",
+    "r": "たべられる",
+    "ro": "taberareru"
+   },
+   "volitional": {
+    "w": "食べよう",
+    "r": "たべよう",
+    "ro": "tabeyou"
+   },
+   "ba": {
+    "w": "食べれば",
+    "r": "たべれば",
+    "ro": "tabereba"
+   }
+  }
+ },
+ {
+  "id": "cj-miru",
+  "ty": "ru",
+  "w": "見る",
+  "r": "みる",
+  "ro": "miru",
+  "m": "to see",
+  "f": {
+   "masu": {
+    "w": "見ます",
+    "r": "みます",
+    "ro": "mimasu"
+   },
+   "nai": {
+    "w": "見ない",
+    "r": "みない",
+    "ro": "minai"
+   },
+   "te": {
+    "w": "見て",
+    "r": "みて",
+    "ro": "mite"
+   },
+   "ta": {
+    "w": "見た",
+    "r": "みた",
+    "ro": "mita"
+   },
+   "nakatta": {
+    "w": "見なかった",
+    "r": "みなかった",
+    "ro": "minakatta"
+   },
+   "potential": {
+    "w": "見られる",
+    "r": "みられる",
+    "ro": "mirareru"
+   },
+   "volitional": {
+    "w": "見よう",
+    "r": "みよう",
+    "ro": "miyou"
+   },
+   "ba": {
+    "w": "見れば",
+    "r": "みれば",
+    "ro": "mireba"
+   }
+  }
+ },
+ {
+  "id": "cj-okiru",
+  "ty": "ru",
+  "w": "起きる",
+  "r": "おきる",
+  "ro": "okiru",
+  "m": "to wake up",
+  "f": {
+   "masu": {
+    "w": "起きます",
+    "r": "おきます",
+    "ro": "okimasu"
+   },
+   "nai": {
+    "w": "起きない",
+    "r": "おきない",
+    "ro": "okinai"
+   },
+   "te": {
+    "w": "起きて",
+    "r": "おきて",
+    "ro": "okite"
+   },
+   "ta": {
+    "w": "起きた",
+    "r": "おきた",
+    "ro": "okita"
+   },
+   "nakatta": {
+    "w": "起きなかった",
+    "r": "おきなかった",
+    "ro": "okinakatta"
+   },
+   "potential": {
+    "w": "起きられる",
+    "r": "おきられる",
+    "ro": "okirareru"
+   },
+   "volitional": {
+    "w": "起きよう",
+    "r": "おきよう",
+    "ro": "okiyou"
+   },
+   "ba": {
+    "w": "起きれば",
+    "r": "おきれば",
+    "ro": "okireba"
+   }
+  }
+ },
+ {
+  "id": "cj-neru",
+  "ty": "ru",
+  "w": "寝る",
+  "r": "ねる",
+  "ro": "neru",
+  "m": "to sleep",
+  "f": {
+   "masu": {
+    "w": "寝ます",
+    "r": "ねます",
+    "ro": "nemasu"
+   },
+   "nai": {
+    "w": "寝ない",
+    "r": "ねない",
+    "ro": "nenai"
+   },
+   "te": {
+    "w": "寝て",
+    "r": "ねて",
+    "ro": "nete"
+   },
+   "ta": {
+    "w": "寝た",
+    "r": "ねた",
+    "ro": "neta"
+   },
+   "nakatta": {
+    "w": "寝なかった",
+    "r": "ねなかった",
+    "ro": "nenakatta"
+   },
+   "potential": {
+    "w": "寝られる",
+    "r": "ねられる",
+    "ro": "nerareru"
+   },
+   "volitional": {
+    "w": "寝よう",
+    "r": "ねよう",
+    "ro": "neyou"
+   },
+   "ba": {
+    "w": "寝れば",
+    "r": "ねれば",
+    "ro": "nereba"
+   }
+  }
+ },
+ {
+  "id": "cj-oshieru",
+  "ty": "ru",
+  "w": "教える",
+  "r": "おしえる",
+  "ro": "oshieru",
+  "m": "to teach",
+  "f": {
+   "masu": {
+    "w": "教えます",
+    "r": "おしえます",
+    "ro": "oshiemasu"
+   },
+   "nai": {
+    "w": "教えない",
+    "r": "おしえない",
+    "ro": "oshienai"
+   },
+   "te": {
+    "w": "教えて",
+    "r": "おしえて",
+    "ro": "oshiete"
+   },
+   "ta": {
+    "w": "教えた",
+    "r": "おしえた",
+    "ro": "oshieta"
+   },
+   "nakatta": {
+    "w": "教えなかった",
+    "r": "おしえなかった",
+    "ro": "oshienakatta"
+   },
+   "potential": {
+    "w": "教えられる",
+    "r": "おしえられる",
+    "ro": "oshierareru"
+   },
+   "volitional": {
+    "w": "教えよう",
+    "r": "おしえよう",
+    "ro": "oshieyou"
+   },
+   "ba": {
+    "w": "教えれば",
+    "r": "おしえれば",
+    "ro": "oshiereba"
+   }
+  }
+ },
+ {
+  "id": "cj-oboeru",
+  "ty": "ru",
+  "w": "覚える",
+  "r": "おぼえる",
+  "ro": "oboeru",
+  "m": "to remember",
+  "f": {
+   "masu": {
+    "w": "覚えます",
+    "r": "おぼえます",
+    "ro": "oboemasu"
+   },
+   "nai": {
+    "w": "覚えない",
+    "r": "おぼえない",
+    "ro": "oboenai"
+   },
+   "te": {
+    "w": "覚えて",
+    "r": "おぼえて",
+    "ro": "oboete"
+   },
+   "ta": {
+    "w": "覚えた",
+    "r": "おぼえた",
+    "ro": "oboeta"
+   },
+   "nakatta": {
+    "w": "覚えなかった",
+    "r": "おぼえなかった",
+    "ro": "oboenakatta"
+   },
+   "potential": {
+    "w": "覚えられる",
+    "r": "おぼえられる",
+    "ro": "oboerareru"
+   },
+   "volitional": {
+    "w": "覚えよう",
+    "r": "おぼえよう",
+    "ro": "oboeyou"
+   },
+   "ba": {
+    "w": "覚えれば",
+    "r": "おぼえれば",
+    "ro": "oboereba"
+   }
+  }
+ },
+ {
+  "id": "cj-kiru",
+  "ty": "ru",
+  "w": "着る",
+  "r": "きる",
+  "ro": "kiru",
+  "m": "to wear",
+  "f": {
+   "masu": {
+    "w": "着ます",
+    "r": "きます",
+    "ro": "kimasu"
+   },
+   "nai": {
+    "w": "着ない",
+    "r": "きない",
+    "ro": "kinai"
+   },
+   "te": {
+    "w": "着て",
+    "r": "きて",
+    "ro": "kite"
+   },
+   "ta": {
+    "w": "着た",
+    "r": "きた",
+    "ro": "kita"
+   },
+   "nakatta": {
+    "w": "着なかった",
+    "r": "きなかった",
+    "ro": "kinakatta"
+   },
+   "potential": {
+    "w": "着られる",
+    "r": "きられる",
+    "ro": "kirareru"
+   },
+   "volitional": {
+    "w": "着よう",
+    "r": "きよう",
+    "ro": "kiyou"
+   },
+   "ba": {
+    "w": "着れば",
+    "r": "きれば",
+    "ro": "kireba"
+   }
+  }
+ },
+ {
+  "id": "cj-akeru",
+  "ty": "ru",
+  "w": "開ける",
+  "r": "あける",
+  "ro": "akeru",
+  "m": "to open",
+  "f": {
+   "masu": {
+    "w": "開けます",
+    "r": "あけます",
+    "ro": "akemasu"
+   },
+   "nai": {
+    "w": "開けない",
+    "r": "あけない",
+    "ro": "akenai"
+   },
+   "te": {
+    "w": "開けて",
+    "r": "あけて",
+    "ro": "akete"
+   },
+   "ta": {
+    "w": "開けた",
+    "r": "あけた",
+    "ro": "aketa"
+   },
+   "nakatta": {
+    "w": "開けなかった",
+    "r": "あけなかった",
+    "ro": "akenakatta"
+   },
+   "potential": {
+    "w": "開けられる",
+    "r": "あけられる",
+    "ro": "akerareru"
+   },
+   "volitional": {
+    "w": "開けよう",
+    "r": "あけよう",
+    "ro": "akeyou"
+   },
+   "ba": {
+    "w": "開ければ",
+    "r": "あければ",
+    "ro": "akereba"
+   }
+  }
+ },
+ {
+  "id": "cj-shimeru",
+  "ty": "ru",
+  "w": "閉める",
+  "r": "しめる",
+  "ro": "shimeru",
+  "m": "to close",
+  "f": {
+   "masu": {
+    "w": "閉めます",
+    "r": "しめます",
+    "ro": "shimemasu"
+   },
+   "nai": {
+    "w": "閉めない",
+    "r": "しめない",
+    "ro": "shimenai"
+   },
+   "te": {
+    "w": "閉めて",
+    "r": "しめて",
+    "ro": "shimete"
+   },
+   "ta": {
+    "w": "閉めた",
+    "r": "しめた",
+    "ro": "shimeta"
+   },
+   "nakatta": {
+    "w": "閉めなかった",
+    "r": "しめなかった",
+    "ro": "shimenakatta"
+   },
+   "potential": {
+    "w": "閉められる",
+    "r": "しめられる",
+    "ro": "shimerareru"
+   },
+   "volitional": {
+    "w": "閉めよう",
+    "r": "しめよう",
+    "ro": "shimeyou"
+   },
+   "ba": {
+    "w": "閉めれば",
+    "r": "しめれば",
+    "ro": "shimereba"
+   }
+  }
+ },
+ {
+  "id": "cj-deru",
+  "ty": "ru",
+  "w": "出る",
+  "r": "でる",
+  "ro": "deru",
+  "m": "to go out",
+  "f": {
+   "masu": {
+    "w": "出ます",
+    "r": "でます",
+    "ro": "demasu"
+   },
+   "nai": {
+    "w": "出ない",
+    "r": "でない",
+    "ro": "denai"
+   },
+   "te": {
+    "w": "出て",
+    "r": "でて",
+    "ro": "dete"
+   },
+   "ta": {
+    "w": "出た",
+    "r": "でた",
+    "ro": "deta"
+   },
+   "nakatta": {
+    "w": "出なかった",
+    "r": "でなかった",
+    "ro": "denakatta"
+   },
+   "potential": {
+    "w": "出られる",
+    "r": "でられる",
+    "ro": "derareru"
+   },
+   "volitional": {
+    "w": "出よう",
+    "r": "でよう",
+    "ro": "deyou"
+   },
+   "ba": {
+    "w": "出れば",
+    "r": "でれば",
+    "ro": "dereba"
+   }
+  }
+ },
+ {
+  "id": "cj-kariru",
+  "ty": "ru",
+  "w": "借りる",
+  "r": "かりる",
+  "ro": "kariru",
+  "m": "to borrow",
+  "f": {
+   "masu": {
+    "w": "借ります",
+    "r": "かります",
+    "ro": "karimasu"
+   },
+   "nai": {
+    "w": "借りない",
+    "r": "かりない",
+    "ro": "karinai"
+   },
+   "te": {
+    "w": "借りて",
+    "r": "かりて",
+    "ro": "karite"
+   },
+   "ta": {
+    "w": "借りた",
+    "r": "かりた",
+    "ro": "karita"
+   },
+   "nakatta": {
+    "w": "借りなかった",
+    "r": "かりなかった",
+    "ro": "karinakatta"
+   },
+   "potential": {
+    "w": "借りられる",
+    "r": "かりられる",
+    "ro": "karirareru"
+   },
+   "volitional": {
+    "w": "借りよう",
+    "r": "かりよう",
+    "ro": "kariyou"
+   },
+   "ba": {
+    "w": "借りれば",
+    "r": "かりれば",
+    "ro": "karireba"
+   }
+  }
+ },
+ {
+  "id": "cj-kangaeru",
+  "ty": "ru",
+  "w": "考える",
+  "r": "かんがえる",
+  "ro": "kangaeru",
+  "m": "to think",
+  "f": {
+   "masu": {
+    "w": "考えます",
+    "r": "かんがえます",
+    "ro": "kangaemasu"
+   },
+   "nai": {
+    "w": "考えない",
+    "r": "かんがえない",
+    "ro": "kangaenai"
+   },
+   "te": {
+    "w": "考えて",
+    "r": "かんがえて",
+    "ro": "kangaete"
+   },
+   "ta": {
+    "w": "考えた",
+    "r": "かんがえた",
+    "ro": "kangaeta"
+   },
+   "nakatta": {
+    "w": "考えなかった",
+    "r": "かんがえなかった",
+    "ro": "kangaenakatta"
+   },
+   "potential": {
+    "w": "考えられる",
+    "r": "かんがえられる",
+    "ro": "kangaerareru"
+   },
+   "volitional": {
+    "w": "考えよう",
+    "r": "かんがえよう",
+    "ro": "kangaeyou"
+   },
+   "ba": {
+    "w": "考えれば",
+    "r": "かんがえれば",
+    "ro": "kangaereba"
+   }
+  }
+ },
+ {
+  "id": "cj-wasureru",
+  "ty": "ru",
+  "w": "忘れる",
+  "r": "わすれる",
+  "ro": "wasureru",
+  "m": "to forget",
+  "f": {
+   "masu": {
+    "w": "忘れます",
+    "r": "わすれます",
+    "ro": "wasuremasu"
+   },
+   "nai": {
+    "w": "忘れない",
+    "r": "わすれない",
+    "ro": "wasurenai"
+   },
+   "te": {
+    "w": "忘れて",
+    "r": "わすれて",
+    "ro": "wasurete"
+   },
+   "ta": {
+    "w": "忘れた",
+    "r": "わすれた",
+    "ro": "wasureta"
+   },
+   "nakatta": {
+    "w": "忘れなかった",
+    "r": "わすれなかった",
+    "ro": "wasurenakatta"
+   },
+   "potential": {
+    "w": "忘れられる",
+    "r": "わすれられる",
+    "ro": "wasurerareru"
+   },
+   "volitional": {
+    "w": "忘れよう",
+    "r": "わすれよう",
+    "ro": "wasureyou"
+   },
+   "ba": {
+    "w": "忘れれば",
+    "r": "わすれれば",
+    "ro": "wasurereba"
+   }
+  }
+ },
+ {
+  "id": "cj-hajimeru",
+  "ty": "ru",
+  "w": "始める",
+  "r": "はじめる",
+  "ro": "hajimeru",
+  "m": "to begin",
+  "f": {
+   "masu": {
+    "w": "始めます",
+    "r": "はじめます",
+    "ro": "hajimemasu"
+   },
+   "nai": {
+    "w": "始めない",
+    "r": "はじめない",
+    "ro": "hajimenai"
+   },
+   "te": {
+    "w": "始めて",
+    "r": "はじめて",
+    "ro": "hajimete"
+   },
+   "ta": {
+    "w": "始めた",
+    "r": "はじめた",
+    "ro": "hajimeta"
+   },
+   "nakatta": {
+    "w": "始めなかった",
+    "r": "はじめなかった",
+    "ro": "hajimenakatta"
+   },
+   "potential": {
+    "w": "始められる",
+    "r": "はじめられる",
+    "ro": "hajimerareru"
+   },
+   "volitional": {
+    "w": "始めよう",
+    "r": "はじめよう",
+    "ro": "hajimeyou"
+   },
+   "ba": {
+    "w": "始めれば",
+    "r": "はじめれば",
+    "ro": "hajimereba"
+   }
+  }
+ },
+ {
+  "id": "cj-oriru",
+  "ty": "ru",
+  "w": "降りる",
+  "r": "おりる",
+  "ro": "oriru",
+  "m": "to get off",
+  "f": {
+   "masu": {
+    "w": "降ります",
+    "r": "おります",
+    "ro": "orimasu"
+   },
+   "nai": {
+    "w": "降りない",
+    "r": "おりない",
+    "ro": "orinai"
+   },
+   "te": {
+    "w": "降りて",
+    "r": "おりて",
+    "ro": "orite"
+   },
+   "ta": {
+    "w": "降りた",
+    "r": "おりた",
+    "ro": "orita"
+   },
+   "nakatta": {
+    "w": "降りなかった",
+    "r": "おりなかった",
+    "ro": "orinakatta"
+   },
+   "potential": {
+    "w": "降りられる",
+    "r": "おりられる",
+    "ro": "orirareru"
+   },
+   "volitional": {
+    "w": "降りよう",
+    "r": "おりよう",
+    "ro": "oriyou"
+   },
+   "ba": {
+    "w": "降りれば",
+    "r": "おりれば",
+    "ro": "orireba"
+   }
+  }
+ },
+ {
+  "id": "cj-tsukareru",
+  "ty": "ru",
+  "w": "疲れる",
+  "r": "つかれる",
+  "ro": "tsukareru",
+  "m": "to get tired",
+  "f": {
+   "masu": {
+    "w": "疲れます",
+    "r": "つかれます",
+    "ro": "tsukaremasu"
+   },
+   "nai": {
+    "w": "疲れない",
+    "r": "つかれない",
+    "ro": "tsukarenai"
+   },
+   "te": {
+    "w": "疲れて",
+    "r": "つかれて",
+    "ro": "tsukarete"
+   },
+   "ta": {
+    "w": "疲れた",
+    "r": "つかれた",
+    "ro": "tsukareta"
+   },
+   "nakatta": {
+    "w": "疲れなかった",
+    "r": "つかれなかった",
+    "ro": "tsukarenakatta"
+   },
+   "potential": {
+    "w": "疲れられる",
+    "r": "つかれられる",
+    "ro": "tsukarerareru"
+   },
+   "volitional": {
+    "w": "疲れよう",
+    "r": "つかれよう",
+    "ro": "tsukareyou"
+   },
+   "ba": {
+    "w": "疲れれば",
+    "r": "つかれれば",
+    "ro": "tsukarereba"
+   }
+  }
+ },
+ {
+  "id": "cj-kotaeru",
+  "ty": "ru",
+  "w": "答える",
+  "r": "こたえる",
+  "ro": "kotaeru",
+  "m": "to answer",
+  "f": {
+   "masu": {
+    "w": "答えます",
+    "r": "こたえます",
+    "ro": "kotaemasu"
+   },
+   "nai": {
+    "w": "答えない",
+    "r": "こたえない",
+    "ro": "kotaenai"
+   },
+   "te": {
+    "w": "答えて",
+    "r": "こたえて",
+    "ro": "kotaete"
+   },
+   "ta": {
+    "w": "答えた",
+    "r": "こたえた",
+    "ro": "kotaeta"
+   },
+   "nakatta": {
+    "w": "答えなかった",
+    "r": "こたえなかった",
+    "ro": "kotaenakatta"
+   },
+   "potential": {
+    "w": "答えられる",
+    "r": "こたえられる",
+    "ro": "kotaerareru"
+   },
+   "volitional": {
+    "w": "答えよう",
+    "r": "こたえよう",
+    "ro": "kotaeyou"
+   },
+   "ba": {
+    "w": "答えれば",
+    "r": "こたえれば",
+    "ro": "kotaereba"
+   }
+  }
+ },
+ {
+  "id": "cj-suru",
+  "ty": "irr",
+  "w": "する",
+  "r": "する",
+  "ro": "suru",
+  "m": "to do",
+  "f": {
+   "masu": {
+    "w": "します",
+    "r": "します",
+    "ro": "shimasu"
+   },
+   "nai": {
+    "w": "しない",
+    "r": "しない",
+    "ro": "shinai"
+   },
+   "te": {
+    "w": "して",
+    "r": "して",
+    "ro": "shite"
+   },
+   "ta": {
+    "w": "した",
+    "r": "した",
+    "ro": "shita"
+   },
+   "nakatta": {
+    "w": "しなかった",
+    "r": "しなかった",
+    "ro": "shinakatta"
+   },
+   "potential": {
+    "w": "できる",
+    "r": "できる",
+    "ro": "dekiru"
+   },
+   "volitional": {
+    "w": "しよう",
+    "r": "しよう",
+    "ro": "shiyou"
+   },
+   "ba": {
+    "w": "すれば",
+    "r": "すれば",
+    "ro": "sureba"
+   }
+  }
+ },
+ {
+  "id": "cj-kuru",
+  "ty": "irr",
+  "w": "来る",
+  "r": "くる",
+  "ro": "kuru",
+  "m": "to come",
+  "f": {
+   "masu": {
+    "w": "来ます",
+    "r": "きます",
+    "ro": "kimasu"
+   },
+   "nai": {
+    "w": "来ない",
+    "r": "こない",
+    "ro": "konai"
+   },
+   "te": {
+    "w": "来て",
+    "r": "きて",
+    "ro": "kite"
+   },
+   "ta": {
+    "w": "来た",
+    "r": "きた",
+    "ro": "kita"
+   },
+   "nakatta": {
+    "w": "来なかった",
+    "r": "こなかった",
+    "ro": "konakatta"
+   },
+   "potential": {
+    "w": "来られる",
+    "r": "こられる",
+    "ro": "korareru"
+   },
+   "volitional": {
+    "w": "来よう",
+    "r": "こよう",
+    "ro": "koyou"
+   },
+   "ba": {
+    "w": "来れば",
+    "r": "くれば",
+    "ro": "kureba"
+   }
+  }
+ },
+ {
+  "id": "cj-benkyousuru",
+  "ty": "irr",
+  "w": "勉強する",
+  "r": "べんきょうする",
+  "ro": "benkyousuru",
+  "m": "to study",
+  "f": {
+   "masu": {
+    "w": "勉強します",
+    "r": "べんきょうします",
+    "ro": "benkyoushimasu"
+   },
+   "nai": {
+    "w": "勉強しない",
+    "r": "べんきょうしない",
+    "ro": "benkyoushinai"
+   },
+   "te": {
+    "w": "勉強して",
+    "r": "べんきょうして",
+    "ro": "benkyoushite"
+   },
+   "ta": {
+    "w": "勉強した",
+    "r": "べんきょうした",
+    "ro": "benkyoushita"
+   },
+   "nakatta": {
+    "w": "勉強しなかった",
+    "r": "べんきょうしなかった",
+    "ro": "benkyoushinakatta"
+   },
+   "potential": {
+    "w": "勉強できる",
+    "r": "べんきょうできる",
+    "ro": "benkyoudekiru"
+   },
+   "volitional": {
+    "w": "勉強しよう",
+    "r": "べんきょうしよう",
+    "ro": "benkyoushiyou"
+   },
+   "ba": {
+    "w": "勉強すれば",
+    "r": "べんきょうすれば",
+    "ro": "benkyousureba"
+   }
+  }
+ },
+ {
+  "id": "cj-sanposuru",
+  "ty": "irr",
+  "w": "散歩する",
+  "r": "さんぽする",
+  "ro": "sanposuru",
+  "m": "to take a walk",
+  "f": {
+   "masu": {
+    "w": "散歩します",
+    "r": "さんぽします",
+    "ro": "sanposhimasu"
+   },
+   "nai": {
+    "w": "散歩しない",
+    "r": "さんぽしない",
+    "ro": "sanposhinai"
+   },
+   "te": {
+    "w": "散歩して",
+    "r": "さんぽして",
+    "ro": "sanposhite"
+   },
+   "ta": {
+    "w": "散歩した",
+    "r": "さんぽした",
+    "ro": "sanposhita"
+   },
+   "nakatta": {
+    "w": "散歩しなかった",
+    "r": "さんぽしなかった",
+    "ro": "sanposhinakatta"
+   },
+   "potential": {
+    "w": "散歩できる",
+    "r": "さんぽできる",
+    "ro": "sanpodekiru"
+   },
+   "volitional": {
+    "w": "散歩しよう",
+    "r": "さんぽしよう",
+    "ro": "sanposhiyou"
+   },
+   "ba": {
+    "w": "散歩すれば",
+    "r": "さんぽすれば",
+    "ro": "sanposureba"
+   }
+  }
+ },
+ {
+  "id": "cj-soujisuru",
+  "ty": "irr",
+  "w": "掃除する",
+  "r": "そうじする",
+  "ro": "soujisuru",
+  "m": "to clean",
+  "f": {
+   "masu": {
+    "w": "掃除します",
+    "r": "そうじします",
+    "ro": "soujishimasu"
+   },
+   "nai": {
+    "w": "掃除しない",
+    "r": "そうじしない",
+    "ro": "soujishinai"
+   },
+   "te": {
+    "w": "掃除して",
+    "r": "そうじして",
+    "ro": "soujishite"
+   },
+   "ta": {
+    "w": "掃除した",
+    "r": "そうじした",
+    "ro": "soujishita"
+   },
+   "nakatta": {
+    "w": "掃除しなかった",
+    "r": "そうじしなかった",
+    "ro": "soujishinakatta"
+   },
+   "potential": {
+    "w": "掃除できる",
+    "r": "そうじできる",
+    "ro": "soujidekiru"
+   },
+   "volitional": {
+    "w": "掃除しよう",
+    "r": "そうじしよう",
+    "ro": "soujishiyou"
+   },
+   "ba": {
+    "w": "掃除すれば",
+    "r": "そうじすれば",
+    "ro": "soujisureba"
+   }
+  }
+ },
+ {
+  "id": "cj-takai",
+  "ty": "i",
+  "w": "高い",
+  "r": "たかい",
+  "ro": "takai",
+  "m": "expensive; tall",
+  "f": {
+   "past": {
+    "w": "高かった",
+    "r": "たかかった",
+    "ro": "takakatta"
+   },
+   "neg": {
+    "w": "高くない",
+    "r": "たかくない",
+    "ro": "takakunai"
+   },
+   "negpast": {
+    "w": "高くなかった",
+    "r": "たかくなかった",
+    "ro": "takakunakatta"
+   },
+   "te": {
+    "w": "高くて",
+    "r": "たかくて",
+    "ro": "takakute"
+   },
+   "adv": {
+    "w": "高く",
+    "r": "たかく",
+    "ro": "takaku"
+   },
+   "ba": {
+    "w": "高ければ",
+    "r": "たかければ",
+    "ro": "takakereba"
+   }
+  }
+ },
+ {
+  "id": "cj-yasui",
+  "ty": "i",
+  "w": "安い",
+  "r": "やすい",
+  "ro": "yasui",
+  "m": "cheap",
+  "f": {
+   "past": {
+    "w": "安かった",
+    "r": "やすかった",
+    "ro": "yasukatta"
+   },
+   "neg": {
+    "w": "安くない",
+    "r": "やすくない",
+    "ro": "yasukunai"
+   },
+   "negpast": {
+    "w": "安くなかった",
+    "r": "やすくなかった",
+    "ro": "yasukunakatta"
+   },
+   "te": {
+    "w": "安くて",
+    "r": "やすくて",
+    "ro": "yasukute"
+   },
+   "adv": {
+    "w": "安く",
+    "r": "やすく",
+    "ro": "yasuku"
+   },
+   "ba": {
+    "w": "安ければ",
+    "r": "やすければ",
+    "ro": "yasukereba"
+   }
+  }
+ },
+ {
+  "id": "cj-oishii",
+  "ty": "i",
+  "w": "おいしい",
+  "r": "おいしい",
+  "ro": "oishii",
+  "m": "delicious",
+  "f": {
+   "past": {
+    "w": "おいしかった",
+    "r": "おいしかった",
+    "ro": "oishikatta"
+   },
+   "neg": {
+    "w": "おいしくない",
+    "r": "おいしくない",
+    "ro": "oishikunai"
+   },
+   "negpast": {
+    "w": "おいしくなかった",
+    "r": "おいしくなかった",
+    "ro": "oishikunakatta"
+   },
+   "te": {
+    "w": "おいしくて",
+    "r": "おいしくて",
+    "ro": "oishikute"
+   },
+   "adv": {
+    "w": "おいしく",
+    "r": "おいしく",
+    "ro": "oishiku"
+   },
+   "ba": {
+    "w": "おいしければ",
+    "r": "おいしければ",
+    "ro": "oishikereba"
+   }
+  }
+ },
+ {
+  "id": "cj-tanoshii",
+  "ty": "i",
+  "w": "楽しい",
+  "r": "たのしい",
+  "ro": "tanoshii",
+  "m": "fun",
+  "f": {
+   "past": {
+    "w": "楽しかった",
+    "r": "たのしかった",
+    "ro": "tanoshikatta"
+   },
+   "neg": {
+    "w": "楽しくない",
+    "r": "たのしくない",
+    "ro": "tanoshikunai"
+   },
+   "negpast": {
+    "w": "楽しくなかった",
+    "r": "たのしくなかった",
+    "ro": "tanoshikunakatta"
+   },
+   "te": {
+    "w": "楽しくて",
+    "r": "たのしくて",
+    "ro": "tanoshikute"
+   },
+   "adv": {
+    "w": "楽しく",
+    "r": "たのしく",
+    "ro": "tanoshiku"
+   },
+   "ba": {
+    "w": "楽しければ",
+    "r": "たのしければ",
+    "ro": "tanoshikereba"
+   }
+  }
+ },
+ {
+  "id": "cj-atarashii",
+  "ty": "i",
+  "w": "新しい",
+  "r": "あたらしい",
+  "ro": "atarashii",
+  "m": "new",
+  "f": {
+   "past": {
+    "w": "新しかった",
+    "r": "あたらしかった",
+    "ro": "atarashikatta"
+   },
+   "neg": {
+    "w": "新しくない",
+    "r": "あたらしくない",
+    "ro": "atarashikunai"
+   },
+   "negpast": {
+    "w": "新しくなかった",
+    "r": "あたらしくなかった",
+    "ro": "atarashikunakatta"
+   },
+   "te": {
+    "w": "新しくて",
+    "r": "あたらしくて",
+    "ro": "atarashikute"
+   },
+   "adv": {
+    "w": "新しく",
+    "r": "あたらしく",
+    "ro": "atarashiku"
+   },
+   "ba": {
+    "w": "新しければ",
+    "r": "あたらしければ",
+    "ro": "atarashikereba"
+   }
+  }
+ },
+ {
+  "id": "cj-furui",
+  "ty": "i",
+  "w": "古い",
+  "r": "ふるい",
+  "ro": "furui",
+  "m": "old",
+  "f": {
+   "past": {
+    "w": "古かった",
+    "r": "ふるかった",
+    "ro": "furukatta"
+   },
+   "neg": {
+    "w": "古くない",
+    "r": "ふるくない",
+    "ro": "furukunai"
+   },
+   "negpast": {
+    "w": "古くなかった",
+    "r": "ふるくなかった",
+    "ro": "furukunakatta"
+   },
+   "te": {
+    "w": "古くて",
+    "r": "ふるくて",
+    "ro": "furukute"
+   },
+   "adv": {
+    "w": "古く",
+    "r": "ふるく",
+    "ro": "furuku"
+   },
+   "ba": {
+    "w": "古ければ",
+    "r": "ふるければ",
+    "ro": "furukereba"
+   }
+  }
+ },
+ {
+  "id": "cj-ookii",
+  "ty": "i",
+  "w": "大きい",
+  "r": "おおきい",
+  "ro": "ookii",
+  "m": "big",
+  "f": {
+   "past": {
+    "w": "大きかった",
+    "r": "おおきかった",
+    "ro": "ookikatta"
+   },
+   "neg": {
+    "w": "大きくない",
+    "r": "おおきくない",
+    "ro": "ookikunai"
+   },
+   "negpast": {
+    "w": "大きくなかった",
+    "r": "おおきくなかった",
+    "ro": "ookikunakatta"
+   },
+   "te": {
+    "w": "大きくて",
+    "r": "おおきくて",
+    "ro": "ookikute"
+   },
+   "adv": {
+    "w": "大きく",
+    "r": "おおきく",
+    "ro": "ookiku"
+   },
+   "ba": {
+    "w": "大きければ",
+    "r": "おおきければ",
+    "ro": "ookikereba"
+   }
+  }
+ },
+ {
+  "id": "cj-chiisai",
+  "ty": "i",
+  "w": "小さい",
+  "r": "ちいさい",
+  "ro": "chiisai",
+  "m": "small",
+  "f": {
+   "past": {
+    "w": "小さかった",
+    "r": "ちいさかった",
+    "ro": "chiisakatta"
+   },
+   "neg": {
+    "w": "小さくない",
+    "r": "ちいさくない",
+    "ro": "chiisakunai"
+   },
+   "negpast": {
+    "w": "小さくなかった",
+    "r": "ちいさくなかった",
+    "ro": "chiisakunakatta"
+   },
+   "te": {
+    "w": "小さくて",
+    "r": "ちいさくて",
+    "ro": "chiisakute"
+   },
+   "adv": {
+    "w": "小さく",
+    "r": "ちいさく",
+    "ro": "chiisaku"
+   },
+   "ba": {
+    "w": "小さければ",
+    "r": "ちいさければ",
+    "ro": "chiisakereba"
+   }
+  }
+ },
+ {
+  "id": "cj-isogashii",
+  "ty": "i",
+  "w": "忙しい",
+  "r": "いそがしい",
+  "ro": "isogashii",
+  "m": "busy",
+  "f": {
+   "past": {
+    "w": "忙しかった",
+    "r": "いそがしかった",
+    "ro": "isogashikatta"
+   },
+   "neg": {
+    "w": "忙しくない",
+    "r": "いそがしくない",
+    "ro": "isogashikunai"
+   },
+   "negpast": {
+    "w": "忙しくなかった",
+    "r": "いそがしくなかった",
+    "ro": "isogashikunakatta"
+   },
+   "te": {
+    "w": "忙しくて",
+    "r": "いそがしくて",
+    "ro": "isogashikute"
+   },
+   "adv": {
+    "w": "忙しく",
+    "r": "いそがしく",
+    "ro": "isogashiku"
+   },
+   "ba": {
+    "w": "忙しければ",
+    "r": "いそがしければ",
+    "ro": "isogashikereba"
+   }
+  }
+ },
+ {
+  "id": "cj-muzukashii",
+  "ty": "i",
+  "w": "難しい",
+  "r": "むずかしい",
+  "ro": "muzukashii",
+  "m": "difficult",
+  "f": {
+   "past": {
+    "w": "難しかった",
+    "r": "むずかしかった",
+    "ro": "muzukashikatta"
+   },
+   "neg": {
+    "w": "難しくない",
+    "r": "むずかしくない",
+    "ro": "muzukashikunai"
+   },
+   "negpast": {
+    "w": "難しくなかった",
+    "r": "むずかしくなかった",
+    "ro": "muzukashikunakatta"
+   },
+   "te": {
+    "w": "難しくて",
+    "r": "むずかしくて",
+    "ro": "muzukashikute"
+   },
+   "adv": {
+    "w": "難しく",
+    "r": "むずかしく",
+    "ro": "muzukashiku"
+   },
+   "ba": {
+    "w": "難しければ",
+    "r": "むずかしければ",
+    "ro": "muzukashikereba"
+   }
+  }
+ },
+ {
+  "id": "cj-ii",
+  "ty": "i",
+  "w": "いい",
+  "r": "いい",
+  "ro": "ii",
+  "m": "good",
+  "f": {
+   "past": {
+    "w": "よかった",
+    "r": "よかった",
+    "ro": "yokatta"
+   },
+   "neg": {
+    "w": "よくない",
+    "r": "よくない",
+    "ro": "yokunai"
+   },
+   "negpast": {
+    "w": "よくなかった",
+    "r": "よくなかった",
+    "ro": "yokunakatta"
+   },
+   "te": {
+    "w": "よくて",
+    "r": "よくて",
+    "ro": "yokute"
+   },
+   "adv": {
+    "w": "よく",
+    "r": "よく",
+    "ro": "yoku"
+   },
+   "ba": {
+    "w": "よければ",
+    "r": "よければ",
+    "ro": "yokereba"
+   }
+  }
+ },
+ {
+  "id": "cj-atsui",
+  "ty": "i",
+  "w": "暑い",
+  "r": "あつい",
+  "ro": "atsui",
+  "m": "hot (weather)",
+  "f": {
+   "past": {
+    "w": "暑かった",
+    "r": "あつかった",
+    "ro": "atsukatta"
+   },
+   "neg": {
+    "w": "暑くない",
+    "r": "あつくない",
+    "ro": "atsukunai"
+   },
+   "negpast": {
+    "w": "暑くなかった",
+    "r": "あつくなかった",
+    "ro": "atsukunakatta"
+   },
+   "te": {
+    "w": "暑くて",
+    "r": "あつくて",
+    "ro": "atsukute"
+   },
+   "adv": {
+    "w": "暑く",
+    "r": "あつく",
+    "ro": "atsuku"
+   },
+   "ba": {
+    "w": "暑ければ",
+    "r": "あつければ",
+    "ro": "atsukereba"
+   }
+  }
+ },
+ {
+  "id": "cj-samui",
+  "ty": "i",
+  "w": "寒い",
+  "r": "さむい",
+  "ro": "samui",
+  "m": "cold (weather)",
+  "f": {
+   "past": {
+    "w": "寒かった",
+    "r": "さむかった",
+    "ro": "samukatta"
+   },
+   "neg": {
+    "w": "寒くない",
+    "r": "さむくない",
+    "ro": "samukunai"
+   },
+   "negpast": {
+    "w": "寒くなかった",
+    "r": "さむくなかった",
+    "ro": "samukunakatta"
+   },
+   "te": {
+    "w": "寒くて",
+    "r": "さむくて",
+    "ro": "samukute"
+   },
+   "adv": {
+    "w": "寒く",
+    "r": "さむく",
+    "ro": "samuku"
+   },
+   "ba": {
+    "w": "寒ければ",
+    "r": "さむければ",
+    "ro": "samukereba"
+   }
+  }
+ },
+ {
+  "id": "cj-nagai",
+  "ty": "i",
+  "w": "長い",
+  "r": "ながい",
+  "ro": "nagai",
+  "m": "long",
+  "f": {
+   "past": {
+    "w": "長かった",
+    "r": "ながかった",
+    "ro": "nagakatta"
+   },
+   "neg": {
+    "w": "長くない",
+    "r": "ながくない",
+    "ro": "nagakunai"
+   },
+   "negpast": {
+    "w": "長くなかった",
+    "r": "ながくなかった",
+    "ro": "nagakunakatta"
+   },
+   "te": {
+    "w": "長くて",
+    "r": "ながくて",
+    "ro": "nagakute"
+   },
+   "adv": {
+    "w": "長く",
+    "r": "ながく",
+    "ro": "nagaku"
+   },
+   "ba": {
+    "w": "長ければ",
+    "r": "ながければ",
+    "ro": "nagakereba"
+   }
+  }
+ },
+ {
+  "id": "cj-shizuka",
+  "ty": "na",
+  "w": "静か",
+  "r": "しずか",
+  "ro": "shizuka",
+  "m": "quiet",
+  "f": {
+   "past": {
+    "w": "静かだった",
+    "r": "しずかだった",
+    "ro": "shizukadatta"
+   },
+   "neg": {
+    "w": "静かじゃない",
+    "r": "しずかじゃない",
+    "ro": "shizukajanai"
+   },
+   "negpast": {
+    "w": "静かじゃなかった",
+    "r": "しずかじゃなかった",
+    "ro": "shizukajanakatta"
+   },
+   "te": {
+    "w": "静かで",
+    "r": "しずかで",
+    "ro": "shizukade"
+   },
+   "adv": {
+    "w": "静かに",
+    "r": "しずかに",
+    "ro": "shizukani"
+   }
+  }
+ },
+ {
+  "id": "cj-kirei",
+  "ty": "na",
+  "w": "きれい",
+  "r": "きれい",
+  "ro": "kirei",
+  "m": "pretty; clean",
+  "f": {
+   "past": {
+    "w": "きれいだった",
+    "r": "きれいだった",
+    "ro": "kireidatta"
+   },
+   "neg": {
+    "w": "きれいじゃない",
+    "r": "きれいじゃない",
+    "ro": "kireijanai"
+   },
+   "negpast": {
+    "w": "きれいじゃなかった",
+    "r": "きれいじゃなかった",
+    "ro": "kireijanakatta"
+   },
+   "te": {
+    "w": "きれいで",
+    "r": "きれいで",
+    "ro": "kireide"
+   },
+   "adv": {
+    "w": "きれいに",
+    "r": "きれいに",
+    "ro": "kireini"
+   }
+  }
+ },
+ {
+  "id": "cj-genki",
+  "ty": "na",
+  "w": "元気",
+  "r": "げんき",
+  "ro": "genki",
+  "m": "healthy; energetic",
+  "f": {
+   "past": {
+    "w": "元気だった",
+    "r": "げんきだった",
+    "ro": "genkidatta"
+   },
+   "neg": {
+    "w": "元気じゃない",
+    "r": "げんきじゃない",
+    "ro": "genkijanai"
+   },
+   "negpast": {
+    "w": "元気じゃなかった",
+    "r": "げんきじゃなかった",
+    "ro": "genkijanakatta"
+   },
+   "te": {
+    "w": "元気で",
+    "r": "げんきで",
+    "ro": "genkide"
+   },
+   "adv": {
+    "w": "元気に",
+    "r": "げんきに",
+    "ro": "genkini"
+   }
+  }
+ },
+ {
+  "id": "cj-yuumei",
+  "ty": "na",
+  "w": "有名",
+  "r": "ゆうめい",
+  "ro": "yuumei",
+  "m": "famous",
+  "f": {
+   "past": {
+    "w": "有名だった",
+    "r": "ゆうめいだった",
+    "ro": "yuumeidatta"
+   },
+   "neg": {
+    "w": "有名じゃない",
+    "r": "ゆうめいじゃない",
+    "ro": "yuumeijanai"
+   },
+   "negpast": {
+    "w": "有名じゃなかった",
+    "r": "ゆうめいじゃなかった",
+    "ro": "yuumeijanakatta"
+   },
+   "te": {
+    "w": "有名で",
+    "r": "ゆうめいで",
+    "ro": "yuumeide"
+   },
+   "adv": {
+    "w": "有名に",
+    "r": "ゆうめいに",
+    "ro": "yuumeini"
+   }
+  }
+ },
+ {
+  "id": "cj-suki",
+  "ty": "na",
+  "w": "好き",
+  "r": "すき",
+  "ro": "suki",
+  "m": "liked",
+  "f": {
+   "past": {
+    "w": "好きだった",
+    "r": "すきだった",
+    "ro": "sukidatta"
+   },
+   "neg": {
+    "w": "好きじゃない",
+    "r": "すきじゃない",
+    "ro": "sukijanai"
+   },
+   "negpast": {
+    "w": "好きじゃなかった",
+    "r": "すきじゃなかった",
+    "ro": "sukijanakatta"
+   },
+   "te": {
+    "w": "好きで",
+    "r": "すきで",
+    "ro": "sukide"
+   },
+   "adv": {
+    "w": "好きに",
+    "r": "すきに",
+    "ro": "sukini"
+   }
+  }
+ },
+ {
+  "id": "cj-jouzu",
+  "ty": "na",
+  "w": "上手",
+  "r": "じょうず",
+  "ro": "jouzu",
+  "m": "skilled",
+  "f": {
+   "past": {
+    "w": "上手だった",
+    "r": "じょうずだった",
+    "ro": "jouzudatta"
+   },
+   "neg": {
+    "w": "上手じゃない",
+    "r": "じょうずじゃない",
+    "ro": "jouzujanai"
+   },
+   "negpast": {
+    "w": "上手じゃなかった",
+    "r": "じょうずじゃなかった",
+    "ro": "jouzujanakatta"
+   },
+   "te": {
+    "w": "上手で",
+    "r": "じょうずで",
+    "ro": "jouzude"
+   },
+   "adv": {
+    "w": "上手に",
+    "r": "じょうずに",
+    "ro": "jouzuni"
+   }
+  }
+ },
+ {
+  "id": "cj-benri",
+  "ty": "na",
+  "w": "便利",
+  "r": "べんり",
+  "ro": "benri",
+  "m": "convenient",
+  "f": {
+   "past": {
+    "w": "便利だった",
+    "r": "べんりだった",
+    "ro": "benridatta"
+   },
+   "neg": {
+    "w": "便利じゃない",
+    "r": "べんりじゃない",
+    "ro": "benrijanai"
+   },
+   "negpast": {
+    "w": "便利じゃなかった",
+    "r": "べんりじゃなかった",
+    "ro": "benrijanakatta"
+   },
+   "te": {
+    "w": "便利で",
+    "r": "べんりで",
+    "ro": "benride"
+   },
+   "adv": {
+    "w": "便利に",
+    "r": "べんりに",
+    "ro": "benrini"
+   }
+  }
+ },
+ {
+  "id": "cj-taisetsu",
+  "ty": "na",
+  "w": "大切",
+  "r": "たいせつ",
+  "ro": "taisetsu",
+  "m": "important",
+  "f": {
+   "past": {
+    "w": "大切だった",
+    "r": "たいせつだった",
+    "ro": "taisetsudatta"
+   },
+   "neg": {
+    "w": "大切じゃない",
+    "r": "たいせつじゃない",
+    "ro": "taisetsujanai"
+   },
+   "negpast": {
+    "w": "大切じゃなかった",
+    "r": "たいせつじゃなかった",
+    "ro": "taisetsujanakatta"
+   },
+   "te": {
+    "w": "大切で",
+    "r": "たいせつで",
+    "ro": "taisetsude"
+   },
+   "adv": {
+    "w": "大切に",
+    "r": "たいせつに",
+    "ro": "taisetsuni"
+   }
+  }
+ }
+]

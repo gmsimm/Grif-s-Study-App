@@ -1,0 +1,542 @@
+[
+ {
+  "id": "g-souda-hearsay",
+  "l": 4,
+  "p": "～そうだ (伝聞)",
+  "ro": "~sou da (hearsay)",
+  "m": "I heard that ~ / they say ~",
+  "f": "plain form + そうだ  (ふる → ふるそうだ, おいしい → おいしいそうだ)",
+  "n": "Reports information you heard from someone else. Don't confuse it with appearance ～そう, which attaches to the stem (おいしそう).",
+  "ex": [
+   {
+    "f": "{天気予報|てんきよほう}によると、{明日|あした}は{雨|あめ}が{降|ふ}るそうです。",
+    "e": "According to the weather forecast, it will rain tomorrow."
+   },
+   {
+    "f": "{田中|たなか}さんは{来週|らいしゅう}{結婚|けっこん}するそうです。",
+    "e": "I heard Mr. Tanaka is getting married next week."
+   },
+   {
+    "f": "この{店|みせ}のラーメンはおいしいそうです。",
+    "e": "I hear the ramen at this shop is delicious."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{天気予報|てんきよほう}によると、{明日|あした}は{雨|あめ}が{降|ふ}る＿＿です。",
+    "o": [
+     "そう",
+     "そうな",
+     "そうに",
+     "そうの"
+    ],
+    "e": "According to the weather forecast, it will rain tomorrow."
+   },
+   {
+    "f": "{彼|かれ}は{先月|せんげつ}{日本|にほん}に{来|き}た＿＿です。",
+    "o": [
+     "そう",
+     "そうな",
+     "そうに",
+     "そうの"
+    ],
+    "e": "I heard he came to Japan last month."
+   }
+  ]
+ },
+ {
+  "id": "g-volitional",
+  "l": 4,
+  "p": "～よう／～おう",
+  "ro": "~you / ~ou",
+  "m": "let's ~ / I'll ~ (plain volitional)",
+  "f": "る-verbs: drop る + よう (たべる → たべよう); う-verbs: last う-sound → お-sound + う (のむ → のもう); する → しよう, くる → こよう",
+  "n": "The plain form of ～ましょう. ～ようと思う means 'I'm thinking of doing ~'.",
+  "ex": [
+   {
+    "f": "{一緒|いっしょ}に{昼|ひる}ご{飯|はん}を{食|た}べよう。",
+    "e": "Let's eat lunch together."
+   },
+   {
+    "f": "{今日|きょう}は{早|はや}く{寝|ね}よう。",
+    "e": "I'll go to bed early today."
+   },
+   {
+    "f": "{夏休|なつやす}みに{北海道|ほっかいどう}へ{行|い}こうと{思|おも}っています。",
+    "e": "I'm thinking of going to Hokkaido this summer vacation."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{一緒|いっしょ}に{昼|ひる}ご{飯|はん}を{食|た}べ＿＿。",
+    "o": [
+     "よう",
+     "おう",
+     "ろう",
+     "られ"
+    ],
+    "e": "Let's eat lunch together."
+   },
+   {
+    "f": "{一緒|いっしょ}に{帰|かえ}＿＿。",
+    "o": [
+     "ろう",
+     "よう",
+     "れう",
+     "らう"
+    ],
+    "e": "Let's go home together."
+   }
+  ]
+ },
+ {
+  "id": "g-youni-naru",
+  "l": 4,
+  "p": "～ようになる",
+  "ro": "~you ni naru",
+  "m": "come to (be able to) ~ / start to ~",
+  "f": "dictionary form (often potential) + ようになる  (はなせる → はなせるようになる)",
+  "n": "Shows a change over time: something you couldn't do before, now you can. For a negative change use ～なくなる.",
+  "ex": [
+   {
+    "f": "{日本語|にほんご}が{話|はな}せるようになりました。",
+    "e": "I've come to be able to speak Japanese."
+   },
+   {
+    "f": "{最近|さいきん}、{早|はや}く{起|お}きるようになりました。",
+    "e": "Recently I've started getting up early."
+   },
+   {
+    "f": "{自転車|じてんしゃ}に{乗|の}れるようになりました。",
+    "e": "I've become able to ride a bicycle."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{日本語|にほんご}が{話|はな}せる＿＿なりました。",
+    "o": [
+     "ように",
+     "ような",
+     "ようが",
+     "ようを"
+    ],
+    "e": "I've come to be able to speak Japanese."
+   },
+   {
+    "f": "{自転車|じてんしゃ}に{乗|の}れる＿＿になりました。",
+    "o": [
+     "よう",
+     "そう",
+     "ほう",
+     "はず"
+    ],
+    "e": "I've become able to ride a bicycle."
+   }
+  ]
+ },
+ {
+  "id": "g-hazu",
+  "l": 4,
+  "p": "～はずだ",
+  "ro": "~hazu da",
+  "m": "should be ~ / is expected to ~",
+  "f": "plain form + はずだ  (な-adj: ～なはず; noun: ～のはず)",
+  "n": "Expresses a confident expectation based on reasons. ～はずがない means 'there's no way'.",
+  "ex": [
+   {
+    "f": "{田中|たなか}さんは{今日|きょう}{来|く}るはずです。",
+    "e": "Mr. Tanaka should come today."
+   },
+   {
+    "f": "{彼|かれ}は{日本人|にほんじん}だから、{漢字|かんじ}が{読|よ}めるはずです。",
+    "e": "He is Japanese, so he should be able to read kanji."
+   },
+   {
+    "f": "{鍵|かぎ}はここにあるはずです。",
+    "e": "The key should be here."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{田中|たなか}さんは{今日|きょう}{来|く}る＿＿です。",
+    "o": [
+     "はず",
+     "はずの",
+     "はずな",
+     "はずを"
+    ],
+    "e": "Mr. Tanaka should come today."
+   },
+   {
+    "f": "{鍵|かぎ}はここにある＿＿です。",
+    "o": [
+     "はず",
+     "はずの",
+     "はずな",
+     "はずに"
+    ],
+    "e": "The key should be here."
+   }
+  ]
+ },
+ {
+  "id": "g-teshimau",
+  "l": 4,
+  "p": "～てしまう",
+  "ro": "~te shimau",
+  "m": "finish completely / do (regrettably)",
+  "f": "verb て-form + しまう  (わすれる → わすれてしまう, よむ → よんでしまう)",
+  "n": "Means either finishing something completely or doing something by mistake or with regret. Casual: ～ちゃう／～じゃう.",
+  "ex": [
+   {
+    "f": "{宿題|しゅくだい}を{全部|ぜんぶ}してしまいました。",
+    "e": "I finished all my homework."
+   },
+   {
+    "f": "{財布|さいふ}を{忘|わす}れてしまいました。",
+    "e": "I (unfortunately) forgot my wallet."
+   },
+   {
+    "f": "{本|ほん}を{全部|ぜんぶ}{読|よ}んでしまいました。",
+    "e": "I read the whole book."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{財布|さいふ}を{忘|わす}れ＿＿ました。",
+    "o": [
+     "てしまい",
+     "てしまう",
+     "てしまっ",
+     "てしまえ"
+    ],
+    "e": "I (unfortunately) forgot my wallet."
+   },
+   {
+    "f": "{本|ほん}を{全部|ぜんぶ}{読|よ}ん＿＿ました。",
+    "o": [
+     "でしまい",
+     "てしまい",
+     "でしまっ",
+     "でしまう"
+    ],
+    "e": "I read the whole book."
+   }
+  ]
+ },
+ {
+  "id": "g-mo",
+  "l": 5,
+  "p": "～も",
+  "ro": "~mo",
+  "m": "also / too / both ~ and ~ / even",
+  "f": "noun + も  (replaces は, が or を; ～も～も = both ~ and ~; number + も + negative = not even)",
+  "n": "も replaces は, が and を, but usually not に or で (those stay: ともだちにも). With a question word or a number plus a negative, it means 'not even' or 'not any'.",
+  "ex": [
+   {
+    "f": "{私|わたし}も{学生|がくせい}です。",
+    "e": "I am a student, too."
+   },
+   {
+    "f": "コーヒーも{紅茶|こうちゃ}も{好|す}きです。",
+    "e": "I like both coffee and tea."
+   },
+   {
+    "f": "{漢字|かんじ}は{一|ひと}つも{読|よ}めません。",
+    "e": "I can't read even one kanji."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{私|わたし}＿＿{学生|がくせい}です。",
+    "o": [
+     "も",
+     "を",
+     "へ",
+     "で"
+    ],
+    "e": "I am a student, too."
+   },
+   {
+    "f": "コーヒー＿＿{紅茶|こうちゃ}も{好|す}きです。",
+    "o": [
+     "も",
+     "を",
+     "へ",
+     "で"
+    ],
+    "e": "I like both coffee and tea."
+   }
+  ]
+ },
+ {
+  "id": "g-to-and",
+  "l": 5,
+  "p": "～と",
+  "ro": "~to",
+  "m": "and / with",
+  "f": "noun + と + noun (and);  person + と + verb (together with)",
+  "n": "と lists nouns completely (A and B and nothing else); use や for 'A, B, and so on'. With a person it means 'together with'.",
+  "ex": [
+   {
+    "f": "{机|つくえ}の{上|うえ}に{本|ほん}とペンがあります。",
+    "e": "There are a book and a pen on the desk."
+   },
+   {
+    "f": "{友達|ともだち}と{映画|えいが}を{見|み}ます。",
+    "e": "I watch a movie with my friend."
+   },
+   {
+    "f": "{妹|いもうと}と{買|か}い{物|もの}に{行|い}きます。",
+    "e": "I go shopping with my little sister."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{友達|ともだち}＿＿{一緒|いっしょ}に{映画|えいが}を{見|み}ます。",
+    "o": [
+     "と",
+     "を",
+     "へ",
+     "の"
+    ],
+    "e": "I watch a movie together with my friend."
+   },
+   {
+    "f": "{机|つくえ}の{上|うえ}に{本|ほん}＿＿ペンがあります。",
+    "o": [
+     "と",
+     "を",
+     "へ",
+     "で"
+    ],
+    "e": "There are a book and a pen on the desk."
+   }
+  ]
+ },
+ {
+  "id": "g-deshou",
+  "l": 5,
+  "p": "～でしょう",
+  "ro": "~deshou",
+  "m": "probably ~ / ~, right?",
+  "f": "noun / な-adj / い-adj / verb plain form + でしょう  (あめ → あめでしょう, くる → くるでしょう)",
+  "n": "Falling intonation = a guess ('probably'); rising intonation = asking for agreement ('isn't it?'). Plain form is だろう.",
+  "ex": [
+   {
+    "f": "{明日|あした}は{雨|あめ}でしょう。",
+    "e": "It will probably rain tomorrow."
+   },
+   {
+    "f": "{田中|たなか}さんは{来|く}るでしょう。",
+    "e": "Mr. Tanaka will probably come."
+   },
+   {
+    "f": "{今日|きょう}は{寒|さむ}いでしょう？",
+    "e": "It's cold today, isn't it?"
+   }
+  ],
+  "cz": [
+   {
+    "f": "{明日|あした}は{雨|あめ}＿＿。",
+    "o": [
+     "でしょう",
+     "だでしょう",
+     "ですでしょう",
+     "なでしょう"
+    ],
+    "e": "It will probably rain tomorrow."
+   },
+   {
+    "f": "{田中|たなか}さんは{来|く}る＿＿。",
+    "o": [
+     "でしょう",
+     "だでしょう",
+     "ですでしょう",
+     "ましょう"
+    ],
+    "e": "Mr. Tanaka will probably come."
+   }
+  ]
+ },
+ {
+  "id": "g-temiru",
+  "l": 4,
+  "p": "～てみる",
+  "ro": "~te miru",
+  "m": "try doing ~",
+  "f": "verb て-form + みる  (たべる → たべてみる, うたう → うたってみる)",
+  "n": "Means doing something to see what it's like. ～てみたい = 'I want to try ~'; ～てみてください = 'please try ~'.",
+  "ex": [
+   {
+    "f": "{納豆|なっとう}を{食|た}べてみました。",
+    "e": "I tried eating natto."
+   },
+   {
+    "f": "この{服|ふく}を{着|き}てみてもいいですか。",
+    "e": "May I try on this clothing?"
+   },
+   {
+    "f": "{日本|にほん}の{歌|うた}を{歌|うた}ってみたいです。",
+    "e": "I want to try singing a Japanese song."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{納豆|なっとう}を{食|た}べ＿＿みました。",
+    "o": [
+     "て",
+     "た",
+     "で",
+     "に"
+    ],
+    "e": "I tried eating natto."
+   },
+   {
+    "f": "{日本|にほん}の{歌|うた}を{歌|うた}っ＿＿みたいです。",
+    "o": [
+     "て",
+     "で",
+     "た",
+     "ん"
+    ],
+    "e": "I want to try singing a Japanese song."
+   }
+  ]
+ },
+ {
+  "id": "g-koto-ni-suru",
+  "l": 4,
+  "p": "～ことにする",
+  "ro": "~koto ni suru",
+  "m": "decide to ~",
+  "f": "dictionary form or ない-form + ことにする  (いく → いくことにする, たべない → たべないことにする)",
+  "n": "Shows your own decision. ～ことにした = 'I decided to'; ～ことになった = 'it was decided (by others or circumstances)'.",
+  "ex": [
+   {
+    "f": "{今日|きょう}から{毎日|まいにち}{走|はし}ることにしました。",
+    "e": "I decided to run every day starting today."
+   },
+   {
+    "f": "{来月|らいげつ}、{日本|にほん}へ{行|い}くことにしました。",
+    "e": "I decided to go to Japan next month."
+   },
+   {
+    "f": "{今日|きょう}は{家|いえ}にいることにします。",
+    "e": "I'll decide to stay home today."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{今日|きょう}から{毎日|まいにち}{走|はし}る＿＿しました。",
+    "o": [
+     "ことに",
+     "ことが",
+     "ことの",
+     "ことへ"
+    ],
+    "e": "I decided to run every day starting today."
+   },
+   {
+    "f": "{甘|あま}い{物|もの}を{食|た}べない＿＿しました。",
+    "o": [
+     "ことに",
+     "ことが",
+     "ことの",
+     "ことへ"
+    ],
+    "e": "I decided not to eat sweets."
+   }
+  ]
+ },
+ {
+  "id": "g-tari-tari",
+  "l": 4,
+  "p": "～たり～たりする",
+  "ro": "~tari ~tari suru",
+  "m": "do things like A and B",
+  "f": "plain past (た-form) + り, repeated, then する  (よむ → よんだり, みる → みたり)",
+  "n": "Lists examples of actions, not a complete list. The tense is shown only on the final する (します／しました).",
+  "ex": [
+   {
+    "f": "{休|やす}みの{日|ひ}は、{本|ほん}を{読|よ}んだり{映画|えいが}を{見|み}たりします。",
+    "e": "On days off, I do things like read books and watch movies."
+   },
+   {
+    "f": "{週末|しゅうまつ}は{掃除|そうじ}をしたり{買|か}い{物|もの}に{行|い}ったりします。",
+    "e": "On weekends I do things like clean and go shopping."
+   },
+   {
+    "f": "{昨日|きのう}は{泳|およ}いだり{走|はし}ったりしました。",
+    "e": "Yesterday I did things like swim and run."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{本|ほん}を{読|よ}ん＿＿{映画|えいが}を{見|み}たりします。",
+    "o": [
+     "だり",
+     "たり",
+     "でり",
+     "だる"
+    ],
+    "e": "I do things like read books and watch movies."
+   },
+   {
+    "f": "{買|か}い{物|もの}に{行|い}っ＿＿{掃除|そうじ}をしたりします。",
+    "o": [
+     "たり",
+     "だり",
+     "てり",
+     "たる"
+    ],
+    "e": "I do things like go shopping and clean."
+   }
+  ]
+ },
+ {
+  "id": "g-tame-ni",
+  "l": 4,
+  "p": "～ために",
+  "ro": "~tame ni",
+  "m": "for the purpose of ~ / in order to ~",
+  "f": "dictionary form + ために;  noun + のために  (べんきょうする → べんきょうするために, かぞくのために)",
+  "n": "The purpose is something you do on purpose, with the same subject in both parts. For goals outside your control, use ように.",
+  "ex": [
+   {
+    "f": "{日本語|にほんご}を{勉強|べんきょう}するために、{日本|にほん}に{来|き}ました。",
+    "e": "I came to Japan in order to study Japanese."
+   },
+   {
+    "f": "{健康|けんこう}のために、{毎朝|まいあさ}{走|はし}ります。",
+    "e": "I run every morning for my health."
+   },
+   {
+    "f": "{家族|かぞく}のために{働|はたら}いています。",
+    "e": "I work for my family."
+   }
+  ],
+  "cz": [
+   {
+    "f": "{健康|けんこう}＿＿ために、{毎朝|まいあさ}{走|はし}ります。",
+    "o": [
+     "の",
+     "が",
+     "を",
+     "へ"
+    ],
+    "e": "I run every morning for my health."
+   },
+   {
+    "f": "{日本語|にほんご}を{勉強|べんきょう}する＿＿、{日本|にほん}に{来|き}ました。",
+    "o": [
+     "ために",
+     "ためを",
+     "ためが",
+     "ためと"
+    ],
+    "e": "I came to Japan in order to study Japanese."
+   }
+  ]
+ }
+]

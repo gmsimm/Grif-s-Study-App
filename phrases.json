@@ -1,0 +1,650 @@
+[
+ {
+  "id": "p-ohayou",
+  "cat": "Greetings",
+  "l": 5,
+  "en": "Good morning.",
+  "f": "おはようございます。",
+  "ro": "ohayou gozaimasu.",
+  "n": "Polite. Drop 'gozaimasu' (ohayou) only with friends."
+ },
+ {
+  "id": "p-genki",
+  "cat": "Greetings",
+  "l": 5,
+  "en": "How are you?",
+  "f": "お{元気|げんき}ですか。",
+  "ro": "ogenki desu ka.",
+  "n": "Polite. Common answer: genki desu (I'm well)."
+ },
+ {
+  "id": "p-atsui",
+  "cat": "Greetings",
+  "l": 5,
+  "en": "It's hot today, isn't it?",
+  "f": "{今日|きょう}は{暑|あつ}いですね。",
+  "ro": "kyou wa atsui desu ne.",
+  "n": "Weather small talk is a standard icebreaker; ne seeks agreement."
+ },
+ {
+  "id": "p-otsukare",
+  "cat": "Greetings",
+  "l": 4,
+  "en": "Thanks for your hard work.",
+  "f": "お{疲|つか}れさまです。",
+  "ro": "otsukaresama desu.",
+  "n": "Said to coworkers at work, on meeting or leaving. Very common in schools."
+ },
+ {
+  "id": "p-hisashiburi",
+  "cat": "Greetings",
+  "l": 4,
+  "en": "Long time no see.",
+  "f": "{久|ひさ}しぶりですね。",
+  "ro": "hisashiburi desu ne.",
+  "n": "Fine for people you know; with a boss, add 'desu ne' as here."
+ },
+ {
+  "id": "p-ittekimasu",
+  "cat": "Greetings",
+  "l": 5,
+  "en": "I'm heading out.",
+  "f": "{行|い}ってきます。",
+  "ro": "ittekimasu.",
+  "n": "Said when leaving home/office. Reply you'll hear: itterasshai."
+ },
+ {
+  "id": "p-tadaima",
+  "cat": "Greetings",
+  "l": 5,
+  "en": "I'm back.",
+  "f": "ただいま。",
+  "ro": "tadaima.",
+  "n": "Said on returning home. Reply you'll hear: okaeri (nasai)."
+ },
+ {
+  "id": "p-osaki",
+  "cat": "Greetings",
+  "l": 4,
+  "en": "Excuse me, I'll head out first.",
+  "f": "お{先|さき}に{失礼|しつれい}します。",
+  "ro": "osaki ni shitsurei shimasu.",
+  "n": "Polite phrase when leaving work before others."
+ },
+ {
+  "id": "p-hajimemashite",
+  "cat": "Making friends",
+  "l": 5,
+  "en": "Nice to meet you. I'm an English teacher.",
+  "f": "はじめまして。{私|わたし}は{英語|えいご}の{先生|せんせい}です。",
+  "ro": "hajimemashite. watashi wa eigo no sensei desu.",
+  "n": "Standard self-intro. Follow with 'yoroshiku onegai shimasu'."
+ },
+ {
+  "id": "p-shusshin",
+  "cat": "Making friends",
+  "l": 5,
+  "en": "Where are you from?",
+  "f": "ご{出身|しゅっしん}はどこですか。",
+  "ro": "goshusshin wa doko desu ka.",
+  "n": "Polite way to ask someone's hometown or country."
+ },
+ {
+  "id": "p-shumi",
+  "cat": "Making friends",
+  "l": 5,
+  "en": "What are your hobbies?",
+  "f": "{趣味|しゅみ}は{何|なん}ですか。",
+  "ro": "shumi wa nan desu ka.",
+  "n": "Classic conversation starter."
+ },
+ {
+  "id": "p-game-suki",
+  "cat": "Making friends",
+  "l": 5,
+  "en": "I like video games.",
+  "f": "ゲームが{好|す}きです。",
+  "ro": "geemu ga suki desu.",
+  "n": "Use 'ga suki desu' for likes. Swap in any noun."
+ },
+ {
+  "id": "p-nihongo-heta",
+  "cat": "Making friends",
+  "l": 5,
+  "en": "My Japanese is still weak.",
+  "f": "{日本語|にほんご}はまだ{下手|へた}です。",
+  "ro": "nihongo wa mada heta desu.",
+  "n": "Modest and natural; never use heta about someone else."
+ },
+ {
+  "id": "p-inu-katte",
+  "cat": "Making friends",
+  "l": 4,
+  "en": "I have a dog.",
+  "f": "{犬|いぬ}を{飼|か}っています。",
+  "ro": "inu o katte imasu.",
+  "n": "Literally 'I am keeping a dog'. Works for any pet."
+ },
+ {
+  "id": "p-renrakusaki",
+  "cat": "Making friends",
+  "l": 4,
+  "en": "Could you give me your contact info?",
+  "f": "{連絡先|れんらくさき}を{教|おし}えてもらえますか。",
+  "ro": "renrakusaki o oshiete moraemasu ka.",
+  "n": "Polite request. Often LINE is what people share."
+ },
+ {
+  "id": "p-mata-asobu",
+  "cat": "Making friends",
+  "l": 4,
+  "en": "Let's hang out together again sometime.",
+  "f": "また{今度|こんど}、{一緒|いっしょ}に{遊|あそ}びましょう。",
+  "ro": "mata kondo, issho ni asobimashou.",
+  "n": "Friendly invitation; 'kondo' keeps it casual and non-pushy."
+ },
+ {
+  "id": "p-futari",
+  "cat": "Restaurant",
+  "l": 5,
+  "en": "Table for two, please.",
+  "f": "{二人|ふたり}です。",
+  "ro": "futari desu.",
+  "n": "Say the number of people when asked 'nanmei-sama desu ka'."
+ },
+ {
+  "id": "p-menu",
+  "cat": "Restaurant",
+  "l": 5,
+  "en": "Could I have the menu, please?",
+  "f": "メニューをお{願|ねが}いします。",
+  "ro": "menyuu o onegai shimasu.",
+  "n": "Onegai shimasu is a handy all-purpose request."
+ },
+ {
+  "id": "p-kore",
+  "cat": "Restaurant",
+  "l": 5,
+  "en": "I'll have this, please.",
+  "f": "これをください。",
+  "ro": "kore o kudasai.",
+  "n": "Point at the menu or item while saying it."
+ },
+ {
+  "id": "p-osusume",
+  "cat": "Restaurant",
+  "l": 5,
+  "en": "What do you recommend?",
+  "f": "おすすめは{何|なん}ですか。",
+  "ro": "osusume wa nan desu ka.",
+  "n": "Good to ask staff when the menu is hard to read."
+ },
+ {
+  "id": "p-karakunai",
+  "cat": "Restaurant",
+  "l": 4,
+  "en": "Do you have anything that isn't spicy?",
+  "f": "{辛|から}くないものはありますか。",
+  "ro": "karakunai mono wa arimasu ka.",
+  "n": "Mono means 'thing'; works for dishes."
+ },
+ {
+  "id": "p-niku-nai",
+  "cat": "Restaurant",
+  "l": 4,
+  "en": "I can't eat meat.",
+  "f": "{肉|にく}が{食|た}べられません。",
+  "ro": "niku ga taberaremasen.",
+  "n": "Swap niku for another food, e.g. tamago (egg)."
+ },
+ {
+  "id": "p-okaikei",
+  "cat": "Restaurant",
+  "l": 4,
+  "en": "Check, please.",
+  "f": "お{会計|かいけい}をお{願|ねが}いします。",
+  "ro": "okaikei o onegai shimasu.",
+  "n": "You usually pay at the register, not at the table."
+ },
+ {
+  "id": "p-gochisou",
+  "cat": "Restaurant",
+  "l": 5,
+  "en": "That was delicious. Thank you for the meal.",
+  "f": "ごちそうさまでした。",
+  "ro": "gochisousama deshita.",
+  "n": "Said after eating, to staff or whoever treated you."
+ },
+ {
+  "id": "p-ikura",
+  "cat": "Shopping",
+  "l": 5,
+  "en": "How much is this?",
+  "f": "これはいくらですか。",
+  "ro": "kore wa ikura desu ka.",
+  "n": "Basic price question; point at the item."
+ },
+ {
+  "id": "p-miteiru",
+  "cat": "Shopping",
+  "l": 5,
+  "en": "I'm just looking.",
+  "f": "{見|み}ているだけです。",
+  "ro": "mite iru dake desu.",
+  "n": "Polite way to decline help from shop staff."
+ },
+ {
+  "id": "p-shichaku",
+  "cat": "Shopping",
+  "l": 4,
+  "en": "May I try this on?",
+  "f": "{試着|しちゃく}してもいいですか。",
+  "ro": "shichaku shite mo ii desu ka.",
+  "n": "Ask before taking clothes to the fitting room."
+ },
+ {
+  "id": "p-yasuku",
+  "cat": "Shopping",
+  "l": 4,
+  "en": "Could you make it a little cheaper?",
+  "f": "もう{少|すこ}し{安|やす}くなりませんか。",
+  "ro": "mou sukoshi yasuku narimasen ka.",
+  "n": "Haggling is rare in Japan; fine in flea markets or small shops."
+ },
+ {
+  "id": "p-fukuro",
+  "cat": "Shopping",
+  "l": 5,
+  "en": "I don't need a bag.",
+  "f": "{袋|ふくろ}はいりません。",
+  "ro": "fukuro wa irimasen.",
+  "n": "Bags usually cost extra now; say this at the register."
+ },
+ {
+  "id": "p-card",
+  "cat": "Shopping",
+  "l": 4,
+  "en": "Can I use a credit card?",
+  "f": "クレジットカードは{使|つか}えますか。",
+  "ro": "kurejitto kaado wa tsukaemasu ka.",
+  "n": "Some small shops and restaurants are cash only."
+ },
+ {
+  "id": "p-betsu-iro",
+  "cat": "Shopping",
+  "l": 5,
+  "en": "Do you have another color?",
+  "f": "{別|べつ}の{色|いろ}はありますか。",
+  "ro": "betsu no iro wa arimasu ka.",
+  "n": "Change iro to saizu (size) for other sizes."
+ },
+ {
+  "id": "p-menzei",
+  "cat": "Shopping",
+  "l": 4,
+  "en": "Can I get this tax-free?",
+  "f": "{免税|めんぜい}にできますか。",
+  "ro": "menzei ni dekimasu ka.",
+  "n": "For visitors; you need your passport at participating shops."
+ },
+ {
+  "id": "p-eki-doko",
+  "cat": "Directions",
+  "l": 5,
+  "en": "Excuse me, where is the station?",
+  "f": "すみません、{駅|えき}はどこですか。",
+  "ro": "sumimasen, eki wa doko desu ka.",
+  "n": "Start with sumimasen to get attention. Swap in any place."
+ },
+ {
+  "id": "p-toire",
+  "cat": "Directions",
+  "l": 5,
+  "en": "Where is the restroom?",
+  "f": "トイレはどこですか。",
+  "ro": "toire wa doko desu ka.",
+  "n": "Also fine: otearai (more polite)."
+ },
+ {
+  "id": "p-koko-doko",
+  "cat": "Directions",
+  "l": 5,
+  "en": "Where are we right now?",
+  "f": "ここはどこですか。",
+  "ro": "koko wa doko desu ka.",
+  "n": "Show your phone map and ask when you are lost."
+ },
+ {
+  "id": "p-tooi",
+  "cat": "Directions",
+  "l": 5,
+  "en": "Is it far from here?",
+  "f": "{遠|とお}いですか。",
+  "ro": "tooi desu ka.",
+  "n": "Short and natural; add 'koko kara' for 'from here'."
+ },
+ {
+  "id": "p-michi-mayou",
+  "cat": "Directions",
+  "l": 4,
+  "en": "I'm lost.",
+  "f": "{道|みち}に{迷|まよ}いました。",
+  "ro": "michi ni mayoimashita.",
+  "n": "Past tense is normal: you got lost and still are."
+ },
+ {
+  "id": "p-chikaku-konbini",
+  "cat": "Directions",
+  "l": 4,
+  "en": "Is there a convenience store nearby?",
+  "f": "{近|ちか}くにコンビニはありますか。",
+  "ro": "chikaku ni konbini wa arimasu ka.",
+  "n": "Replace konbini with any place or shop."
+ },
+ {
+  "id": "p-aruite-nanpun",
+  "cat": "Directions",
+  "l": 4,
+  "en": "About how many minutes on foot from here?",
+  "f": "ここから{歩|ある}いて{何分|なんぷん}ぐらいですか。",
+  "ro": "koko kara aruite nanpun gurai desu ka.",
+  "n": "Nanpun = how many minutes. Gurai means 'about'."
+ },
+ {
+  "id": "p-massugu-migi",
+  "cat": "Directions",
+  "l": 4,
+  "en": "Go straight, then turn right?",
+  "f": "まっすぐ{行|い}って、{右|みぎ}ですか。",
+  "ro": "massugu itte, migi desu ka.",
+  "n": "Repeat directions back to confirm. Hidari = left."
+ },
+ {
+  "id": "p-densha-iku",
+  "cat": "Transport",
+  "l": 4,
+  "en": "Does this train go to Tokyo?",
+  "f": "この{電車|でんしゃ}は{東京|とうきょう}に{行|い}きますか。",
+  "ro": "kono densha wa toukyou ni ikimasu ka.",
+  "n": "Check before boarding; swap in your destination."
+ },
+ {
+  "id": "p-tsugi-densha",
+  "cat": "Transport",
+  "l": 5,
+  "en": "What time is the next train?",
+  "f": "{次|つぎ}の{電車|でんしゃ}は{何時|なんじ}ですか。",
+  "ro": "tsugi no densha wa nanji desu ka.",
+  "n": "Works for buses too: tsugi no basu."
+ },
+ {
+  "id": "p-nanbansen",
+  "cat": "Transport",
+  "l": 4,
+  "en": "Which platform is it?",
+  "f": "{何番線|なんばんせん}ですか。",
+  "ro": "nanbansen desu ka.",
+  "n": "Ask at the ticket gate or an information desk."
+ },
+ {
+  "id": "p-kippu",
+  "cat": "Transport",
+  "l": 5,
+  "en": "I'd like to buy a ticket.",
+  "f": "{切符|きっぷ}を{買|か}いたいです。",
+  "ro": "kippu o kaitai desu.",
+  "n": "Tai-form means 'want to'. Many people use IC cards instead."
+ },
+ {
+  "id": "p-norikae",
+  "cat": "Transport",
+  "l": 4,
+  "en": "Where do I transfer?",
+  "f": "{乗|の}り{換|か}えはどこですか。",
+  "ro": "norikae wa doko desu ka.",
+  "n": "Useful in big stations with many lines."
+ },
+ {
+  "id": "p-taxi-eki",
+  "cat": "Transport",
+  "l": 5,
+  "en": "To the station, please.",
+  "f": "{駅|えき}までお{願|ねが}いします。",
+  "ro": "eki made onegai shimasu.",
+  "n": "Taxi phrase: place + made onegai shimasu."
+ },
+ {
+  "id": "p-koko-orimasu",
+  "cat": "Transport",
+  "l": 5,
+  "en": "I'll get off here.",
+  "f": "ここで{降|お}ります。",
+  "ro": "koko de orimasu.",
+  "n": "Said to a taxi driver; on a bus press the stop button."
+ },
+ {
+  "id": "p-katamichi",
+  "cat": "Transport",
+  "l": 4,
+  "en": "How much is a one-way fare?",
+  "f": "{片道|かたみち}はいくらですか。",
+  "ro": "katamichi wa ikura desu ka.",
+  "n": "Oufuku = round trip."
+ },
+ {
+  "id": "p-yoyaku",
+  "cat": "Hotel & travel",
+  "l": 5,
+  "en": "I have a reservation.",
+  "f": "{予約|よやく}しています。",
+  "ro": "yoyaku shite imasu.",
+  "n": "Add your name: (name) de yoyaku shite imasu."
+ },
+ {
+  "id": "p-checkin",
+  "cat": "Hotel & travel",
+  "l": 5,
+  "en": "I'd like to check in, please.",
+  "f": "チェックインをお{願|ねが}いします。",
+  "ro": "chekkuin o onegai shimasu.",
+  "n": "Also works at airports."
+ },
+ {
+  "id": "p-nimotsu",
+  "cat": "Hotel & travel",
+  "l": 4,
+  "en": "Could you hold my luggage?",
+  "f": "{荷物|にもつ}を{預|あず}かってもらえますか。",
+  "ro": "nimotsu o azukatte moraemasu ka.",
+  "n": "Handy before check-in or after check-out."
+ },
+ {
+  "id": "p-choushoku",
+  "cat": "Hotel & travel",
+  "l": 5,
+  "en": "What time does breakfast start?",
+  "f": "{朝食|ちょうしょく}は{何時|なんじ}からですか。",
+  "ro": "choushoku wa nanji kara desu ka.",
+  "n": "Change kara to made to ask when it ends."
+ },
+ {
+  "id": "p-wifi",
+  "cat": "Hotel & travel",
+  "l": 4,
+  "en": "Could you tell me the Wi-Fi password?",
+  "f": "ワイファイのパスワードを{教|おし}えてください。",
+  "ro": "waifai no pasuwaado o oshiete kudasai.",
+  "n": "Wi-Fi is usually said in katakana: waifai."
+ },
+ {
+  "id": "p-kagi-nakushita",
+  "cat": "Hotel & travel",
+  "l": 4,
+  "en": "I lost my room key.",
+  "f": "{部屋|へや}の{鍵|かぎ}をなくしました。",
+  "ro": "heya no kagi o nakushimashita.",
+  "n": "Nakushimashita = lost something yourself."
+ },
+ {
+  "id": "p-checkout",
+  "cat": "Hotel & travel",
+  "l": 5,
+  "en": "What time is check-out?",
+  "f": "チェックアウトは{何時|なんじ}ですか。",
+  "ro": "chekkuauto wa nanji desu ka.",
+  "n": "Ask at check-in to avoid late fees."
+ },
+ {
+  "id": "p-kuukou-basu",
+  "cat": "Hotel & travel",
+  "l": 4,
+  "en": "Is there a bus to the airport?",
+  "f": "{空港|くうこう}までのバスはありますか。",
+  "ro": "kuukou made no basu wa arimasu ka.",
+  "n": "Many hotels run a shuttle; ask the front desk."
+ },
+ {
+  "id": "p-tasukete",
+  "cat": "Health & emergency",
+  "l": 5,
+  "en": "Help me, please!",
+  "f": "{助|たす}けてください。",
+  "ro": "tasukete kudasai.",
+  "n": "For emergencies. You can also shout 'tasukete!'."
+ },
+ {
+  "id": "p-kyuukyuusha",
+  "cat": "Health & emergency",
+  "l": 4,
+  "en": "Please call an ambulance.",
+  "f": "{救急車|きゅうきゅうしゃ}を{呼|よ}んでください。",
+  "ro": "kyuukyuusha o yonde kudasai.",
+  "n": "Ambulance and fire: 119. Police: 110."
+ },
+ {
+  "id": "p-kibun-warui",
+  "cat": "Health & emergency",
+  "l": 5,
+  "en": "I don't feel well.",
+  "f": "{気分|きぶん}が{悪|わる}いです。",
+  "ro": "kibun ga warui desu.",
+  "n": "General phrase for feeling sick or nauseous."
+ },
+ {
+  "id": "p-atama-itai",
+  "cat": "Health & emergency",
+  "l": 5,
+  "en": "I have a headache.",
+  "f": "{頭|あたま}が{痛|いた}いです。",
+  "ro": "atama ga itai desu.",
+  "n": "Swap atama for onaka (stomach), ha (tooth), etc."
+ },
+ {
+  "id": "p-byouin",
+  "cat": "Health & emergency",
+  "l": 5,
+  "en": "I want to go to a hospital.",
+  "f": "{病院|びょういん}に{行|い}きたいです。",
+  "ro": "byouin ni ikitai desu.",
+  "n": "Byouin = hospital; clinic is kurinikku."
+ },
+ {
+  "id": "p-netsu",
+  "cat": "Health & emergency",
+  "l": 5,
+  "en": "I have a fever.",
+  "f": "{熱|ねつ}があります。",
+  "ro": "netsu ga arimasu.",
+  "n": "Literally 'there is a fever'."
+ },
+ {
+  "id": "p-saifu-nusumareta",
+  "cat": "Health & emergency",
+  "l": 4,
+  "en": "My wallet was stolen.",
+  "f": "{財布|さいふ}を{盗|ぬす}まれました。",
+  "ro": "saifu o nusumaremashita.",
+  "n": "Passive form; say it at a koban (police box)."
+ },
+ {
+  "id": "p-eigo-hito",
+  "cat": "Health & emergency",
+  "l": 4,
+  "en": "Is there anyone who speaks English?",
+  "f": "{英語|えいご}が{話|はな}せる{人|ひと}はいますか。",
+  "ro": "eigo ga hanaseru hito wa imasu ka.",
+  "n": "Useful at hospitals, police boxes and stations."
+ },
+ {
+  "id": "p-chotto-matte",
+  "cat": "Phone & daily life",
+  "l": 5,
+  "en": "Please wait a moment.",
+  "f": "ちょっと{待|ま}ってください。",
+  "ro": "chotto matte kudasai.",
+  "n": "Polite enough for everyday use."
+ },
+ {
+  "id": "p-mou-ichido",
+  "cat": "Phone & daily life",
+  "l": 5,
+  "en": "One more time, please.",
+  "f": "もう{一度|いちど}お{願|ねが}いします。",
+  "ro": "mou ichido onegai shimasu.",
+  "n": "Use when you didn't catch what was said."
+ },
+ {
+  "id": "p-yukkuri",
+  "cat": "Phone & daily life",
+  "l": 5,
+  "en": "Please speak slowly.",
+  "f": "ゆっくり{話|はな}してください。",
+  "ro": "yukkuri hanashite kudasai.",
+  "n": "Pair with 'mou ichido onegai shimasu'."
+ },
+ {
+  "id": "p-nan-to-iu",
+  "cat": "Phone & daily life",
+  "l": 4,
+  "en": "How do you say this in Japanese?",
+  "f": "これは{日本語|にほんご}で{何|なん}と{言|い}いますか。",
+  "ro": "kore wa nihongo de nan to iimasu ka.",
+  "n": "Great for learning vocab on the spot."
+ },
+ {
+  "id": "p-yuubinkyoku",
+  "cat": "Phone & daily life",
+  "l": 4,
+  "en": "Where is the post office?",
+  "f": "{郵便局|ゆうびんきょく}はどこですか。",
+  "ro": "yuubinkyoku wa doko desu ka.",
+  "n": "Swap in ginkou (bank) or other places."
+ },
+ {
+  "id": "p-juuden",
+  "cat": "Phone & daily life",
+  "l": 4,
+  "en": "May I charge my phone?",
+  "f": "{充電|じゅうでん}させてもらえますか。",
+  "ro": "juuden sasete moraemasu ka.",
+  "n": "Polite request; ask staff before plugging in."
+ },
+ {
+  "id": "p-ato-kakenaosu",
+  "cat": "Phone & daily life",
+  "l": 4,
+  "en": "I'll call you back later.",
+  "f": "{後|あと}でかけ{直|なお}します。",
+  "ro": "ato de kakenaoshimasu.",
+  "n": "Standard phone phrase when you can't talk now."
+ },
+ {
+  "id": "p-wakarimasen",
+  "cat": "Phone & daily life",
+  "l": 5,
+  "en": "I don't understand.",
+  "f": "{分|わ}かりません。",
+  "ro": "wakarimasen.",
+  "n": "Softer: 'sumimasen, wakarimasen'."
+ }
+]

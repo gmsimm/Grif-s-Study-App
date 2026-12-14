@@ -1,0 +1,578 @@
+[
+ {
+  "id": "p-s-shitsurei",
+  "cat": "Staff room",
+  "l": 5,
+  "en": "Excuse me (entering).",
+  "f": "{失礼|しつれい}します。",
+  "ro": "shitsurei shimasu.",
+  "n": "Said when entering the staff room or principal's office; also bow slightly."
+ },
+ {
+  "id": "p-s-osaki",
+  "cat": "Staff room",
+  "l": 4,
+  "en": "I'll leave before you.",
+  "f": "おさきに{失礼|しつれい}します。",
+  "ro": "osaki ni shitsurei shimasu.",
+  "n": "Said to everyone when leaving work before others. Essential daily phrase."
+ },
+ {
+  "id": "p-s-otsukare-d",
+  "cat": "Staff room",
+  "l": 4,
+  "en": "Thank you for your work (reply to someone leaving).",
+  "f": "お{疲|つか}れさまでした。",
+  "ro": "otsukaresama deshita.",
+  "n": "Reply to teachers who say osaki ni shitsurei shimasu, or said when you part at day end."
+ },
+ {
+  "id": "p-s-kocho",
+  "cat": "Staff room",
+  "l": 5,
+  "en": "Principal, good morning.",
+  "f": "{校長先生|こうちょうせんせい}、おはようございます。",
+  "ro": "kouchou sensei, ohayou gozaimasu.",
+  "n": "Greet the principal with a small bow, politely and clearly."
+ },
+ {
+  "id": "p-s-copy",
+  "cat": "Staff room",
+  "l": 5,
+  "en": "Where is the copy machine?",
+  "f": "コピー{機|き}はどこですか。",
+  "ro": "kopii ki wa doko desu ka.",
+  "n": "Useful on your first days when you need to print worksheets."
+ },
+ {
+  "id": "p-s-pc",
+  "cat": "Staff room",
+  "l": 5,
+  "en": "May I use this computer?",
+  "f": "このパソコンを{使|つか}ってもいいですか。",
+  "ro": "kono pasokon o tsukatte mo ii desu ka.",
+  "n": "Ask a teacher before using a shared computer or desk."
+ },
+ {
+  "id": "p-s-osewa",
+  "cat": "Staff room",
+  "l": 4,
+  "en": "Thank you for always looking after me.",
+  "f": "いつもお{世話|せわ}になっております。",
+  "ro": "itsumo osewa ni natte orimasu.",
+  "n": "Polite thanks to coworkers, especially the principal or vice-principal."
+ },
+ {
+  "id": "p-s-shitsumon-s",
+  "cat": "Staff room",
+  "l": 5,
+  "en": "Sorry, may I ask a question for a moment?",
+  "f": "{先生|せんせい}、すみません。ちょっと{質問|しつもん}してもいいですか。",
+  "ro": "sensei, sumimasen. chotto shitsumon shite mo ii desu ka.",
+  "n": "Polite way to get a teacher's attention in the staff room."
+ },
+ {
+  "id": "p-s-prep",
+  "cat": "With my JTE",
+  "l": 5,
+  "en": "What should I prepare for today's class?",
+  "f": "{今日|きょう}の{授業|じゅぎょう}で{何|なに}を{準備|じゅんび}しますか。",
+  "ro": "kyou no jugyou de nani o junbi shimasu ka.",
+  "n": "Ask your JTE (Japanese Teacher of English) before class."
+ },
+ {
+  "id": "p-s-myrole",
+  "cat": "With my JTE",
+  "l": 5,
+  "en": "What should I do in the next class?",
+  "f": "{次|つぎ}の{授業|じゅぎょう}で{私|わたし}は{何|なに}をしますか。",
+  "ro": "tsugi no jugyou de watashi wa nani o shimasu ka.",
+  "n": "Clarifies your role in the lesson; ask your JTE."
+ },
+ {
+  "id": "p-s-welldone",
+  "cat": "With my JTE",
+  "l": 4,
+  "en": "Today's class went well, didn't it?",
+  "f": "{今日|きょう}の{授業|じゅぎょう}はよかったですね。",
+  "ro": "kyou no jugyou wa yokatta desu ne.",
+  "n": "Friendly check-in with your JTE after class; ne invites agreement."
+ },
+ {
+  "id": "p-s-advice",
+  "cat": "With my JTE",
+  "l": 4,
+  "en": "Thank you for the advice.",
+  "f": "アドバイスをありがとうございます。",
+  "ro": "adobaisu o arigatou gozaimasu.",
+  "n": "Say it when your JTE gives feedback on your lesson."
+ },
+ {
+  "id": "p-s-plan",
+  "cat": "With my JTE",
+  "l": 5,
+  "en": "Please tell me the lesson plan.",
+  "f": "{授業|じゅぎょう}の{計画|けいかく}を{教|おし}えてください。",
+  "ro": "jugyou no keikaku o oshiete kudasai.",
+  "n": "Polite request; ask in advance so you can prepare."
+ },
+ {
+  "id": "p-s-uchiawase",
+  "cat": "With my JTE",
+  "l": 4,
+  "en": "Do we have time for a meeting?",
+  "f": "{打|う}ち{合|あ}わせの{時間|じかん}はありますか。",
+  "ro": "uchiawase no jikan wa arimasu ka.",
+  "n": "Ask for a short planning meeting with your JTE."
+ },
+ {
+  "id": "p-s-kyozai",
+  "cat": "With my JTE",
+  "l": 4,
+  "en": "Shall I make the materials?",
+  "f": "{教材|きょうざい}を{作|つく}りましょうか。",
+  "ro": "kyouzai o tsukurimashou ka.",
+  "n": "Offer to prepare worksheets or slides; shows initiative."
+ },
+ {
+  "id": "p-s-check",
+  "cat": "With my JTE",
+  "l": 4,
+  "en": "Could you check my handout?",
+  "f": "プリントを{確認|かくにん}してもらえますか。",
+  "ro": "purinto o kakunin shite moraemasu ka.",
+  "n": "Ask your JTE to proofread or approve your material."
+ },
+ {
+  "id": "p-s-page",
+  "cat": "Classroom",
+  "l": 5,
+  "en": "Please open your textbook to page 10.",
+  "f": "{教科書|きょうかしょ}の{十|じゅう}ページを{開|ひら}いてください。",
+  "ro": "kyoukasho no juu peeji o hiraite kudasai.",
+  "n": "Usually said by the JTE, but useful to understand."
+ },
+ {
+  "id": "p-s-hajime",
+  "cat": "Classroom",
+  "l": 5,
+  "en": "Let's start the class.",
+  "f": "{授業|じゅぎょう}を{始|はじ}めましょう。",
+  "ro": "jugyou o hajimemashou.",
+  "n": "Polite; -mashou means \"let's\"."
+ },
+ {
+  "id": "p-s-minna",
+  "cat": "Classroom",
+  "l": 5,
+  "en": "Everyone, please listen.",
+  "f": "みなさん、{聞|き}いてください。",
+  "ro": "minasan, kiite kudasai.",
+  "n": "Gets attention of the whole class."
+ },
+ {
+  "id": "p-s-kokuban",
+  "cat": "Classroom",
+  "l": 5,
+  "en": "Please look at the board.",
+  "f": "{黒板|こくばん}を{見|み}てください。",
+  "ro": "kokuban o mite kudasai.",
+  "n": "Common classroom instruction."
+ },
+ {
+  "id": "p-s-haru",
+  "cat": "Classroom",
+  "l": 5,
+  "en": "Please hand out the worksheets.",
+  "f": "プリントを{配|くば}ってください。",
+  "ro": "purinto o kubatte kudasai.",
+  "n": "Ask a student to pass out handouts."
+ },
+ {
+  "id": "p-s-owari",
+  "cat": "Classroom",
+  "l": 5,
+  "en": "Well then, let's finish.",
+  "f": "それでは、{終|お}わりましょう。",
+  "ro": "sore de wa, owarimashou.",
+  "n": "Used to end an activity or the class."
+ },
+ {
+  "id": "p-s-question",
+  "cat": "Classroom",
+  "l": 5,
+  "en": "Do you have any questions?",
+  "f": "{質問|しつもん}はありますか。",
+  "ro": "shitsumon wa arimasu ka.",
+  "n": "Ask the class after you explain something."
+ },
+ {
+  "id": "p-s-kaku",
+  "cat": "Classroom",
+  "l": 5,
+  "en": "May I write on the board?",
+  "f": "{黒板|こくばん}に{書|か}いてもいいですか。",
+  "ro": "kokuban ni kaite mo ii desu ka.",
+  "n": "Ask the JTE before using the board."
+ },
+ {
+  "id": "p-s-mouichido",
+  "cat": "Students",
+  "l": 5,
+  "en": "Please say it again.",
+  "f": "もう{一度|いちど}、{言|い}ってください。",
+  "ro": "mou ichido, itte kudasai.",
+  "n": "Use it to ask students to repeat answers or sentences."
+ },
+ {
+  "id": "p-s-koe",
+  "cat": "Students",
+  "l": 5,
+  "en": "Please speak a little louder.",
+  "f": "もっと{大|おお}きい{声|こえ}でお{願|ねが}いします。",
+  "ro": "motto ookii koe de onegai shimasu.",
+  "n": "Students are often shy; say it gently."
+ },
+ {
+  "id": "p-s-pair",
+  "cat": "Students",
+  "l": 5,
+  "en": "Please talk in pairs.",
+  "f": "ペアで{話|はな}してください。",
+  "ro": "pea de hanashite kudasai.",
+  "n": "Starts pair work in speaking activities."
+ },
+ {
+  "id": "p-s-dekita",
+  "cat": "Students",
+  "l": 5,
+  "en": "Well done!",
+  "f": "よくできました。",
+  "ro": "yoku dekimashita.",
+  "n": "Praise after a student answers or finishes a task."
+ },
+ {
+  "id": "p-s-hatsuon",
+  "cat": "Students",
+  "l": 4,
+  "en": "Your pronunciation is very good.",
+  "f": "{発音|はつおん}がとても{上手|じょうず}ですね。",
+  "ro": "hatsuon ga totemo jouzu desu ne.",
+  "n": "Specific praise boosts confidence."
+ },
+ {
+  "id": "p-s-yukkuri",
+  "cat": "Students",
+  "l": 5,
+  "en": "Take your time.",
+  "f": "ゆっくりでいいですよ。",
+  "ro": "yukkuri de ii desu yo.",
+  "n": "Reassures a student who is nervous about answering."
+ },
+ {
+  "id": "p-s-wakatta",
+  "cat": "Students",
+  "l": 5,
+  "en": "Do you understand?",
+  "f": "わかりましたか。",
+  "ro": "wakarimashita ka.",
+  "n": "Comprehension check; students may nod or say hai."
+ },
+ {
+  "id": "p-s-ganbatte",
+  "cat": "Students",
+  "l": 5,
+  "en": "Please do your best.",
+  "f": "がんばってください。",
+  "ro": "ganbatte kudasai.",
+  "n": "Encouragement for tests, speeches, and games."
+ },
+ {
+  "id": "p-s-jikanwari",
+  "cat": "Meetings & schedule",
+  "l": 5,
+  "en": "Please tell me tomorrow's timetable.",
+  "f": "{明日|あした}の{時間割|じかんわり}を{教|おし}えてください。",
+  "ro": "ashita no jikanwari o oshiete kudasai.",
+  "n": "Ask the JTE or the teacher in charge of schedules."
+ },
+ {
+  "id": "p-s-nanjikan",
+  "cat": "Meetings & schedule",
+  "l": 4,
+  "en": "Which periods do I have class today?",
+  "f": "{今日|きょう}は{何時間目|なんじかんめ}に{授業|じゅぎょう}がありますか。",
+  "ro": "kyou wa nanjikanme ni jugyou ga arimasu ka.",
+  "n": "Ask in the morning to plan your day."
+ },
+ {
+  "id": "p-s-kaigi",
+  "cat": "Meetings & schedule",
+  "l": 5,
+  "en": "When is the next meeting?",
+  "f": "{次|つぎ}の{会議|かいぎ}はいつですか。",
+  "ro": "tsugi no kaigi wa itsu desu ka.",
+  "n": "Polite question to the vice-principal or a coworker."
+ },
+ {
+  "id": "p-s-henkou",
+  "cat": "Meetings & schedule",
+  "l": 4,
+  "en": "Are there any schedule changes?",
+  "f": "{予定|よてい}の{変更|へんこう}はありますか。",
+  "ro": "yotei no henkou wa arimasu ka.",
+  "n": "Schedules change often; ask regularly."
+ },
+ {
+  "id": "p-s-deru",
+  "cat": "Meetings & schedule",
+  "l": 4,
+  "en": "Should I attend the meeting?",
+  "f": "{会議|かいぎ}に{出|で}たほうがいいですか。",
+  "ro": "kaigi ni deta hou ga ii desu ka.",
+  "n": "ALTs are sometimes not required; ask politely."
+ },
+ {
+  "id": "p-s-sanjikan",
+  "cat": "Meetings & schedule",
+  "l": 5,
+  "en": "What time does third period start?",
+  "f": "{三時間目|さんじかんめ}は{何時|なんじ}からですか。",
+  "ro": "sanjikanme wa nanji kara desu ka.",
+  "n": "Useful for checking class times."
+ },
+ {
+  "id": "p-s-okurete",
+  "cat": "Meetings & schedule",
+  "l": 5,
+  "en": "I'm sorry I'm late.",
+  "f": "{遅|おく}れてすみません。",
+  "ro": "okurete sumimasen.",
+  "n": "Say it when you arrive late to a meeting or class."
+ },
+ {
+  "id": "p-s-mail",
+  "cat": "Meetings & schedule",
+  "l": 4,
+  "en": "Please contact me by email.",
+  "f": "メールで{連絡|れんらく}してください。",
+  "ro": "meeru de renraku shite kudasai.",
+  "n": "Handy when you prefer written messages in Japanese."
+ },
+ {
+  "id": "p-s-taiikusai-itsu",
+  "cat": "School events",
+  "l": 5,
+  "en": "What day is sports day?",
+  "f": "{体育祭|たいいくさい}は{何日|なんにち}ですか。",
+  "ro": "taiikusai wa nannichi desu ka.",
+  "n": "Ask early so you can plan for the event."
+ },
+ {
+  "id": "p-s-taiikusai-yaku",
+  "cat": "School events",
+  "l": 4,
+  "en": "What should I do on sports day?",
+  "f": "{体育祭|たいいくさい}で{私|わたし}は{何|なに}をしますか。",
+  "ro": "taiikusai de watashi wa nani o shimasu ka.",
+  "n": "Ask what your role is; ALTs often help or watch."
+ },
+ {
+  "id": "p-s-bunkasai-itsu",
+  "cat": "School events",
+  "l": 5,
+  "en": "When is the culture festival?",
+  "f": "{文化祭|ぶんかさい}はいつですか。",
+  "ro": "bunkasai wa itsu desu ka.",
+  "n": "Ask the JTE or a homeroom teacher."
+ },
+ {
+  "id": "p-s-bunkasai-tanoshii",
+  "cat": "School events",
+  "l": 5,
+  "en": "The culture festival was very fun.",
+  "f": "{文化祭|ぶんかさい}はとても{楽|たの}しかったです。",
+  "ro": "bunkasai wa totemo tanoshikatta desu.",
+  "n": "Compliment after the event to teachers and students."
+ },
+ {
+  "id": "p-s-bukatsu",
+  "cat": "School events",
+  "l": 4,
+  "en": "May I observe the club activity?",
+  "f": "{部活|ぶかつ}を{見学|けんがく}してもいいですか。",
+  "ro": "bukatsu o kengaku shite mo ii desu ka.",
+  "n": "Ask the club adviser before visiting practice."
+ },
+ {
+  "id": "p-s-shiai",
+  "cat": "School events",
+  "l": 5,
+  "en": "Good luck in the match!",
+  "f": "{試合|しあい}、がんばってください。",
+  "ro": "shiai, ganbatte kudasai.",
+  "n": "Encouragement to club members before a game."
+ },
+ {
+  "id": "p-s-ryokou-doko",
+  "cat": "School events",
+  "l": 5,
+  "en": "Where are we going on the school trip?",
+  "f": "{修学旅行|しゅうがくりょこう}はどこへ{行|い}きますか。",
+  "ro": "shuugaku ryokou wa doko e ikimasu ka.",
+  "n": "Casual small talk with teachers or students."
+ },
+ {
+  "id": "p-s-ryokou-sanka",
+  "cat": "School events",
+  "l": 4,
+  "en": "May I join the school trip?",
+  "f": "{修学旅行|しゅうがくりょこう}に{参加|さんか}してもいいですか。",
+  "ro": "shuugaku ryokou ni sanka shite mo ii desu ka.",
+  "n": "Check your contract and ask your supervisor first."
+ },
+ {
+  "id": "p-s-netsu",
+  "cat": "Sick days & absences",
+  "l": 4,
+  "en": "I have a fever, so please let me take the day off.",
+  "f": "{今日|きょう}は{熱|ねつ}があるので、{休|やす}ませてください。",
+  "ro": "kyou wa netsu ga aru node, yasumasete kudasai.",
+  "n": "Call before school starts; say it to the vice-principal."
+ },
+ {
+  "id": "p-s-kaze",
+  "cat": "Sick days & absences",
+  "l": 5,
+  "en": "I caught a cold.",
+  "f": "{風邪|かぜ}をひきました。",
+  "ro": "kaze o hikimashita.",
+  "n": "Explains why you are absent or sounding unwell."
+ },
+ {
+  "id": "p-s-yasumi",
+  "cat": "Sick days & absences",
+  "l": 4,
+  "en": "May I take a day off tomorrow?",
+  "f": "{明日|あした}、{休|やす}みをとってもいいですか。",
+  "ro": "ashita, yasumi o totte mo ii desu ka.",
+  "n": "Ask your supervisor as early as possible."
+ },
+ {
+  "id": "p-s-yuukyuu",
+  "cat": "Sick days & absences",
+  "l": 4,
+  "en": "I would like to use paid leave.",
+  "f": "{有給休暇|ゆうきゅうきゅうか}を{使|つか}いたいです。",
+  "ro": "yuukyuu kyuuka o tsukaitai desu.",
+  "n": "Polite request; follow the school's form process."
+ },
+ {
+  "id": "p-s-densha",
+  "cat": "Sick days & absences",
+  "l": 4,
+  "en": "The train is delayed, so I will be late.",
+  "f": "{電車|でんしゃ}が{遅|おく}れているので、{遅刻|ちこく}します。",
+  "ro": "densha ga okurete iru node, chikoku shimasu.",
+  "n": "Call the school right away if transport is delayed."
+ },
+ {
+  "id": "p-s-taifuu",
+  "cat": "Sick days & absences",
+  "l": 4,
+  "en": "Is school closed because of the typhoon?",
+  "f": "{台風|たいふう}で{学校|がっこう}は{休|やす}みですか。",
+  "ro": "taifuu de gakkou wa yasumi desu ka.",
+  "n": "Ask in bad weather; check the school notice too."
+ },
+ {
+  "id": "p-s-odaiji",
+  "cat": "Sick days & absences",
+  "l": 5,
+  "en": "Please take care of yourself.",
+  "f": "お{大事|だいじ}に。",
+  "ro": "odaiji ni.",
+  "n": "Said to a sick coworker or student."
+ },
+ {
+  "id": "p-s-meiwaku",
+  "cat": "Sick days & absences",
+  "l": 4,
+  "en": "I'm sorry for the trouble while I was absent.",
+  "f": "{休|やす}んでご{迷惑|めいわく}をおかけしました。",
+  "ro": "yasunde gomeiwaku o okake shimashita.",
+  "n": "Say it to coworkers the day you return."
+ },
+ {
+  "id": "p-s-itadaki",
+  "cat": "Lunch & after school",
+  "l": 5,
+  "en": "Let's eat. (Thank you for the meal.)",
+  "f": "いただきます。",
+  "ro": "itadakimasu.",
+  "n": "Said before eating school lunch."
+ },
+ {
+  "id": "p-s-gochisou",
+  "cat": "Lunch & after school",
+  "l": 5,
+  "en": "Thank you for the meal.",
+  "f": "ごちそうさまでした。",
+  "ro": "gochisousama deshita.",
+  "n": "Said after eating, to everyone and to kitchen staff."
+ },
+ {
+  "id": "p-s-kyuushoku",
+  "cat": "Lunch & after school",
+  "l": 5,
+  "en": "Thank you for the school lunch. It is delicious.",
+  "f": "{給食|きゅうしょく}をありがとうございます。おいしいです。",
+  "ro": "kyuushoku o arigatou gozaimasu. oishii desu.",
+  "n": "Nice to tell the lunch staff or students."
+ },
+ {
+  "id": "p-s-nomikai-ok",
+  "cat": "Lunch & after school",
+  "l": 5,
+  "en": "I will join the drinking party. I'm looking forward to it.",
+  "f": "{飲|の}み{会|かい}に{参加|さんか}します。{楽|たの}しみです。",
+  "ro": "nomikai ni sanka shimasu. tanoshimi desu.",
+  "n": "Polite acceptance of a staff party invitation."
+ },
+ {
+  "id": "p-s-nomikai-ng",
+  "cat": "Lunch & after school",
+  "l": 5,
+  "en": "I'm sorry, I have something to do today.",
+  "f": "すみません、{今日|きょう}は{用事|ようじ}があります。",
+  "ro": "sumimasen, kyou wa youji ga arimasu.",
+  "n": "Polite way to decline without details."
+ },
+ {
+  "id": "p-s-nomikai-zannen",
+  "cat": "Lunch & after school",
+  "l": 4,
+  "en": "Unfortunately, I can't go today.",
+  "f": "{残念|ざんねん}ですが、{今日|きょう}は{行|い}けません。",
+  "ro": "zannen desu ga, kyou wa ikemasen.",
+  "n": "Clear, polite decline; add a thank you for the invite."
+ },
+ {
+  "id": "p-s-kanpai",
+  "cat": "Lunch & after school",
+  "l": 5,
+  "en": "Cheers!",
+  "f": "{乾杯|かんぱい}！",
+  "ro": "kanpai!",
+  "n": "Said at the start of a nomikai; wait for the toast."
+ },
+ {
+  "id": "p-s-gochisou-ite",
+  "cat": "Lunch & after school",
+  "l": 4,
+  "en": "Thank you for treating me.",
+  "f": "ごちそうしていただいて、ありがとうございます。",
+  "ro": "gochisou shite itadaite, arigatou gozaimasu.",
+  "n": "Thank a senior coworker who paid for your meal."
+ }
+]

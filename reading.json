@@ -1,0 +1,940 @@
+[
+ {
+  "id": "r-self-intro-mike",
+  "l": 5,
+  "title": {
+   "f": "{自己紹介|じこしょうかい}",
+   "e": "Self-Introduction"
+  },
+  "body": [
+   {
+    "f": "はじめまして。",
+    "e": "Nice to meet you."
+   },
+   {
+    "f": "{私|わたし}はマイクです。",
+    "e": "I am Mike."
+   },
+   {
+    "f": "アメリカ{人|じん}です。",
+    "e": "I am American."
+   },
+   {
+    "f": "{日本|にほん}の{高校|こうこう}で{英語|えいご}を{教|おし}えています。",
+    "e": "I teach English at a high school in Japan."
+   },
+   {
+    "f": "{好|す}きな{食|た}べ{物|もの}はラーメンです。",
+    "e": "My favorite food is ramen."
+   },
+   {
+    "f": "どうぞよろしくお{願|ねが}いします。",
+    "e": "Please treat me well."
+   }
+  ],
+  "q": [
+   {
+    "q": "Where does Mike work?",
+    "o": [
+     "At a high school",
+     "At a university",
+     "At a cram school",
+     "At a hospital"
+    ]
+   },
+   {
+    "q": "What is Mike's favorite food?",
+    "o": [
+     "Ramen",
+     "Sushi",
+     "Curry",
+     "Pizza"
+    ]
+   },
+   {
+    "q": "Which country is Mike from?",
+    "o": [
+     "The U.S.",
+     "Canada",
+     "England",
+     "Australia"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-daily-routine",
+  "l": 5,
+  "title": {
+   "f": "{私|わたし}の{一日|いちにち}",
+   "e": "My Day"
+  },
+  "body": [
+   {
+    "f": "{私|わたし}は{毎朝|まいあさ}{六時|ろくじ}に{起|お}きます。",
+    "e": "I get up at 6:00 every morning."
+   },
+   {
+    "f": "{七時|しちじ}に{朝|あさ}ごはんを{食|た}べます。",
+    "e": "I eat breakfast at 7:00."
+   },
+   {
+    "f": "{七時半|しちじはん}に{家|いえ}を{出|で}ます。",
+    "e": "I leave home at 7:30."
+   },
+   {
+    "f": "{電車|でんしゃ}で{学校|がっこう}へ{行|い}きます。",
+    "e": "I go to school by train."
+   },
+   {
+    "f": "{夜|よる}は{十一時|じゅういちじ}に{寝|ね}ます。",
+    "e": "I go to bed at 11:00 at night."
+   }
+  ],
+  "q": [
+   {
+    "q": "What time does the writer get up?",
+    "o": [
+     "6:00",
+     "7:00",
+     "6:30",
+     "5:30"
+    ]
+   },
+   {
+    "q": "What time does the writer leave home?",
+    "o": [
+     "7:30",
+     "7:00",
+     "8:00",
+     "6:30"
+    ]
+   },
+   {
+    "q": "How does the writer go to school?",
+    "o": [
+     "By train",
+     "By bus",
+     "By bike",
+     "On foot"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-weekend-plan",
+  "l": 5,
+  "title": {
+   "f": "{週末|しゅうまつ}の{予定|よてい}",
+   "e": "Weekend Plans"
+  },
+  "body": [
+   {
+    "f": "{土曜日|どようび}に{友|とも}だちと{映画|えいが}を{見|み}ます。",
+    "e": "On Saturday I will watch a movie with a friend."
+   },
+   {
+    "f": "{映画|えいが}は{午後|ごご}{二時|にじ}からです。",
+    "e": "The movie starts at 2:00 p.m."
+   },
+   {
+    "f": "{日曜日|にちようび}は{家|いえ}で{勉強|べんきょう}します。",
+    "e": "On Sunday I will study at home."
+   },
+   {
+    "f": "{夜|よる}は{家族|かぞく}に{電話|でんわ}します。",
+    "e": "At night I will call my family."
+   },
+   {
+    "f": "{月曜日|げつようび}は{学校|がっこう}があります。",
+    "e": "I have school on Monday."
+   }
+  ],
+  "q": [
+   {
+    "q": "Who will the writer watch a movie with?",
+    "o": [
+     "A friend",
+     "A teacher",
+     "Family",
+     "Nobody"
+    ]
+   },
+   {
+    "q": "What time does the movie start?",
+    "o": [
+     "2:00 p.m.",
+     "12:00 p.m.",
+     "4:00 p.m.",
+     "9:00 a.m."
+    ]
+   },
+   {
+    "q": "What will the writer do on Sunday?",
+    "o": [
+     "Study at home",
+     "Go to the park",
+     "See a movie",
+     "Go shopping"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-diary-curry",
+  "l": 5,
+  "title": {
+   "f": "カレーを{作|つく}った{日|ひ}",
+   "e": "The Day I Made Curry"
+  },
+  "body": [
+   {
+    "f": "{今日|きょう}は{日曜日|にちようび}です。",
+    "e": "Today is Sunday."
+   },
+   {
+    "f": "{朝|あさ}、{友|とも}だちとスーパーへ{行|い}きました。",
+    "e": "In the morning, I went to the supermarket with a friend."
+   },
+   {
+    "f": "{肉|にく}とやさいを{買|か}いました。",
+    "e": "We bought meat and vegetables."
+   },
+   {
+    "f": "{夜|よる}、カレーを{作|つく}りました。",
+    "e": "At night, I made curry."
+   },
+   {
+    "f": "とてもおいしかったです。",
+    "e": "It was very delicious."
+   }
+  ],
+  "q": [
+   {
+    "q": "Where did the writer go in the morning?",
+    "o": [
+     "A supermarket",
+     "A department store",
+     "A convenience store",
+     "A bookstore"
+    ]
+   },
+   {
+    "q": "What did the writer buy?",
+    "o": [
+     "Meat and vegetables",
+     "Fish and white rice",
+     "Bread and some milk",
+     "Fruit and some eggs"
+    ]
+   },
+   {
+    "q": "What did the writer make at night?",
+    "o": [
+     "Curry",
+     "Ramen",
+     "Salad",
+     "Soup"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-weather-report",
+  "l": 5,
+  "title": {
+   "f": "{天気予報|てんきよほう}",
+   "e": "Weather Report"
+  },
+  "body": [
+   {
+    "f": "{今日|きょう}の{東京|とうきょう}は{雨|あめ}です。",
+    "e": "Today it is rainy in Tokyo."
+   },
+   {
+    "f": "{朝|あさ}は{五度|ごど}でした。",
+    "e": "The morning was 5 degrees."
+   },
+   {
+    "f": "とても{寒|さむ}いです。",
+    "e": "It is very cold."
+   },
+   {
+    "f": "{明日|あした}はいい{天気|てんき}です。",
+    "e": "Tomorrow will be nice weather."
+   },
+   {
+    "f": "{明後日|あさって}は{雪|ゆき}です。",
+    "e": "The day after tomorrow it will snow."
+   },
+   {
+    "f": "{今日|きょう}はかさを{持|も}って{行|い}ってください。",
+    "e": "Please take an umbrella today."
+   }
+  ],
+  "q": [
+   {
+    "q": "What is the weather in Tokyo today?",
+    "o": [
+     "Rainy",
+     "Sunny",
+     "Snowy",
+     "Cloudy"
+    ]
+   },
+   {
+    "q": "How cold was it in the morning?",
+    "o": [
+     "5 degrees",
+     "10 degrees",
+     "15 degrees",
+     "0 degrees"
+    ]
+   },
+   {
+    "q": "What will the weather be the day after tomorrow?",
+    "o": [
+     "Snowy",
+     "Rainy",
+     "Sunny",
+     "Windy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-lost-and-found",
+  "l": 5,
+  "title": {
+   "f": "{落|お}とし{物|もの}のおしらせ",
+   "e": "Lost-and-Found Notice"
+  },
+  "body": [
+   {
+    "f": "{黒|くろ}いかばんがありました。",
+    "e": "There was a black bag."
+   },
+   {
+    "f": "{図書館|としょかん}にありました。",
+    "e": "It was in the library."
+   },
+   {
+    "f": "かばんの{中|なか}に{本|ほん}が{二冊|にさつ}あります。",
+    "e": "There are two books in the bag."
+   },
+   {
+    "f": "{職員室|しょくいんしつ}に{来|き}てください。",
+    "e": "Please come to the staff room."
+   },
+   {
+    "f": "{午後|ごご}{四時|よじ}まで{先生|せんせい}がいます。",
+    "e": "A teacher is there until 4:00 p.m."
+   }
+  ],
+  "q": [
+   {
+    "q": "What color is the bag?",
+    "o": [
+     "Black",
+     "Blue",
+     "Red",
+     "White"
+    ]
+   },
+   {
+    "q": "Where was the bag found?",
+    "o": [
+     "The library",
+     "A classroom",
+     "The gym",
+     "The cafeteria"
+    ]
+   },
+   {
+    "q": "How many books are in the bag?",
+    "o": [
+     "Two",
+     "Three",
+     "Four",
+     "One"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-kyoto-trip",
+  "l": 4,
+  "title": {
+   "f": "{京都|きょうと}{旅行|りょこう}の{日記|にっき}",
+   "e": "Kyoto Trip Diary"
+  },
+  "body": [
+   {
+    "f": "{先週|せんしゅう}の{土曜日|どようび}、{友|とも}だちと{京都|きょうと}へ{行|い}きました。",
+    "e": "Last Saturday, I went to Kyoto with a friend."
+   },
+   {
+    "f": "{朝|あさ}{七時|しちじ}の{新幹線|しんかんせん}に{乗|の}りました。",
+    "e": "We took the 7:00 a.m. shinkansen."
+   },
+   {
+    "f": "{京都|きょうと}に{着|つ}いてから、すぐお{寺|てら}へ{行|い}きました。",
+    "e": "After arriving in Kyoto, we went straight to a temple."
+   },
+   {
+    "f": "お{寺|てら}はとても{古|ふる}くて、きれいでした。",
+    "e": "The temple was very old and beautiful."
+   },
+   {
+    "f": "{昼|ひる}ごはんに{有名|ゆうめい}なうどんを{食|た}べました。",
+    "e": "For lunch, we ate famous udon."
+   },
+   {
+    "f": "うどんは{一杯|いっぱい}{八百円|はっぴゃくえん}でした。",
+    "e": "The udon was 800 yen a bowl."
+   },
+   {
+    "f": "{午後|ごご}はお{土産|みやげ}を{買|か}いました。",
+    "e": "In the afternoon, we bought souvenirs."
+   },
+   {
+    "f": "{帰|かえ}りの{新幹線|しんかんせん}で{少|すこ}し{寝|ね}てしまいました。",
+    "e": "I ended up sleeping a little on the shinkansen home."
+   },
+   {
+    "f": "また{行|い}きたいと{思|おも}います。",
+    "e": "I think I want to go again."
+   }
+  ],
+  "q": [
+   {
+    "q": "Who did the writer go to Kyoto with?",
+    "o": [
+     "A friend",
+     "A coworker",
+     "Family",
+     "Nobody"
+    ]
+   },
+   {
+    "q": "How much was one bowl of udon?",
+    "o": [
+     "800 yen",
+     "600 yen",
+     "1,000 yen",
+     "1,200 yen"
+    ]
+   },
+   {
+    "q": "What did the writer do right after arriving in Kyoto?",
+    "o": [
+     "Visited a temple",
+     "Ate udon",
+     "Bought souvenirs",
+     "Took a nap"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-email-dinner",
+  "l": 4,
+  "title": {
+   "f": "{友|とも}だちへのメール",
+   "e": "An E-mail to a Friend"
+  },
+  "body": [
+   {
+    "f": "けんじさん、お{元気|げんき}ですか。",
+    "e": "Kenji, how are you?"
+   },
+   {
+    "f": "{来週|らいしゅう}の{金曜日|きんようび}、{仕事|しごと}の{後|あと}でごはんを{食|た}べませんか。",
+    "e": "Next Friday, would you like to have dinner after work?"
+   },
+   {
+    "f": "{駅|えき}の{近|ちか}くに{新|あたら}しいレストランができました。",
+    "e": "A new restaurant opened near the station."
+   },
+   {
+    "f": "ピザがおいしいと{聞|き}きました。",
+    "e": "I heard the pizza is delicious."
+   },
+   {
+    "f": "{六時|ろくじ}に{駅|えき}の{前|まえ}で{会|あ}いましょう。",
+    "e": "Let's meet in front of the station at 6:00."
+   },
+   {
+    "f": "もし{都合|つごう}が{悪|わる}かったら、{教|おし}えてください。",
+    "e": "If it is not a good time for you, please let me know."
+   },
+   {
+    "f": "{返事|へんじ}を{待|ま}っています。",
+    "e": "I am waiting for your reply."
+   },
+   {
+    "f": "ジョンより",
+    "e": "From John"
+   }
+  ],
+  "q": [
+   {
+    "q": "When does John want to have dinner?",
+    "o": [
+     "Next Friday",
+     "This Friday",
+     "Next Saturday",
+     "Next Sunday"
+    ]
+   },
+   {
+    "q": "What time will they meet?",
+    "o": [
+     "6:00",
+     "7:00",
+     "5:00",
+     "8:00"
+    ]
+   },
+   {
+    "q": "What should Kenji do if he cannot come?",
+    "o": [
+     "Tell John",
+     "Call the shop",
+     "Come later",
+     "Bring a friend"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-school-notice",
+  "l": 4,
+  "title": {
+   "f": "スポーツ{大会|たいかい}のおしらせ",
+   "e": "Notice About the Sports Day"
+  },
+  "body": [
+   {
+    "f": "{十二月|じゅうにがつ}{十五日|じゅうごにち}にスポーツ{大会|たいかい}があります。",
+    "e": "There will be a sports day on December 15."
+   },
+   {
+    "f": "{場所|ばしょ}は{学校|がっこう}のグラウンドです。",
+    "e": "The place is the school grounds."
+   },
+   {
+    "f": "{朝|あさ}{八時半|はちじはん}までに{来|き}てください。",
+    "e": "Please come by 8:30 in the morning."
+   },
+   {
+    "f": "{運動靴|うんどうぐつ}を{持|も}ってきてください。",
+    "e": "Please bring your sports shoes."
+   },
+   {
+    "f": "{飲|の}み{物|もの}も{忘|わす}れないでください。",
+    "e": "Please do not forget something to drink."
+   },
+   {
+    "f": "{昼|ひる}ごはんは{自分|じぶん}で{持|も}ってきてください。",
+    "e": "Please bring your own lunch."
+   },
+   {
+    "f": "{雨|あめ}が{降|ふ}ったら、{十七日|じゅうしちにち}にします。",
+    "e": "If it rains, we will do it on the 17th."
+   },
+   {
+    "f": "わからないことがあったら、{先生|せんせい}に{聞|き}いてください。",
+    "e": "If there is anything you do not understand, please ask a teacher."
+   }
+  ],
+  "q": [
+   {
+    "q": "When is the sports day?",
+    "o": [
+     "December 15",
+     "December 17",
+     "December 5",
+     "December 25"
+    ]
+   },
+   {
+    "q": "What time should students arrive by?",
+    "o": [
+     "8:30",
+     "8:00",
+     "9:30",
+     "7:30"
+    ]
+   },
+   {
+    "q": "What will happen if it rains?",
+    "o": [
+     "It moves to the 17th",
+     "It is cancelled completely",
+     "It moves to the gym",
+     "It starts an hour later"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-cafe-notice",
+  "l": 4,
+  "title": {
+   "f": "カフェのお{知|し}らせ",
+   "e": "Notice from a Café"
+  },
+  "body": [
+   {
+    "f": "いつもありがとうございます。",
+    "e": "Thank you for always coming."
+   },
+   {
+    "f": "{十二月|じゅうにがつ}から、{新|あたら}しいメニューが{始|はじ}まります。",
+    "e": "From December, a new menu begins."
+   },
+   {
+    "f": "ホットサンドイッチは{一|ひと}つ{六百五十円|ろっぴゃくごじゅうえん}です。",
+    "e": "A hot sandwich is 650 yen each."
+   },
+   {
+    "f": "コーヒーは{四百円|よんひゃくえん}です。",
+    "e": "Coffee is 400 yen."
+   },
+   {
+    "f": "{飲|の}み{物|もの}と{一緒|いっしょ}に{頼|たの}むと、{百円|ひゃくえん}{安|やす}くなります。",
+    "e": "If you order it together with a drink, it becomes 100 yen cheaper."
+   },
+   {
+    "f": "{朝|あさ}{九時|くじ}から{夜|よる}{八時|はちじ}まで{開|あ}いています。",
+    "e": "We are open from 9:00 a.m. to 8:00 p.m."
+   },
+   {
+    "f": "{月曜日|げつようび}は{休|やす}みです。",
+    "e": "We are closed on Mondays."
+   },
+   {
+    "f": "ぜひ{来|き}てください。",
+    "e": "Please be sure to come."
+   }
+  ],
+  "q": [
+   {
+    "q": "How much is a hot sandwich with a coffee?",
+    "o": [
+     "950 yen",
+     "1,050 yen",
+     "650 yen",
+     "850 yen"
+    ]
+   },
+   {
+    "q": "What time does the café close?",
+    "o": [
+     "8:00 p.m.",
+     "9:00 p.m.",
+     "6:00 p.m.",
+     "9:00 a.m."
+    ]
+   },
+   {
+    "q": "Which day is the café closed?",
+    "o": [
+     "Monday",
+     "Sunday",
+     "Tuesday",
+     "Wednesday"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-dog-walk",
+  "l": 4,
+  "title": {
+   "f": "ポチのさんぽ",
+   "e": "Pochi's Walk"
+  },
+  "body": [
+   {
+    "f": "ポチは{私|わたし}の{犬|いぬ}です。",
+    "e": "Pochi is my dog."
+   },
+   {
+    "f": "{三歳|さんさい}です。",
+    "e": "He is three years old."
+   },
+   {
+    "f": "ポチは{散歩|さんぽ}が{大好|だいす}きです。",
+    "e": "Pochi loves walks."
+   },
+   {
+    "f": "{毎日|まいにち}、{夕方|ゆうがた}に{公園|こうえん}へ{行|い}きます。",
+    "e": "Every day in the evening we go to the park."
+   },
+   {
+    "f": "{先週|せんしゅう}、ポチは{公園|こうえん}で{小|ちい}さい{猫|ねこ}を{見|み}つけました。",
+    "e": "Last week, Pochi found a small cat in the park."
+   },
+   {
+    "f": "ポチは{猫|ねこ}と{遊|あそ}びたかったですが、{猫|ねこ}は{走|はし}って{行|い}ってしまいました。",
+    "e": "Pochi wanted to play with the cat, but the cat ran away."
+   },
+   {
+    "f": "ポチは{少|すこ}し{悲|かな}しそうでした。",
+    "e": "Pochi looked a little sad."
+   },
+   {
+    "f": "{家|いえ}に{帰|かえ}ってから、ポチは{私|わたし}のそばでずっと{寝|ね}ていました。",
+    "e": "After we got home, Pochi slept next to me the whole time."
+   },
+   {
+    "f": "{明日|あした}も{猫|ねこ}に{会|あ}えるといいと{思|おも}います。",
+    "e": "I hope we can meet the cat again tomorrow."
+   }
+  ],
+  "q": [
+   {
+    "q": "How old is Pochi?",
+    "o": [
+     "Three",
+     "Five",
+     "Two",
+     "One"
+    ]
+   },
+   {
+    "q": "What did Pochi find in the park?",
+    "o": [
+     "A small cat",
+     "A small bird",
+     "A ball",
+     "Another dog"
+    ]
+   },
+   {
+    "q": "What happened when Pochi wanted to play?",
+    "o": [
+     "The cat ran away",
+     "The cat came close",
+     "The cat bit him",
+     "It started raining"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-directions-library",
+  "l": 4,
+  "title": {
+   "f": "{図書館|としょかん}への{道|みち}",
+   "e": "The Way to the Library"
+  },
+  "body": [
+   {
+    "f": "{駅|えき}の{北口|きたぐち}を{出|で}てください。",
+    "e": "Please go out of the station's north exit."
+   },
+   {
+    "f": "まっすぐ{行|い}くと、{大|おお}きい{道|みち}があります。",
+    "e": "If you go straight, there is a big road."
+   },
+   {
+    "f": "その{道|みち}を{右|みぎ}に{曲|ま}がってください。",
+    "e": "Please turn right on that road."
+   },
+   {
+    "f": "{郵便局|ゆうびんきょく}の{前|まえ}を{通|とお}ると、{左|ひだり}に{公園|こうえん}が{見|み}えます。",
+    "e": "If you pass in front of the post office, you will see a park on the left."
+   },
+   {
+    "f": "{図書館|としょかん}はその{公園|こうえん}の{隣|となり}です。",
+    "e": "The library is next to that park."
+   },
+   {
+    "f": "{駅|えき}から{歩|ある}いて{十分|じゅっぷん}ぐらいです。",
+    "e": "It is about ten minutes on foot from the station."
+   },
+   {
+    "f": "{自転車|じてんしゃ}なら{五分|ごふん}で{着|つ}きます。",
+    "e": "By bicycle, you can get there in five minutes."
+   },
+   {
+    "f": "{月曜日|げつようび}は{休|やす}みですから、{気|き}をつけてください。",
+    "e": "It is closed on Mondays, so please be careful."
+   }
+  ],
+  "q": [
+   {
+    "q": "Which station exit should you use?",
+    "o": [
+     "The north exit",
+     "The south exit",
+     "The east exit",
+     "The west exit"
+    ]
+   },
+   {
+    "q": "Where is the library?",
+    "o": [
+     "Next to a park",
+     "Next to the post office",
+     "In front of the station",
+     "Behind a school"
+    ]
+   },
+   {
+    "q": "How long does it take on foot?",
+    "o": [
+     "About 10 minutes",
+     "About 5 minutes",
+     "About 15 minutes",
+     "About 20 minutes"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-train-notice",
+  "l": 4,
+  "title": {
+   "f": "{電車|でんしゃ}のおしらせ",
+   "e": "Train Announcement"
+  },
+  "body": [
+   {
+    "f": "{今日|きょう}は{雪|ゆき}が{降|ふ}っていますから、{電車|でんしゃ}が{遅|おく}れています。",
+    "e": "Because it is snowing today, the trains are delayed."
+   },
+   {
+    "f": "{東京|とうきょう}{行|ゆ}きの{電車|でんしゃ}は{二十分|にじゅっぷん}ぐらい{遅|おく}れています。",
+    "e": "The train bound for Tokyo is about twenty minutes late."
+   },
+   {
+    "f": "{名古屋|なごや}{行|ゆ}きの{電車|でんしゃ}は{止|と}まっています。",
+    "e": "The train bound for Nagoya has stopped."
+   },
+   {
+    "f": "{駅|えき}の{中|なか}は{混|こ}んでいますから、{気|き}をつけてください。",
+    "e": "The station is crowded, so please be careful."
+   },
+   {
+    "f": "{急|いそ}がないで、ゆっくり{歩|ある}いてください。",
+    "e": "Please do not hurry; walk slowly."
+   },
+   {
+    "f": "{次|つぎ}の{電車|でんしゃ}は{五番線|ごばんせん}から{出|で}ます。",
+    "e": "The next train leaves from platform 5."
+   },
+   {
+    "f": "{十時|じゅうじ}に{出|で}る{予定|よてい}です。",
+    "e": "It is scheduled to leave at 10:00."
+   },
+   {
+    "f": "ご{迷惑|めいわく}をおかけして、すみません。",
+    "e": "We are sorry for the trouble."
+   }
+  ],
+  "q": [
+   {
+    "q": "Why are the trains late?",
+    "o": [
+     "Because of snow",
+     "Because of rain",
+     "Because of an accident",
+     "Because of a strike"
+    ]
+   },
+   {
+    "q": "How late is the train bound for Tokyo?",
+    "o": [
+     "About 20 minutes",
+     "About 10 minutes",
+     "About 30 minutes",
+     "About 2 hours"
+    ]
+   },
+   {
+    "q": "Which platform does the next train leave from?",
+    "o": [
+     "Platform 5",
+     "Platform 3",
+     "Platform 1",
+     "Platform 10"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r-party-invite",
+  "l": 4,
+  "title": {
+   "f": "{誕生日|たんじょうび}パーティーへ",
+   "e": "Invitation to a Birthday Party"
+  },
+  "body": [
+   {
+    "f": "{来週|らいしゅう}の{土曜日|どようび}は、わたしの{誕生日|たんじょうび}です。",
+    "e": "Next Saturday is my birthday."
+   },
+   {
+    "f": "{家|いえ}で{小|ちい}さいパーティーをしたいと{思|おも}っています。",
+    "e": "I would like to have a small party at my house."
+   },
+   {
+    "f": "{時間|じかん}は{午後|ごご}{五時|ごじ}からです。",
+    "e": "It starts at 5:00 p.m."
+   },
+   {
+    "f": "{料理|りょうり}は{私|わたし}が{作|つく}りますから、{何|なに}も{持|も}ってこなくてもいいです。",
+    "e": "I will cook, so you do not need to bring anything."
+   },
+   {
+    "f": "でも、{飲|の}み{物|もの}を{持|も}ってきてくれたら、うれしいです。",
+    "e": "But if you bring drinks, I will be happy."
+   },
+   {
+    "f": "{駅|えき}まで{迎|むか}えに{行|い}きますから、{電話|でんわ}してください。",
+    "e": "I will pick you up at the station, so please call me."
+   },
+   {
+    "f": "{来|こ}られるかどうか、{金曜日|きんようび}までに{教|おし}えてください。",
+    "e": "Please tell me by Friday whether you can come."
+   },
+   {
+    "f": "みんなに{会|あ}えるのを{楽|たの}しみにしています。",
+    "e": "I am looking forward to seeing everyone."
+   }
+  ],
+  "q": [
+   {
+    "q": "What time does the party start?",
+    "o": [
+     "5:00 p.m.",
+     "3:00 p.m.",
+     "6:00 p.m.",
+     "7:00 p.m."
+    ]
+   },
+   {
+    "q": "What would the host be happy to have guests bring?",
+    "o": [
+     "Drinks",
+     "Cake",
+     "Dinner",
+     "Flowers"
+    ]
+   },
+   {
+    "q": "By when should guests answer?",
+    "o": [
+     "Friday",
+     "Saturday",
+     "Thursday",
+     "Monday"
+    ]
+   }
+  ]
+ }
+]

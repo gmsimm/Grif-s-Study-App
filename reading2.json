@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "r2-school-festival",
+  "l": 4,
+  "title": {
+   "f": "{文化祭|ぶんかさい}",
+   "e": "The School Festival"
+  },
+  "body": [
+   {
+    "f": "{先週|せんしゅう}、{学校|がっこう}で{文化祭|ぶんかさい}がありました。",
+    "e": "Last week, our school had a cultural festival."
+   },
+   {
+    "f": "{私|わたし}のクラスは{喫茶店|きっさてん}をしました。",
+    "e": "My class ran a cafe."
+   },
+   {
+    "f": "{朝|あさ}{早|はや}く{学校|がっこう}に{来|き}て、みんなでケーキを{作|つく}りました。",
+    "e": "We came to school early in the morning and everyone made cakes."
+   },
+   {
+    "f": "{私|わたし}はコーヒーを{入|い}れる{係|かかり}でした。",
+    "e": "I was in charge of making the coffee."
+   },
+   {
+    "f": "{最初|さいしょ}はお{客|きゃく}さんが{少|すく}なかったです。",
+    "e": "At first there were few customers."
+   },
+   {
+    "f": "でも、{昼|ひる}になったら、たくさん{来|き}ました。",
+    "e": "But when noon came, a lot of people came."
+   },
+   {
+    "f": "とても{忙|いそが}しくて、{昼|ひる}ご{飯|はん}を{食|た}べる{時間|じかん}がありませんでした。",
+    "e": "We were so busy that we had no time to eat lunch."
+   },
+   {
+    "f": "{午後|ごご}、{友達|ともだち}が{代|か}わってくれたので、ほかのクラスを{見|み}に{行|い}きました。",
+    "e": "In the afternoon, a friend took over for me, so I went to see the other classes."
+   },
+   {
+    "f": "{三年生|さんねんせい}のお{化|ば}け{屋敷|やしき}はとても{怖|こわ}かったです。",
+    "e": "The third-years' haunted house was very scary."
+   },
+   {
+    "f": "{最後|さいご}に、{私|わたし}たちのクラスは{一番|いちばん}{人気|にんき}の{店|みせ}になりました。",
+    "e": "In the end, our class became the most popular shop."
+   },
+   {
+    "f": "みんなでとてもうれしかったです。",
+    "e": "We were all very happy."
+   },
+   {
+    "f": "{来年|らいねん}もまたやりたいと{思|おも}います。",
+    "e": "I think I want to do it again next year."
+   }
+  ],
+  "q": [
+   {
+    "q": "What did the writer's class do at the festival?",
+    "o": [
+     "It ran a cafe",
+     "It ran a haunted house",
+     "It put on a play",
+     "It sold used books"
+    ]
+   },
+   {
+    "q": "What was the writer's job?",
+    "o": [
+     "Making coffee",
+     "Baking cakes",
+     "Taking money",
+     "Cleaning the tables"
+    ]
+   },
+   {
+    "q": "Why did the writer go to see other classes?",
+    "o": [
+     "A friend took over the writer's job",
+     "The cafe was closed",
+     "The writer finished lunch early",
+     "A teacher told the writer to go"
+    ]
+   },
+   {
+    "q": "Which class's attraction was scary?",
+    "o": [
+     "The third-years' haunted house",
+     "The first-years' cafe",
+     "The second-years' play",
+     "The teachers' quiz room"
+    ]
+   },
+   {
+    "q": "How did the writer's class do in the end?",
+    "o": [
+     "It became the most popular shop",
+     "It ran out of cakes at noon",
+     "It had very few customers all day",
+     "It won a prize for the best costumes"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r2-part-time-notice",
+  "l": 4,
+  "title": {
+   "f": "アルバイト{募集|ぼしゅう}",
+   "e": "Part-Time Job Wanted"
+  },
+  "body": [
+   {
+    "f": "{駅前|えきまえ}のレストラン「さくら」で、アルバイトを{募集|ぼしゅう}しています。",
+    "e": "The restaurant Sakura in front of the station is looking for part-time workers."
+   },
+   {
+    "f": "{仕事|しごと}は、{料理|りょうり}を{運|はこ}ぶことと、お{皿|さら}を{洗|あら}うことです。",
+    "e": "The work is carrying dishes to tables and washing plates."
+   },
+   {
+    "f": "{働|はたら}く{時間|じかん}は{夕方|ゆうがた}{五時|ごじ}から{夜|よる}{九時|くじ}までです。",
+    "e": "Working hours are from 5 p.m. to 9 p.m."
+   },
+   {
+    "f": "{週|しゅう}に{三日|みっか}{以上|いじょう}{働|はたら}ける{人|ひと}をさがしています。",
+    "e": "We are looking for people who can work three or more days a week."
+   },
+   {
+    "f": "{給料|きゅうりょう}は{一時間|いちじかん}{千円|せんえん}です。",
+    "e": "The pay is 1,000 yen per hour."
+   },
+   {
+    "f": "{土曜日|どようび}と{日曜日|にちようび}は、{千二百円|せんにひゃくえん}になります。",
+    "e": "On Saturdays and Sundays, it becomes 1,200 yen."
+   },
+   {
+    "f": "{大学生|だいがくせい}も{専門学校|せんもんがっこう}の{学生|がくせい}も{大丈夫|だいじょうぶ}です。",
+    "e": "University students and vocational school students are both welcome."
+   },
+   {
+    "f": "{経験|けいけん}はなくてもいいです。",
+    "e": "You don't need any experience."
+   },
+   {
+    "f": "{仕事|しごと}の{後|あと}で、{晩|ばん}ご{飯|はん}を{無料|むりょう}で{食|た}べることができます。",
+    "e": "After work, you can eat dinner for free."
+   },
+   {
+    "f": "{興味|きょうみ}がある{人|ひと}は、{電話|でんわ}をかけてください。",
+    "e": "If you are interested, please call us."
+   },
+   {
+    "f": "{電話|でんわ}は{午後|ごご}{二時|にじ}から{四時|よじ}の{間|あいだ}にお{願|ねが}いします。",
+    "e": "Please call between 2 p.m. and 4 p.m."
+   },
+   {
+    "f": "{店|みせ}の{人|ひと}と{会|あ}って、{話|はなし}をします。",
+    "e": "You will meet the people at the shop and talk with them."
+   }
+  ],
+  "q": [
+   {
+    "q": "What will the part-time worker do?",
+    "o": [
+     "Carry dishes and wash plates",
+     "Cook the food",
+     "Take orders by phone",
+     "Clean the station"
+    ]
+   },
+   {
+    "q": "How much is the pay on Saturdays?",
+    "o": [
+     "1,200 yen per hour",
+     "1,000 yen per hour",
+     "900 yen per hour",
+     "1,500 yen per hour"
+    ]
+   },
+   {
+    "q": "What can workers get after work?",
+    "o": [
+     "A free dinner",
+     "A free lunch",
+     "A train ticket",
+     "Extra pay"
+    ]
+   },
+   {
+    "q": "When should interested people call?",
+    "o": [
+     "Between 2 p.m. and 4 p.m.",
+     "Between 9 a.m. and 11 a.m.",
+     "After 9 p.m.",
+     "Between 5 p.m. and 7 p.m."
+    ]
+   },
+   {
+    "q": "What kind of person is the restaurant looking for?",
+    "o": [
+     "Someone who can work three or more days a week",
+     "Someone with cooking experience",
+     "Someone who can work only on weekends",
+     "Someone who lives next to the restaurant"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r2-train-delay-email",
+  "l": 4,
+  "title": {
+   "f": "{電車|でんしゃ}が{遅|おく}れています",
+   "e": "The Train Is Delayed"
+  },
+  "body": [
+   {
+    "f": "{田中|たなか}{先生|せんせい}、おはようございます。",
+    "e": "Good morning, Ms. Tanaka."
+   },
+   {
+    "f": "ジョンです。",
+    "e": "This is John."
+   },
+   {
+    "f": "{今朝|けさ}、{事故|じこ}があったので、{電車|でんしゃ}が{止|と}まっています。",
+    "e": "There was an accident this morning, so the trains have stopped."
+   },
+   {
+    "f": "{駅|えき}で{三十分|さんじゅっぷん}ぐらい{待|ま}っていますが、まだ{動|うご}きません。",
+    "e": "I have been waiting at the station for about thirty minutes, but it still isn't moving."
+   },
+   {
+    "f": "{駅員|えきいん}さんは、あと{二十分|にじゅっぷん}ぐらいかかると{言|い}っていました。",
+    "e": "The station staff said it will take about twenty more minutes."
+   },
+   {
+    "f": "{学校|がっこう}に{着|つ}くのは、{九時|くじ}{半|はん}ごろになりそうです。",
+    "e": "It looks like I will arrive at school around 9:30."
+   },
+   {
+    "f": "{一時間目|いちじかんめ}の{授業|じゅぎょう}には{間|ま}に{合|あ}わないと{思|おも}います。",
+    "e": "I don't think I will be in time for first period."
+   },
+   {
+    "f": "すみませんが、{二年|にねん}{三組|さんくみ}の{先生|せんせい}に{伝|つた}えてもらえませんか。",
+    "e": "I'm sorry, but could you tell the teacher of Class 3 in the second year?"
+   },
+   {
+    "f": "{授業|じゅぎょう}の{準備|じゅんび}は{昨日|きのう}の{夕方|ゆうがた}にしました。",
+    "e": "I prepared for the lesson yesterday evening."
+   },
+   {
+    "f": "{教室|きょうしつ}の{机|つくえ}の{上|うえ}に、プリントが{置|お}いてあります。",
+    "e": "The handouts are on the desk in the classroom."
+   },
+   {
+    "f": "{学校|がっこう}に{着|つ}いたら、すぐに{職員室|しょくいんしつ}に{行|い}きます。",
+    "e": "When I get to school, I will go to the staff room right away."
+   },
+   {
+    "f": "ごめいわくをおかけして、すみません。",
+    "e": "I'm sorry for the trouble."
+   }
+  ],
+  "q": [
+   {
+    "q": "Why have the trains stopped?",
+    "o": [
+     "There was an accident",
+     "It is snowing heavily",
+     "There is a power failure",
+     "A train is broken"
+    ]
+   },
+   {
+    "q": "How much longer did the station staff say it would take?",
+    "o": [
+     "About twenty minutes",
+     "About thirty minutes",
+     "About one hour",
+     "About ten minutes"
+    ]
+   },
+   {
+    "q": "About what time will John probably arrive at school?",
+    "o": [
+     "Around 9:30",
+     "Around 8:30",
+     "Around 10:30",
+     "Around 9:00"
+    ]
+   },
+   {
+    "q": "Where are the handouts?",
+    "o": [
+     "On the desk in the classroom",
+     "In the staff room",
+     "In John's bag",
+     "On the teacher's chair"
+    ]
+   },
+   {
+    "q": "What will John do when he gets to school?",
+    "o": [
+     "Go to the staff room",
+     "Go straight to class",
+     "Call Ms. Tanaka",
+     "Prepare the handouts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r2-host-family-letter",
+  "l": 4,
+  "title": {
+   "f": "ホストファミリーへの{手紙|てがみ}",
+   "e": "A Letter to My Host Family"
+  },
+  "body": [
+   {
+    "f": "ホストファミリーのみなさんへ",
+    "e": "To my host family,"
+   },
+   {
+    "f": "お{元気|げんき}ですか。",
+    "e": "How are you?"
+   },
+   {
+    "f": "{日本|にほん}に{帰|かえ}って、もう{一週間|いっしゅうかん}がたちました。",
+    "e": "It has already been a week since I came back to Japan."
+   },
+   {
+    "f": "{三週間|さんしゅうかん}、いろいろなことを{教|おし}えてくださって、ありがとうございました。",
+    "e": "Thank you for teaching me so many things for three weeks."
+   },
+   {
+    "f": "{一番|いちばん}{楽|たの}しかったのは、{家族|かぞく}みんなで{行|い}った{海|うみ}です。",
+    "e": "The most fun was the trip to the sea that we all took together."
+   },
+   {
+    "f": "{初|はじ}めてサーフィンをしたので、{何度|なんど}も{落|お}ちました。",
+    "e": "It was my first time surfing, so I fell many times."
+   },
+   {
+    "f": "ママが{作|つく}ってくれたアップルパイは、とてもおいしかったです。",
+    "e": "The apple pie that Mom made for me was very delicious."
+   },
+   {
+    "f": "{今|いま}、{日本|にほん}の{家|いえ}で、{母|はは}にそのパイの{作|つく}り{方|かた}を{教|おし}えています。",
+    "e": "Now, at my house in Japan, I am teaching my mother how to make that pie."
+   },
+   {
+    "f": "{学校|がっこう}は{来週|らいしゅう}から{始|はじ}まります。",
+    "e": "School starts next week."
+   },
+   {
+    "f": "また{英語|えいご}を{勉強|べんきょう}するようにします。",
+    "e": "I will try to study English again."
+   },
+   {
+    "f": "いつか、みなさんも{日本|にほん}に{来|き}てください。",
+    "e": "Someday, please come to Japan too."
+   },
+   {
+    "f": "{会|あ}える{日|ひ}を{楽|たの}しみにしています。",
+    "e": "I'm looking forward to the day we can meet."
+   },
+   {
+    "f": "{花子|はなこ}より",
+    "e": "From Hanako"
+   }
+  ],
+  "q": [
+   {
+    "q": "How long did Hanako stay with the host family?",
+    "o": [
+     "Three weeks",
+     "One week",
+     "Three months",
+     "Two weeks"
+    ]
+   },
+   {
+    "q": "What was the most fun for Hanako?",
+    "o": [
+     "The trip to the sea with the family",
+     "Cooking with Mom",
+     "Going to school",
+     "Shopping in town"
+    ]
+   },
+   {
+    "q": "What did the host mother make?",
+    "o": [
+     "An apple pie",
+     "A chocolate cake",
+     "Curry and rice",
+     "Pancakes"
+    ]
+   },
+   {
+    "q": "What is Hanako teaching her own mother now?",
+    "o": [
+     "How to make the pie",
+     "How to surf",
+     "How to speak English",
+     "How to play a game"
+    ]
+   },
+   {
+    "q": "What does Hanako ask the host family to do?",
+    "o": [
+     "Visit Japan someday",
+     "Send her a letter every week",
+     "Come next week",
+     "Send her a recipe book"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r2-cooking-blog",
+  "l": 4,
+  "title": {
+   "f": "{料理|りょうり}の{勉強|べんきょう}",
+   "e": "Learning to Cook"
+  },
+  "body": [
+   {
+    "f": "{私|わたし}は{先月|せんげつ}から、{料理|りょうり}を{勉強|べんきょう}しています。",
+    "e": "I have been learning to cook since last month."
+   },
+   {
+    "f": "{今|いま}まで、{毎日|まいにち}コンビニの{弁当|べんとう}を{食|た}べていました。",
+    "e": "Until now, I ate convenience store lunch boxes every day."
+   },
+   {
+    "f": "でも、{体|からだ}によくないと{思|おも}ったので、{自分|じぶん}で{作|つく}ることにしました。",
+    "e": "But I thought it wasn't good for my body, so I decided to cook for myself."
+   },
+   {
+    "f": "{最初|さいしょ}に{作|つく}ったのは、カレーです。",
+    "e": "The first thing I made was curry."
+   },
+   {
+    "f": "{野菜|やさい}を{切|き}るのに、{一時間|いちじかん}もかかりました。",
+    "e": "Just cutting the vegetables took a whole hour."
+   },
+   {
+    "f": "{塩|しお}を{入|い}れすぎたので、とてもしょっぱかったです。",
+    "e": "I put in too much salt, so it was very salty."
+   },
+   {
+    "f": "{次|つぎ}の{日|ひ}、{母|はは}に{電話|でんわ}をして、{作|つく}り{方|かた}を{聞|き}きました。",
+    "e": "The next day, I called my mother and asked how to make it."
+   },
+   {
+    "f": "{母|はは}は「{味見|あじみ}をしながら{作|つく}ると、いいよ」と{言|い}いました。",
+    "e": "My mother said, \"It's good to taste it while you cook.\""
+   },
+   {
+    "f": "{先週|せんしゅう}は、そのとおりにして、{卵|たまご}のスープを{作|つく}りました。",
+    "e": "Last week, I did just that and made an egg soup."
+   },
+   {
+    "f": "{今度|こんど}はとてもおいしくできました。",
+    "e": "This time it came out very delicious."
+   },
+   {
+    "f": "{今|いま}は{週|しゅう}に{三回|さんかい}、{晩|ばん}ご{飯|はん}を{作|つく}っています。",
+    "e": "Now I cook dinner three times a week."
+   },
+   {
+    "f": "{来月|らいげつ}は、{友達|ともだち}にごちそうしたいと{思|おも}います。",
+    "e": "Next month, I think I want to treat my friends to a meal."
+   }
+  ],
+  "q": [
+   {
+    "q": "What did the writer eat every day before?",
+    "o": [
+     "Convenience store lunch boxes",
+     "Food at restaurants",
+     "Meals made by Mom",
+     "Instant ramen"
+    ]
+   },
+   {
+    "q": "What was the first dish the writer made?",
+    "o": [
+     "Curry",
+     "Egg soup",
+     "Fried rice",
+     "Pasta"
+    ]
+   },
+   {
+    "q": "What went wrong with the first dish?",
+    "o": [
+     "It had too much salt",
+     "It was burned",
+     "It had no vegetables",
+     "It was cold"
+    ]
+   },
+   {
+    "q": "What advice did the writer's mother give?",
+    "o": [
+     "Taste the food while cooking",
+     "Cut the vegetables smaller",
+     "Use less water",
+     "Cook for friends"
+    ]
+   },
+   {
+    "q": "How often does the writer cook dinner now?",
+    "o": [
+     "Three times a week",
+     "Every day",
+     "Once a week",
+     "Once a month"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r2-typhoon-day",
+  "l": 4,
+  "title": {
+   "f": "{台風|たいふう}の{日|ひ}",
+   "e": "A Typhoon Day"
+  },
+  "body": [
+   {
+    "f": "{昨日|きのう}、{大|おお}きい{台風|たいふう}が{来|き}ました。",
+    "e": "Yesterday, a big typhoon came."
+   },
+   {
+    "f": "{朝|あさ}から{雨|あめ}と{風|かぜ}がとても{強|つよ}かったです。",
+    "e": "From the morning, the rain and wind were very strong."
+   },
+   {
+    "f": "{学校|がっこう}は{休|やす}みになったので、{家|いえ}にいました。",
+    "e": "School was closed, so I stayed at home."
+   },
+   {
+    "f": "{天気予報|てんきよほう}で、「{外|そと}に{出|で}ないでください」と{言|い}っていました。",
+    "e": "The weather forecast said, \"Please do not go outside.\""
+   },
+   {
+    "f": "{昼|ひる}ごろ、{急|きゅう}に{電気|でんき}が{消|き}えました。",
+    "e": "Around noon, the power suddenly went out."
+   },
+   {
+    "f": "{暗|くら}くて、テレビも{見|み}られませんでした。",
+    "e": "It was dark, and we couldn't even watch TV."
+   },
+   {
+    "f": "それで、{父|ちち}と{弟|おとうと}とトランプをしました。",
+    "e": "So I played cards with my father and younger brother."
+   },
+   {
+    "f": "{母|はは}はろうそくをつけて、{温|あたた}かいお{茶|ちゃ}を{入|い}れてくれました。",
+    "e": "My mother lit a candle and made us some warm tea."
+   },
+   {
+    "f": "{夕方|ゆうがた}に{雨|あめ}が{止|や}んで、{電気|でんき}もつきました。",
+    "e": "In the evening the rain stopped, and the power came back on."
+   },
+   {
+    "f": "{外|そと}に{出|で}てみたら、{庭|にわ}に{木|き}の{葉|は}がたくさん{落|お}ちていました。",
+    "e": "When I went outside, there were many leaves on the ground in the garden."
+   },
+   {
+    "f": "{明日|あした}は、{家族|かぞく}みんなで{庭|にわ}を{掃除|そうじ}するそうです。",
+    "e": "I hear the whole family will clean the garden tomorrow."
+   }
+  ],
+  "q": [
+   {
+    "q": "Why did the writer stay home?",
+    "o": [
+     "School was closed",
+     "The writer was sick",
+     "The writer had no umbrella",
+     "The trains were full"
+    ]
+   },
+   {
+    "q": "What happened around noon?",
+    "o": [
+     "The power went out",
+     "The rain stopped",
+     "The TV broke",
+     "The family went outside"
+    ]
+   },
+   {
+    "q": "What did the writer play with father and brother?",
+    "o": [
+     "Cards",
+     "A video game",
+     "Chess",
+     "Soccer"
+    ]
+   },
+   {
+    "q": "When did the power come back?",
+    "o": [
+     "In the evening",
+     "At noon",
+     "The next morning",
+     "Late at night"
+    ]
+   },
+   {
+    "q": "What will the family do tomorrow?",
+    "o": [
+     "Clean the garden",
+     "Go shopping",
+     "Watch the weather forecast",
+     "Repair the roof"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r2-kyoto-trip",
+  "l": 4,
+  "title": {
+   "f": "{京都|きょうと}{旅行|りょこう}",
+   "e": "A Trip to Kyoto"
+  },
+  "body": [
+   {
+    "f": "{先週|せんしゅう}の{土曜日|どようび}、{友達|ともだち}と{京都|きょうと}へ{行|い}きました。",
+    "e": "Last Saturday, I went to Kyoto with a friend."
+   },
+   {
+    "f": "{新幹線|しんかんせん}で{二時間|にじかん}ぐらいかかりました。",
+    "e": "It took about two hours by bullet train."
+   },
+   {
+    "f": "{最初|さいしょ}に、{清水寺|きよみずでら}へ{行|い}きました。",
+    "e": "First, we went to Kiyomizu Temple."
+   },
+   {
+    "f": "{山|やま}の{上|うえ}にあるので、たくさん{歩|ある}かなければなりませんでした。",
+    "e": "Since it is up on a mountain, we had to walk a lot."
+   },
+   {
+    "f": "でも、{上|うえ}からの{景色|けしき}はとてもきれいでした。",
+    "e": "But the view from the top was very beautiful."
+   },
+   {
+    "f": "{昼|ひる}ご{飯|はん}は、{有名|ゆうめい}なお{店|みせ}でそばを{食|た}べました。",
+    "e": "For lunch, we ate soba at a famous shop."
+   },
+   {
+    "f": "{午後|ごご}は{着物|きもの}を{借|か}りて、{町|まち}を{散歩|さんぽ}しました。",
+    "e": "In the afternoon, we rented kimonos and walked around the town."
+   },
+   {
+    "f": "{着物|きもの}は{歩|ある}きにくかったですが、{写真|しゃしん}をたくさん{撮|と}りました。",
+    "e": "Kimonos were hard to walk in, but we took lots of pictures."
+   },
+   {
+    "f": "{外国|がいこく}の{人|ひと}もたくさんいました。",
+    "e": "There were also many foreign visitors."
+   },
+   {
+    "f": "{夕方|ゆうがた}、お{土産|みやげ}にお{菓子|かし}を{買|か}いました。",
+    "e": "In the evening, I bought sweets as souvenirs."
+   },
+   {
+    "f": "{帰|かえ}りの{電車|でんしゃ}で、{疲|つか}れてすぐ{寝|ね}てしまいました。",
+    "e": "On the train home, I was tired and fell asleep right away."
+   },
+   {
+    "f": "{今度|こんど}は{秋|あき}に、また{行|い}きたいです。",
+    "e": "Next time, I want to go again in the fall."
+   }
+  ],
+  "q": [
+   {
+    "q": "How did the writer travel to Kyoto?",
+    "o": [
+     "By bullet train",
+     "By bus",
+     "By car",
+     "By airplane"
+    ]
+   },
+   {
+    "q": "Why did they have to walk a lot at the temple?",
+    "o": [
+     "It is on a mountain",
+     "The train station was far away",
+     "The shops were closed",
+     "The road was blocked"
+    ]
+   },
+   {
+    "q": "What did they eat for lunch?",
+    "o": [
+     "Soba",
+     "Sushi",
+     "Ramen",
+     "Udon"
+    ]
+   },
+   {
+    "q": "What did they do in the afternoon?",
+    "o": [
+     "Rented kimonos and walked around town",
+     "Visited a second temple",
+     "Went shopping at a mall",
+     "Took a bus tour"
+    ]
+   },
+   {
+    "q": "What happened on the train home?",
+    "o": [
+     "The writer fell asleep",
+     "The writer lost a souvenir",
+     "The writer talked with a foreigner",
+     "The train was late"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r2-hospital-visit",
+  "l": 4,
+  "title": {
+   "f": "{病院|びょういん}へ{行|い}きました",
+   "e": "Going to the Hospital"
+  },
+  "body": [
+   {
+    "f": "{三日前|みっかまえ}から、のどが{痛|いた}くて、{熱|ねつ}もありました。",
+    "e": "From three days ago, my throat hurt and I also had a fever."
+   },
+   {
+    "f": "{薬|くすり}を{飲|の}みましたが、なおらなかったので、{病院|びょういん}へ{行|い}きました。",
+    "e": "I took medicine but didn't get better, so I went to the hospital."
+   },
+   {
+    "f": "{受付|うけつけ}で{保険証|ほけんしょう}を{出|だ}して、{名前|なまえ}を{書|か}きました。",
+    "e": "At the reception, I showed my insurance card and wrote my name."
+   },
+   {
+    "f": "{待合室|まちあいしつ}で{一時間|いちじかん}ぐらい{待|ま}ちました。",
+    "e": "I waited about an hour in the waiting room."
+   },
+   {
+    "f": "{医者|いしゃ}の{先生|せんせい}は、{私|わたし}ののどを{見|み}て、{熱|ねつ}をはかりました。",
+    "e": "The doctor looked at my throat and took my temperature."
+   },
+   {
+    "f": "{熱|ねつ}は{三十八度|さんじゅうはちど}でした。",
+    "e": "The fever was 38 degrees."
+   },
+   {
+    "f": "「かぜですね。{薬|くすり}を{出|だ}しますから、{一日|いちにち}{三回|さんかい}{飲|の}んでください」と{言|い}われました。",
+    "e": "I was told, \"It's a cold. I will give you medicine, so please take it three times a day.\""
+   },
+   {
+    "f": "{先生|せんせい}は「{今日|きょう}はお{風呂|ふろ}に{入|はい}らないほうがいいですよ」とも{言|い}いました。",
+    "e": "The doctor also said, \"It's better not to take a bath today.\""
+   },
+   {
+    "f": "それから、「{水|みず}をたくさん{飲|の}んで、{早|はや}く{寝|ね}るようにしてください」と{言|い}いました。",
+    "e": "Then the doctor said, \"Please drink a lot of water and try to go to bed early.\""
+   },
+   {
+    "f": "{会計|かいけい}をして、{薬局|やっきょく}で{薬|くすり}をもらいました。",
+    "e": "I paid and got the medicine at the pharmacy."
+   },
+   {
+    "f": "{家|いえ}に{帰|かえ}って、{薬|くすり}を{飲|の}んで{寝|ね}ました。",
+    "e": "I went home, took my medicine, and slept."
+   },
+   {
+    "f": "{次|つぎ}の{日|ひ}は{少|すこ}し{元気|げんき}になりました。",
+    "e": "The next day, I felt a little better."
+   }
+  ],
+  "q": [
+   {
+    "q": "What were the writer's symptoms?",
+    "o": [
+     "A sore throat and a fever",
+     "A headache and a cough",
+     "A stomachache and a fever",
+     "A runny nose and a sore leg"
+    ]
+   },
+   {
+    "q": "How long did the writer wait in the waiting room?",
+    "o": [
+     "About one hour",
+     "About ten minutes",
+     "About thirty minutes",
+     "About two hours"
+    ]
+   },
+   {
+    "q": "What was the writer's temperature?",
+    "o": [
+     "38 degrees",
+     "37 degrees",
+     "39 degrees",
+     "36 degrees"
+    ]
+   },
+   {
+    "q": "How often should the writer take the medicine?",
+    "o": [
+     "Three times a day",
+     "Once a day",
+     "Twice a day",
+     "Four times a day"
+    ]
+   },
+   {
+    "q": "What did the doctor say about taking a bath?",
+    "o": [
+     "It is better not to take one today",
+     "Take a hot bath every night",
+     "Take a bath before bed",
+     "Take one only in the morning"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r2-club-diary",
+  "l": 4,
+  "title": {
+   "f": "{部活|ぶかつ}の{日記|にっき}",
+   "e": "A Club Activity Diary"
+  },
+  "body": [
+   {
+    "f": "{六月|ろくがつ}{十日|とおか}、{月曜日|げつようび}、{晴|は}れ。",
+    "e": "June 10th, Monday, sunny."
+   },
+   {
+    "f": "{今日|きょう}はバスケットボール{部|ぶ}の{練習|れんしゅう}がありました。",
+    "e": "Today we had basketball club practice."
+   },
+   {
+    "f": "{放課後|ほうかご}、まず{体育館|たいいくかん}のまわりを{五周|ごしゅう}{走|はし}りました。",
+    "e": "After school, we first ran five laps around the gym."
+   },
+   {
+    "f": "そのあと、パスとシュートの{練習|れんしゅう}をしました。",
+    "e": "After that, we practiced passing and shooting."
+   },
+   {
+    "f": "{私|わたし}はシュートがあまり{上手|じょうず}ではありません。",
+    "e": "I am not very good at shooting."
+   },
+   {
+    "f": "{先輩|せんぱい}が「ボールをよく{見|み}てから{投|な}げるといいよ」と{教|おし}えてくれました。",
+    "e": "A senior told me, \"It's good to look at the ball carefully before you throw.\""
+   },
+   {
+    "f": "そのとおりにやったら、{十回|じゅっかい}のうち{五回|ごかい}{入|はい}りました。",
+    "e": "When I did exactly that, five out of ten shots went in."
+   },
+   {
+    "f": "{先週|せんしゅう}は{二回|にかい}だけだったので、とてもうれしかったです。",
+    "e": "Last week it was only two, so I was very happy."
+   },
+   {
+    "f": "{来週|らいしゅう}の{土曜日|どようび}に、ほかの{学校|がっこう}と{試合|しあい}があります。",
+    "e": "Next Saturday, we have a game against another school."
+   },
+   {
+    "f": "{勝|か}てるように、{家|いえ}でも{毎日|まいにち}{練習|れんしゅう}しようと{思|おも}います。",
+    "e": "So that we can win, I think I will practice at home every day too."
+   },
+   {
+    "f": "{今日|きょう}は{疲|つか}れたので、もう{寝|ね}ます。",
+    "e": "I'm tired today, so I'm going to bed now."
+   }
+  ],
+  "q": [
+   {
+    "q": "What club is the writer in?",
+    "o": [
+     "The basketball club",
+     "The soccer club",
+     "The tennis club",
+     "The volleyball club"
+    ]
+   },
+   {
+    "q": "What advice did the senior give?",
+    "o": [
+     "Look at the ball carefully before throwing",
+     "Jump higher when shooting",
+     "Throw the ball as hard as possible",
+     "Run more laps"
+    ]
+   },
+   {
+    "q": "How many shots went in today?",
+    "o": [
+     "Five out of ten",
+     "Two out of ten",
+     "Ten out of ten",
+     "Seven out of ten"
+    ]
+   },
+   {
+    "q": "How many shots went in last week?",
+    "o": [
+     "Two",
+     "Five",
+     "Three",
+     "None"
+    ]
+   },
+   {
+    "q": "When is the game against another school?",
+    "o": [
+     "Next Saturday",
+     "Tomorrow",
+     "This Monday",
+     "Next month"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r2-moving-notice",
+  "l": 4,
+  "title": {
+   "f": "{引|ひ}っ{越|こ}しのお{知|し}らせ",
+   "e": "Notice of Moving"
+  },
+  "body": [
+   {
+    "f": "みなさんへ",
+    "e": "To everyone,"
+   },
+   {
+    "f": "いつもお{世話|せわ}になっています。",
+    "e": "Thank you for always looking after us."
+   },
+   {
+    "f": "{私|わたし}たちは、{来月|らいげつ}の{五日|いつか}に{引|ひ}っ{越|こ}しをします。",
+    "e": "We will be moving on the 5th of next month."
+   },
+   {
+    "f": "{今|いま}のアパートは{駅|えき}から{遠|とお}くて、{少|すこ}し{不便|ふべん}でした。",
+    "e": "Our current apartment is far from the station and was a little inconvenient."
+   },
+   {
+    "f": "{新|あたら}しい{家|いえ}は、{駅|えき}から{歩|ある}いて{五分|ごふん}のところにあります。",
+    "e": "Our new house is five minutes' walk from the station."
+   },
+   {
+    "f": "{部屋|へや}が{三|みっ}つあって、{庭|にわ}もあります。",
+    "e": "It has three rooms, and there is also a garden."
+   },
+   {
+    "f": "{引|ひ}っ{越|こ}しの{日|ひ}は、{朝|あさ}から{荷物|にもつ}を{運|はこ}びます。",
+    "e": "On moving day, we will carry our luggage from the morning."
+   },
+   {
+    "f": "{大|おお}きい{音|おと}がするかもしれません。",
+    "e": "There may be loud noises."
+   },
+   {
+    "f": "ご{迷惑|めいわく}をおかけします。",
+    "e": "We are sorry for the trouble."
+   },
+   {
+    "f": "{引|ひ}っ{越|こ}しの{前|まえ}の{日|ひ}に、いらない{物|もの}を{捨|す}てるつもりです。",
+    "e": "On the day before moving, we plan to throw away things we don't need."
+   },
+   {
+    "f": "{新|あたら}しい{住所|じゅうしょ}は、{引|ひ}っ{越|こ}してからお{知|し}らせします。",
+    "e": "We will tell you our new address after we move."
+   },
+   {
+    "f": "{近|ちか}くに{来|き}たら、ぜひ{遊|あそ}びに{来|き}てください。",
+    "e": "If you come nearby, please do come visit us."
+   },
+   {
+    "f": "これからもよろしくお{願|ねが}いします。",
+    "e": "Thank you for your continued kindness."
+   }
+  ],
+  "q": [
+   {
+    "q": "When will they move?",
+    "o": [
+     "On the 5th of next month",
+     "On the 15th of this month",
+     "On the 5th of this month",
+     "On the 25th of next month"
+    ]
+   },
+   {
+    "q": "Why was the old apartment inconvenient?",
+    "o": [
+     "It is far from the station",
+     "It is too small",
+     "It is too noisy",
+     "It has no garden"
+    ]
+   },
+   {
+    "q": "How far is the new house from the station?",
+    "o": [
+     "Five minutes on foot",
+     "Ten minutes by bus",
+     "Twenty minutes on foot",
+     "Five minutes by car"
+    ]
+   },
+   {
+    "q": "What do they plan to do the day before moving?",
+    "o": [
+     "Throw away things they don't need",
+     "Say goodbye to neighbors",
+     "Clean the new house",
+     "Buy new furniture"
+    ]
+   },
+   {
+    "q": "When will they tell the new address?",
+    "o": [
+     "After they move",
+     "Before they move",
+     "On moving day morning",
+     "Next year"
+    ]
+   }
+  ]
+ }
+]
