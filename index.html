@@ -114,6 +114,17 @@ mark { background: color-mix(in srgb, var(--butter) 85%, transparent); color: in
 .deck .meter .k { background: var(--tint-ink); }
 .deck .meter .l { background: color-mix(in srgb, var(--tint-ink) 45%, transparent); }
 .deck-sub { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ptiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.ptile { background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 10px 6px; text-align: center; box-shadow: var(--shadow); }
+.ptile b { display: block; font-size: 1.3rem; }
+.ptile span { font-size: .68rem; color: var(--muted); }
+.prow { margin: 8px 0 12px; }
+.prow-top { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 4px; }
+.prow-top small { color: var(--muted); font-weight: 500; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 3px; background: var(--surface-2); }
+.dot.k { background: var(--mint-ink); } .dot.l { background: var(--sky-ink); }
+.bar-labels b { color: var(--fg); }
+.prow .meter .k { background: var(--mint-ink); } .prow .meter .l { background: var(--sky-ink); opacity: .55; }
 .bars { display: flex; align-items: flex-end; gap: 4px; height: 52px; margin: 10px 0 4px; }
 .bars span { flex: 1; background: var(--surface-2); border-radius: 99px; min-height: 8px; }
 .bars span.on { background: color-mix(in srgb, var(--accent) 70%, var(--sky-ink)); }
@@ -395,6 +406,8 @@ button, .tab, .gi { touch-action: manipulation; -webkit-tap-highlight-color: tra
 .decks.cmp .deck-count { font-size: .78rem; }
 .decks.cmp .deck-sub { font-size: .72rem; }
 .deck[data-k="vc"] { --tint: var(--butter); --tint-ink: var(--butter-ink); }
+.deck[data-k="vo"] { --tint: var(--sky); --tint-ink: var(--sky-ink); }
+.deck[data-k="px"] { --tint: var(--peach); --tint-ink: var(--peach-ink); }
 .deck[data-k="ps"] { --tint: var(--mint); --tint-ink: var(--mint-ink); }
 .deck[data-k="p"] { --tint: var(--lav); --tint-ink: var(--lav-ink); }
 .pfront { text-align: center; font-weight: 700; font-size: clamp(1.35rem, 6.4vw, 1.8rem); line-height: 2.1; padding: 22px 4px 14px; overflow-wrap: anywhere; text-wrap: balance; }
@@ -450,6 +463,9 @@ details.panel[open] > summary { margin-bottom: 8px; }
 .chunk { border: 1.5px solid var(--line); background: var(--surface); border-radius: 16px; padding: 4px 12px; font-size: 1.15rem; line-height: 2; box-shadow: 0 2px 0 var(--line); color: var(--fg); }
 .chunk:active { transform: translateY(1px); box-shadow: none; }
 .bdans { font-size: 1.2rem; line-height: 2.1; }
+.field.col { flex-direction: column; align-items: stretch; gap: 4px; }
+.field.col .typein { width: 100%; }
+.linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: .85rem; cursor: pointer; padding: 6px; width: 100%; }
 .trwrap { width: min(100%, 340px); aspect-ratio: 1; margin: 10px auto; border: 1.5px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
 .trsvg { width: 100%; height: 100%; display: block; touch-action: none; }
 .tr-ink { fill: none; stroke: var(--fg); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -492,17 +508,19 @@ const DECKS = [
   { key: 'g3', t: 'g', l: 3, name: 'Grammar', lv: 'N3', short: 'N3', grp: 'Grammar' },
   { key: 'p', t: 'p', name: 'Phrases', lv: 'Everyday', short: 'Phrases', grp: 'Everyday' },
   { key: 'ps', t: 'p', name: 'School life', lv: 'Work', short: 'School life', grp: 'Everyday' },
+  { key: 'vo', t: 'v', dk: 'o', name: 'My cards', lv: 'Mine', short: 'My cards', grp: 'Everyday' },
+  { key: 'px', t: 'p', name: 'Slang', lv: 'Casual', short: 'Slang', grp: 'Everyday' },
 ];
 const DGROUPS = [['Kanji', '漢字', 'kanji'], ['Words', '言葉', 'kotoba'], ['Grammar', '文法', 'bunpou'], ['Everyday', '日常', 'nichijou']];
 const KNOWN_DAYS = 21;
 let DATA = [], SENT = [], BY = {}, DECK_IDS = {}, READ = [], STROKES = {}, CONJ = [], BUILD = [];
-const deckKeyOf = c => c.t === 'p' ? (c.id.startsWith('p-s-') ? 'ps' : 'p') : c.dk ? c.t + c.dk : c.t + c.l;
+const deckKeyOf = c => c.t === 'p' ? (c.id.startsWith('p-s-') ? 'ps' : c.id.startsWith('p-x-') ? 'px' : 'p') : c.dk ? c.t + c.dk : c.t + c.l;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- state ---------- */
 // cards[id] = [intervalDays, ease*100, streak, lapses, dueDay, lastReviewedMs]
 // days[day] = { r: reviews, q: quiz answers right, pq: perfect quizzes, k5/k4/v5/v4: new cards started }
-function fresh() { return { epoch: 0, g: gfresh(), cards: {}, days: {}, ack: {}, read: {}, settings: { newPerDay: 10, romaji: true, furigana: true, vdir: 'jp-en', st: 0 } }; }
+function fresh() { return { epoch: 0, g: gfresh(), own: [], cards: {}, days: {}, ack: {}, read: {}, settings: { newPerDay: 10, romaji: true, furigana: true, vdir: 'jp-en', st: 0 } }; }
 let S = fresh();
 let ui = { g: { cat: 'plant', arr: false, sel: null, greet: null }, view: 'home', pr: 'quiz', rd: null, cj: { kind: 'all', n: 10, run: null }, bd: { lv: 0, n: 10, run: null }, sess: null, browse: { kind: 'all', lv: 0, status: 'all', q: '', limit: 80 }, resetArm: false, exportText: '',
   qz: { kind: 'all', lv: 0, fmt: 'mc', n: 10, started: null, run: null } };
@@ -513,7 +531,7 @@ function loadLocal() {
     const raw = localStorage.getItem(LS_KEY);
     if (!raw) return;
     const o = JSON.parse(raw);
-    if (o && typeof o === 'object' && o.cards) S = { ...fresh(), ...o, g: okG(o.g) || gfresh(), ack: o.ack || {}, read: o.read || {}, settings: { ...fresh().settings, ...(o.settings || {}) } };
+    if (o && typeof o === 'object' && o.cards) S = { ...fresh(), ...o, own: Array.isArray(o.own) ? o.own : [], g: okG(o.g) || gfresh(), ack: o.ack || {}, read: o.read || {}, settings: { ...fresh().settings, ...(o.settings || {}) } };
   } catch (e) { /* storage unavailable */ }
 }
 const okG = g => g && typeof g === 'object' && Array.isArray(g.p) && g.own && typeof g.spent === 'number' ? g : null;
@@ -857,6 +875,21 @@ const Music = {
 document.addEventListener('visibilitychange', () => { const c = Music.ctx; if (!c) return; try { document.hidden ? c.suspend() : c.resume(); } catch (e) { /* ignore */ } });
 
 /* ---------- garden ---------- */
+
+Object.assign(GA, {
+  strawberry: () => `<path d="M24 46C13 45 7 38 5 30C16 29 23 36 24 46z" fill="#8fd9b6" ${ln}/><path d="M24 46C35 45 41 38 43 30C32 29 25 36 24 46z" fill="#a8e6cf" ${ln}/>` + [[14, 28], [24, 34], [34, 27]].map(([x, y]) => `<path d="M${x} ${y - 7}C${x + 8} ${y - 7} ${x + 8} ${y + 5} ${x} ${y + 11}C${x - 8} ${y + 5} ${x - 8} ${y - 7} ${x} ${y - 7}z" fill="#ff8a8a" ${ln}/><path d="M${x - 4.5} ${y - 6}L${x} ${y - 10}L${x + 4.5} ${y - 6}z" fill="#8fd9b6" ${ln}/><circle cx="${x - 3}" cy="${y}" r=".9" fill="#fff"/><circle cx="${x + 3}" cy="${y + 1}" r=".9" fill="#fff"/><circle cx="${x}" cy="${y + 5}" r=".9" fill="#fff"/>`).join(''),
+  cosmos: () => stem('M24 27V46', 3) + `<path d="M24 40C17 40 13 36 12 32C19 32 23 35 24 40z" fill="#a8e6cf" ${ln}/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(k => `<ellipse cx="24" cy="13" rx="3.8" ry="8.5" fill="${k % 2 ? '#ffc9da' : '#ffb3c7'}" ${ln} transform="rotate(${k * 45} 24 21)"/>`).join('') + `<circle cx="24" cy="21" r="5.6" fill="#ffe58f" ${ln}/>` + face(24, 21.4, .55),
+  carrot: () => `<ellipse cx="24" cy="42" rx="19" ry="6" fill="#d9a77a" ${ln}/><path d="M24 34C21 25 16 22 13 16M24 34V12M24 34C27 25 32 22 35 16" fill="none" stroke="#7bc8a4" stroke-width="4" stroke-linecap="round"/><path d="M15 36C15 32 33 32 33 36C33 41 28 44 24 44C20 44 15 41 15 36z" fill="#ffb067" ${ln}/>` + face(24, 38, .7),
+  hamster: () => `<ellipse cx="24" cy="36" rx="13" ry="9.5" fill="#ffd7a8" ${ln}/><ellipse cx="24" cy="38" rx="7.5" ry="6" fill="#fff4e4"/><ellipse cx="15" cy="45" rx="4" ry="2.4" fill="#ffe9cf" ${ln}/><ellipse cx="33" cy="45" rx="4" ry="2.4" fill="#ffe9cf" ${ln}/><circle cx="14" cy="14" r="4.6" fill="#ffd7a8" ${ln}/><circle cx="34" cy="14" r="4.6" fill="#ffd7a8" ${ln}/><circle cx="14" cy="14" r="2.2" fill="#ffc9da"/><circle cx="34" cy="14" r="2.2" fill="#ffc9da"/><ellipse cx="24" cy="25" rx="14.5" ry="12.5" fill="#ffd7a8" ${ln}/><ellipse cx="24" cy="29" rx="9" ry="6.5" fill="#fff4e4"/>` + face(24, 25.5, 1.1),
+  squirrel: () => `<g class="s-wag"><path d="M33 42C46 42 47 22 38 14C36 22 30 24 31 32z" fill="#e8b27a" ${ln}/><path d="M36 38C42 36 42 28 38 22" fill="none" stroke="#f6d4a8" stroke-width="2.4" stroke-linecap="round"/></g><ellipse cx="22" cy="37" rx="10.5" ry="9" fill="#e8b27a" ${ln}/><ellipse cx="22" cy="39" rx="6" ry="6" fill="#fff4e4"/><ellipse cx="15" cy="45.5" rx="4" ry="2.3" fill="#e8b27a" ${ln}/><ellipse cx="28" cy="45.5" rx="4" ry="2.3" fill="#e8b27a" ${ln}/><path d="M11.5 17L12 6L20 12z" fill="#e8b27a" ${ln}/><path d="M32.5 17L32 6L24 12z" fill="#e8b27a" ${ln}/><ellipse cx="22" cy="24" rx="12" ry="10.5" fill="#e8b27a" ${ln}/><ellipse cx="22" cy="27" rx="7" ry="5" fill="#fff4e4"/>` + face(22, 24.5, 1),
+  turtle: () => `<ellipse cx="12" cy="43.5" rx="4" ry="2.6" fill="#ffe9a8" ${ln}/><ellipse cx="30" cy="43.5" rx="4" ry="2.6" fill="#ffe9a8" ${ln}/><path d="M3 38C0 36 3 32 6 36z" fill="#ffe9a8" ${ln}/><circle cx="40" cy="32" r="6.6" fill="#ffe9a8" ${ln}/>` + face(40, 32.5, .55) + `<path d="M7 42C6 25 37 25 36 42z" fill="#8fd9b6" ${ln}/><path d="M13 42C13 33 18 29 22 28M30 42C30 33 25 29 22 28M22 28V42" fill="none" stroke="${SK}" stroke-width="1.5" stroke-linecap="round" opacity=".55"/><path d="M12 33C14 30 18 28 22 28" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`,
+  doghouse: () => `<rect x="9" y="25" width="30" height="21" rx="2" fill="#ffd7a8" ${ln}/><path d="M3.5 28L24 7L44.5 28z" fill="#ff8a8a" ${ln}/><path d="M17 46V37C17 31 31 31 31 37V46z" fill="#5b3a4e" ${ln}/><path d="M9 33H14M34 33H39" stroke="#e6b88a" stroke-width="1.6" stroke-linecap="round"/><path d="M24 19C21 16 18 18 20 21C21 22.5 23 23.5 24 25C25 23.5 27 22.5 28 21C30 18 27 16 24 19z" fill="#fff" ${ln} transform="translate(0 -4) scale(1)"/>`,
+  ball: () => `<circle cx="24" cy="26" r="17" fill="#ff8a8a" ${ln}/><path d="M9 20C16 24 32 24 39 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M9 32C16 28 32 28 39 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>` + face(24, 26, .9),
+  swing: () => `<path d="M6 46L16 6H32L42 46" fill="none" stroke="${SK}" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 46L16 6H32L42 46" fill="none" stroke="#d9a77a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="s-swing"><path d="M19 8V32M29 8V32" stroke="${SK}" stroke-width="1.8" stroke-linecap="round"/><rect x="15" y="31" width="18" height="5" rx="2" fill="#ffb3c7" ${ln}/></g>`,
+  vending: () => `<rect x="10" y="3" width="28" height="43" rx="3" fill="#bfe3ff" ${ln}/><rect x="13.5" y="7" width="21" height="17" rx="1.5" fill="#fff" ${ln}/>` + [[16, '#ff8a8a'], [22, '#ffe58f'], [28, '#a8e6cf']].map(([x, c]) => `<rect x="${x}" y="9" width="4" height="6" rx="1" fill="${c}" ${ln.replace('stroke-width="2"', 'stroke-width="1.2"')}/><rect x="${x}" y="16.5" width="4" height="5" rx="1" fill="${c}" ${ln.replace('stroke-width="2"', 'stroke-width="1.2"')}/>`).join('') + `<circle cx="17" cy="29" r="1.6" fill="#ff8a8a"/><circle cx="24" cy="29" r="1.6" fill="#ffe58f"/><circle cx="31" cy="29" r="1.6" fill="#a8e6cf"/><rect x="14" y="36" width="20" height="6" rx="2" fill="#7a95c0" ${ln}/>`,
+  tent: () => `<path d="M3 46L24 7L45 46z" fill="#ffb3c7" ${ln}/><path d="M24 7L45 46H33z" fill="#ff9fb8" ${ln}/><path d="M17 46L24 25L31 46z" fill="#fff" ${ln}/><path d="M24 7V2" stroke="${SK}" stroke-width="2" stroke-linecap="round"/><path d="M24 2L32 4L24 6z" fill="#ffe58f" ${ln}/>`,
+  campfire: () => `<path d="M8 44L38 38" stroke="${SK}" stroke-width="7" stroke-linecap="round"/><path d="M8 44L38 38" stroke="#d9a77a" stroke-width="4.4" stroke-linecap="round"/><path d="M10 38L40 44" stroke="${SK}" stroke-width="7" stroke-linecap="round"/><path d="M10 38L40 44" stroke="#c99a5b" stroke-width="4.4" stroke-linecap="round"/><path class="twk" d="M24 8C31 18 35 26 30 34C28 37 20 37 18 34C13 26 18 18 24 8z" fill="#ffb067" ${ln}/><path class="twk" style="animation-delay:-.6s" d="M24 20C28 26 29 30 26 34C25 35.5 23 35.5 22 34C19 30 21 26 24 20z" fill="#ffe58f"/>`,
+});
 const G = (id, k, name, jp, ro, p, snd, w, extra) => ({ id, c: k, name, jp, ro, p, snd, w: w || 16, ...(extra || {}) });
 const GCAT = {
   plant: [
@@ -896,6 +929,15 @@ const GCAT = {
   ],
   music: TRACKS.map(t => G(t.id, 'music', t.name, t.jp, t.ro, t.p, 0)),
 };
+
+Object.assign(BGART, {
+  sunrise: `<circle cx="200" cy="236" r="58" fill="#fff0c4"/><g fill="#ffe3d0" opacity=".9"><rect x="30" y="100" width="120" height="13" rx="6.5"/><rect x="250" y="76" width="110" height="12" rx="6"/></g><path d="M0 240C70 216 140 214 210 232C280 248 340 222 400 236V440H0z" fill="#ffd0b0"/><path d="M0 296C80 270 160 272 240 292C310 308 360 290 400 296V440H0z" fill="#ffbf9c"/><path d="M0 352C110 334 240 338 400 348V440H0z" fill="#f5a98a"/>`,
+  autumn: `<path d="M0 236C60 212 130 208 200 228C260 244 330 218 400 232V440H0z" fill="#f6d0a4"/><g fill="#e8a45f"><circle cx="70" cy="214" r="26"/><circle cx="330" cy="212" r="30"/></g><g fill="#d9824e"><circle cx="110" cy="226" r="18"/><circle cx="290" cy="224" r="20"/></g><path d="M0 296C70 270 150 270 230 290C300 308 350 288 400 294V440H0z" fill="#efb783"/><path d="M0 350C100 332 220 336 400 346V440H0z" fill="#e59d6f"/><g fill="#d9663f" opacity=".85"><path d="M60 330l6-6 6 6-6 6z"/><path d="M300 360l6-6 6 6-6 6z"/><path d="M180 390l6-6 6 6-6 6z"/><path d="M120 372l5-5 5 5-5 5z"/></g>`,
+});
+GCAT.plant.push(G('strawberry', 'plant', 'Strawberries', 'いちご', 'ichigo', 18, ['ぷりぷり', 'puripuri'], 16), G('cosmos', 'plant', 'Cosmos', 'コスモス', 'kosumosu', 22, ['ゆらゆら', 'yurayura'], 15), G('carrot', 'plant', 'Carrots', 'にんじん', 'ninjin', 10, ['ぽこぽこ', 'pokopoko'], 14));
+GCAT.animal.push(G('hamster', 'animal', 'Hamster', 'ハムスター', 'hamusutaa', 45, ['もぐもぐ', 'mogumogu'], 14), G('squirrel', 'animal', 'Squirrel', 'りす', 'risu', 55, ['カリカリ', 'karikari'], 16), G('turtle', 'animal', 'Turtle', 'かめ', 'kame', 40, ['のそのそ', 'nosonoso'], 17));
+GCAT.decor.push(G('doghouse', 'decor', 'Dog house', '犬小屋', 'inugoya', 65, ['ぽかぽか', 'pokapoka'], 22), G('ball', 'decor', 'Ball', 'ボール', 'booru', 12, ['ポンポン', 'ponpon'], 11), G('swing', 'decor', 'Swing', 'ブランコ', 'buranko', 55, ['ゆらゆら', 'yurayura'], 20), G('vending', 'decor', 'Vending machine', '自動販売機', 'jidou hanbaiki', 75, ['ガコン', 'gakon'], 15), G('tent', 'decor', 'Little tent', 'テント', 'tento', 60, ['ごそごそ', 'gosogoso'], 22), G('campfire', 'decor', 'Campfire', 'たき火', 'takibi', 40, ['パチパチ', 'pachipachi'], 16));
+GCAT.bg.push(G('sunrise', 'bg', 'Sunrise', '朝焼け', 'asayake', 55, 0, 0, { sky: ['#ffd9b8', '#fff4e0'] }), G('autumn', 'bg', 'Autumn', '紅葉', 'kouyou', 75, 0, 0, { sky: ['#ffe2c6', '#fff7ec'] }));
 const GALL = {}; for (const k in GCAT) for (const it of GCAT[k]) GALL[it.id] = it;
 const GCATS = [['plant', 'Plants', 'お花'], ['animal', 'Animals', '動物'], ['decor', 'Decor', '飾り'], ['bg', 'Scenery', '景色'], ['music', 'Music', '音楽']];
 function gfresh() { return { t: 0, spent: 0, own: { meadow: 1, morning: 1 }, bg: 'meadow', tr: 'morning', bonus: 0, p: [['bauer', 50, 82, 1], ['clover', 22, 90, 2], ['daisy', 79, 88, 3]] }; }
@@ -962,7 +1004,7 @@ function gardenView() {
   <div class="sect" style="margin-top:12px"><h2 class="label">Shop</h2><span class="meta">Earn coins by studying</span></div>
   <div class="filters gcats" role="tablist">${GCATS.map(([k, n, j]) => `<button class="pill" role="tab" data-a="gcat" data-v="${k}" aria-pressed="${U.cat === k}">${n}</button>`).join('')}</div>
   <div class="gshop">${GCAT[U.cat].map(itemCard).join('')}</div>${musicPanel}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Put something away and you get its coins back.</p><p class="note" style="margin-top:6px;opacity:.6">Build v18${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Put something away and you get its coins back.</p><p class="note" style="margin-top:6px;opacity:.6">Build v19${window.FBAuth ? ' · web' : ''}</p>`;
 }
 function homeGardenCard() {
   return `<button class="gcard" data-a="tab" data-v="garden" aria-label="Open your garden"><div class="gmini">${stageHTML(S.g, { mini: true })}</div>
@@ -1186,7 +1228,7 @@ const spkBtn = text => canSpeak ? `<button class="spk" data-a="speak" data-t="${
 /* ---------- card faces ---------- */
 const meaningText = m => String(m || '').replace(/,(\S)/g, ', $1');
 const gradeText = g => g >= 1 && g <= 6 ? `Elementary grade ${g}` : g === 8 ? 'Taught in secondary school' : '';
-const lvTag = c => c.t === 'p' ? `<span class="tag">${esc(c.cat)}</span>` : `<span class="tag">N${c.l}</span>`;
+const lvTag = c => c.t === 'p' ? `<span class="tag">${esc(c.cat)}</span>` : c.dk === 'o' ? '<span class="tag">Mine</span>' : `<span class="tag">N${c.l}</span>`;
 const jf = f => S.settings.furigana ? furiHTML(f, -1, -1) : esc(plainJ(f));
 const spokenOf = c => c.t === 'p' ? plainJ(c.f) : c.r;
 const newTag = id => status(id) === 'new' ? '<span class="tag new">New</span>' : '<span></span>';
@@ -1311,7 +1353,7 @@ function matchMeaning(input, glosses) {
 /* ---------- quiz ---------- */
 function qPool() {
   const z = ui.qz;
-  return DATA.filter(c => (z.kind === 'all' ? (c.t === 'k' || c.t === 'v') : c.t === z.kind) && (z.fmt !== 'listen' || c.t === 'v' || c.t === 'p') && (z.lv ? c.l === z.lv : c.l >= 4) && (!z.started || S.cards[c.id]));
+  return DATA.filter(c => (z.fmt === 'write' ? (c.t === 'k' && STROKES[c.c]) : (z.kind === 'all' ? (c.t === 'k' || c.t === 'v') : c.t === z.kind) && (z.fmt !== 'listen' || c.t === 'v' || c.t === 'p')) && (z.lv ? c.l === z.lv : c.l >= 4) && (!z.started || S.cards[c.id]));
 }
 const kRead = c => c.on.concat(c.kun);
 function distract(c, n, keyOf, okFn) {
@@ -1404,6 +1446,7 @@ function startQuiz() {
   if (n < 4) { z.err = 'Not enough cards for a quiz with these settings. Try turning off “Only cards I’ve started”, or pick more levels.'; render(); return; }
   z.err = '';
   const picks = pool.slice(0, n);
+  if (z.fmt === 'write') { wqNew(picks.map(c => c.id)); return; }
   z.run = { qs: picks.map(c => buildQ(c, z.fmt)), i: 0, score: 0, answered: false, sel: null, ok: null, typed: '', missed: [], fmt: z.fmt === 'listen' ? 'mc' : z.fmt, p0: points(stats()) };
   ui.view = 'quizrun'; render();
 }
@@ -1458,7 +1501,7 @@ function maybeSpeakQ() {
 }
 function nextQ() {
   const r = ui.qz.run; if (!r || !r.answered) return;
-  r.i++; r.answered = false; r.sel = null; r.typed = '';
+  r.i++; r.answered = false; r.sel = null; r.typed = ''; if (r.w) r.w = { strokes: [], pts: null };
   if (r.i >= r.qs.length) {
     const perfect = r.score === r.qs.length && r.qs.length >= 5;
     if (perfect) dayRec().pq = (dayRec().pq || 0) + 1;
@@ -1888,10 +1931,10 @@ function homeView() {
     const d = deckStats(dk);
     return `<button class="deck" data-a="deck" data-k="${dk.key}"><div class="deck-top"><span class="deck-name">${dk.short}</span>
       <span class="deck-count"><b>${d.due}</b> due · <b>${d.avail}</b> new</span></div>
-      <div class="meter" role="img" aria-label="${d.known} known, ${d.learning} learning, ${d.nw} not started"><i class="k" style="width:${d.known / d.total * 100}%"></i><i class="l" style="width:${d.learning / d.total * 100}%"></i></div>
+      <div class="meter" role="img" aria-label="${d.known} known, ${d.learning} learning, ${d.nw} not started"><i class="k" style="width:${d.known / (d.total || 1) * 100}%"></i><i class="l" style="width:${d.learning / (d.total || 1) * 100}%"></i></div>
       <div class="deck-sub">${d.known} known · ${d.total} total</div></button>`;
   };
-  const decks = DGROUPS.map(([g, jp, ro]) => `<div class="dgroup"><h3>${g} <small lang="ja">${jp} <span class="ro">${ro}</span></small></h3><div class="decks cmp">${DECKS.filter(d => d.grp === g).map(deckCard).join('')}</div></div>`).join('');
+  const decks = DGROUPS.map(([g, jp, ro]) => `<div class="dgroup"><h3>${g} <small lang="ja">${jp} <span class="ro">${ro}</span></small></h3><div class="decks cmp">${DECKS.filter(d => d.grp === g).map(deckCard).join('')}</div>${g === 'Everyday' ? '<button class="btn block" data-a="tab" data-v="mine" style="margin-top:10px">Add or edit my own cards</button>' : ''}</div>`).join('');
   return `${header()}
   <div class="bauer-say hb"><img class="mascot lg" src="bauer-sweet.jpg" alt="Bauer" onerror="this.style.display='none'">${bubble(ui.welcome || (ui.welcome = pickWelcome()), 'welcome')}</div>
   <button class="hero" data-a="tab" data-v="stickers"><svg class="hero-art" viewBox="0 0 48 48" aria-hidden="true">${goal ? ART[goal.s.id]() : ART.crown()}</svg>
@@ -1902,8 +1945,92 @@ function homeView() {
   ${trickyBtn()}
   <div class="sect"><h2 class="label">Decks</h2><span class="meta">Tap a deck to study it</span></div>${decks}
   <div class="panel" style="margin-top:16px"><span class="label">Recent study</span><div class="bars">${bars.join('')}</div><div class="bar-labels">${labels.join('')}</div>
-    <p class="note" style="margin-top:8px">Rest days are totally fine. Your cards will be here when you’re ready.</p></div>
-  <p class="credit">Words and kanji from JMdict and KANJIDIC2 (EDRDG). JLPT levels from Jonathan Waller’s lists, packaged by jkindrix/japanese-language-data (CC BY-SA 4.0); levels are community estimates, not official. Example sentences from the Tatoeba Project (CC BY 2.0 FR).</p>`;
+    <p class="note" style="margin-top:8px">Rest days are totally fine. Your cards will be here when you’re ready.</p>
+    <button class="btn block" data-a="tab" data-v="progress" style="margin-top:12px">See all my progress</button></div>
+  <p class="credit">Words and kanji from JMdict and KANJIDIC2 (EDRDG). JLPT levels from Jonathan Waller’s lists, packaged by jkindrix/japanese-language-data (CC BY-SA 4.0); levels are community estimates, not official. Example sentences from the Tatoeba Project (CC BY 2.0 FR).</p>
+  <p class="credit" style="margin-top:8px">This webpage was made using Claude as a learning exercise for HTML and web hosting. I do not claim to be a web developer nor very smart. Mr. Fisk is an excellent developer and plenty of inspiration was taken from his works.</p>`;
+}
+/* ---------- my own cards ---------- */
+const KA_H = { あ: 'a', い: 'i', う: 'u', え: 'e', お: 'o', か: 'ka', き: 'ki', く: 'ku', け: 'ke', こ: 'ko', さ: 'sa', し: 'shi', す: 'su', せ: 'se', そ: 'so', た: 'ta', ち: 'chi', つ: 'tsu', て: 'te', と: 'to', な: 'na', に: 'ni', ぬ: 'nu', ね: 'ne', の: 'no', は: 'ha', ひ: 'hi', ふ: 'fu', へ: 'he', ほ: 'ho', ま: 'ma', み: 'mi', む: 'mu', め: 'me', も: 'mo', や: 'ya', ゆ: 'yu', よ: 'yo', ら: 'ra', り: 'ri', る: 'ru', れ: 're', ろ: 'ro', わ: 'wa', を: 'o', ん: 'n', が: 'ga', ぎ: 'gi', ぐ: 'gu', げ: 'ge', ご: 'go', ざ: 'za', じ: 'ji', ず: 'zu', ぜ: 'ze', ぞ: 'zo', だ: 'da', ぢ: 'ji', づ: 'zu', で: 'de', ど: 'do', ば: 'ba', び: 'bi', ぶ: 'bu', べ: 'be', ぼ: 'bo', ぱ: 'pa', ぴ: 'pi', ぷ: 'pu', ぺ: 'pe', ぽ: 'po', ゔ: 'vu' };
+function kanaToRo(str) {
+  const s = toHira(str); let out = '', dbl = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === 'っ') { dbl = true; continue; }
+    if (c === 'ー') { const m = /[aiueo]$/.exec(out); out += m ? m[0] : ''; continue; }
+    if (!KA_H[c]) { out += c; continue; }
+    let r = KA_H[c];
+    const nx = s[i + 1];
+    if (nx && 'ゃゅょ'.includes(nx) && 'きしちにひみりぎじびぴ'.includes(c)) { const y = { ゃ: 'ya', ゅ: 'yu', ょ: 'yo' }[nx]; r = /^(shi|chi|ji)$/.test(r) ? r.slice(0, -1) + y.slice(1) : r.slice(0, -1) + y; i++; }
+    else if (nx && 'ぁぃぅぇぉ'.includes(nx) && 'しちじふ'.includes(c)) { r = { し: 'sh', ち: 'ch', じ: 'j', ふ: 'f' }[c] + { ぁ: 'a', ぃ: 'i', ぅ: 'u', ぇ: 'e', ぉ: 'o' }[nx]; i++; }
+    if (c === 'ん' && nx && 'あいうえおやゆよ'.includes(nx)) r = "n'";
+    if (dbl) { r = r.startsWith('ch') ? 't' + r : r[0] + r; dbl = false; }
+    out += r;
+  }
+  return out;
+}
+const ownRec = o => ({ id: o.id, t: 'v', dk: 'o', l: 0, w: o.w, r: o.r, ro: o.ro, m: o.m, n: o.n || '', ss: [] });
+function rebuildOwn() {
+  DATA = DATA.filter(c => c.dk !== 'o');
+  for (const id of Object.keys(BY)) if (BY[id].dk === 'o') delete BY[id];
+  DECK_IDS.vo = [];
+  for (const o of S.own) if (!o.x) { const c = ownRec(o); DATA.push(c); BY[c.id] = c; DECK_IDS.vo.push(c.id); }
+}
+function mineView() {
+  const M = ui.mine || (ui.mine = { edit: null, msg: '' });
+  const list = S.own.filter(o => !o.x).sort((a, b) => (b.u || 0) - (a.u || 0));
+  const inp = (id, label, ph, val) => `<div class="field col"><label for="${id}">${label}</label><input class="typein" id="${id}" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${ph}" value="${esc(val || '')}"></div>`;
+  return `${header()}<div class="sect"><h2 class="label">My cards</h2><button class="btn" data-a="tab" data-v="home">Back</button></div>
+  <div class="panel"><span class="label">${M.edit ? 'Edit card' : 'Add a card'}</span><p class="note" style="margin:4px 0 8px">For anything you meet in real life: a sign, a menu, something a student says.</p>
+    ${inp('mw', 'Japanese', '例: 自動販売機', M.w)}${inp('mr', 'Reading', 'romaji or hiragana', M.r)}${inp('mm', 'Meaning', 'vending machine', M.m)}${inp('mn', 'Note (optional)', 'Seen outside the station', M.n)}
+    ${M.msg ? `<p class="note" role="alert" style="color:var(--peach-ink)">${esc(M.msg)}</p>` : ''}
+    <div class="btns" style="margin-top:8px"><button class="btn primary" data-a="msave">${M.edit ? 'Save changes' : 'Add card'}</button>${M.edit ? '<button class="btn" data-a="mcancel">Cancel</button>' : ''}</div></div>
+  <div class="panel"><span class="label">${list.length} card${list.length === 1 ? '' : 's'}</span>${list.length ? list.map(o => `<div class="row" style="grid-template-columns:3.2rem 1fr auto"><span class="big sm" lang="ja">${esc(o.w)}</span><span><div class="t1" lang="en">${esc(o.m)}</div><div class="t2" lang="ja">${esc(o.r)} <span class="ro">${esc(o.ro)}</span></div></span><span style="display:flex;gap:6px"><button class="btn" data-a="medit" data-id="${esc(o.id)}">Edit</button><button class="btn" data-a="mdel" data-id="${esc(o.id)}" aria-label="Delete">✕</button></span></div>`).join('') : '<p class="note">No cards yet. Add one above, then find the deck “My cards” on the Study page.</p>'}</div>`;
+}
+function mineSave() {
+  const M = ui.mine || (ui.mine = { edit: null, msg: '' }), v = id => ($('#' + id) ? $('#' + id).value.trim() : '');
+  const w = v('mw'), rIn = v('mr'), m = v('mm'), n = v('mn');
+  Object.assign(M, { w, r: rIn, m, n });
+  const kanaOnly = /^[ぁ-ゖァ-ヺー・、。！？〜\s]+$/.test(w);
+  if (!w || !m) { M.msg = 'Please fill in the Japanese and the meaning.'; render(); return; }
+  if (!rIn && !kanaOnly) { M.msg = 'Please add the reading so it shows on the card.'; render(); return; }
+  let kana, ro;
+  if (!rIn) { kana = w; ro = kanaToRo(w); }
+  else if (/[a-zA-Z]/.test(rIn)) { kana = romajiToKana(rIn); ro = rIn.toLowerCase(); }
+  else { kana = rIn; ro = kanaToRo(rIn); }
+  if (M.edit) { const o = S.own.find(x => x.id === M.edit); if (o) Object.assign(o, { w, r: kana, rIn, ro, m, n, u: Date.now() }); }
+  else S.own.push({ id: 'o:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), w, r: kana, rIn, ro, m, n, u: Date.now() });
+  rebuildOwn(); markDirty(); ui.mine = { edit: null, msg: '' }; render();
+}
+function cardTitle(c) { return c.t === 'k' ? c.c : c.t === 'g' ? c.p : c.t === 'p' ? plainJ(c.f) : c.w; }
+function cardSub(c) { return c.t === 'k' ? c.m.slice(0, 2).join(', ') : c.t === 'g' ? c.m : c.t === 'p' ? c.en : meaningText(c.m); }
+function progressView() {
+  const day = dayNum(), st = stats(), rec = S.days;
+  const studied = Object.keys(rec).filter(d => (rec[d].r || 0) > 0 || (rec[d].q || 0) > 0).length;
+  const tile = (n, l) => `<div class="ptile"><b>${n}</b><span>${l}</span></div>`;
+  // forecast: cards due in each of the next 7 days (today includes anything overdue)
+  const fc = Array(7).fill(0);
+  for (const id in S.cards) { const d = S.cards[id][4]; if (d <= day + 6) fc[Math.max(0, d - day)]++; }
+  const fmax = Math.max(1, ...fc), wd = k => k === 0 ? 'Today' : k === 1 ? 'Tmrw' : 'SMTWTFS'[new Date((day + k) * 86400000 + 12 * 3600000).getUTCDay()];
+  const fbars = fc.map((n, k) => `<span class="${n ? 'on' : ''}" style="height:${Math.max(14, Math.round(n / fmax * 100))}%" title="${n} due"></span>`).join('');
+  const flabs = fc.map((n, k) => `<span>${wd(k)}<br><b>${n}</b></span>`).join('');
+  // by deck
+  const rows = DGROUPS.map(([g, jp, ro]) => `<div class="dgroup"><h3>${g} <small lang="ja">${jp} <span class="ro">${ro}</span></small></h3>${DECKS.filter(d => d.grp === g).map(dk => {
+    const d = deckStats(dk), k = d.total ? d.known / d.total * 100 : 0, l = d.total ? d.learning / d.total * 100 : 0;
+    return `<div class="prow"><div class="prow-top"><b>${esc(dk.name)} <small>${esc(dk.lv)}</small></b><span>${d.known}/${d.total}</span></div><div class="meter" role="img" aria-label="${d.known} known, ${d.learning} learning, ${d.nw} not started"><i class="k" style="width:${k}%"></i><i class="l" style="width:${l}%"></i></div></div>`;
+  }).join('')}</div>`).join('');
+  // weekly reviews, last 8 weeks
+  const wk = []; for (let w = 7; w >= 0; w--) { let n = 0; for (let k = 0; k < 7; k++) n += (rec[day - w * 7 - k] && rec[day - w * 7 - k].r) || 0; wk.push(n); }
+  const wmax = Math.max(1, ...wk), wbars = wk.map(n => `<span class="${n ? 'on' : ''}" style="height:${Math.max(14, Math.round(n / wmax * 100))}%" title="${n} reviews"></span>`).join('');
+  const wlabs = wk.map((n, i) => `<span>${i === 7 ? 'Now' : (7 - i) + 'w'}</span>`).join('');
+  const tricky = Object.keys(S.cards).filter(id => BY[id] && S.cards[id][3] >= 2).sort((a, b) => S.cards[b][3] - S.cards[a][3]).slice(0, 8).map(id => BY[id]);
+  const trow = tricky.length ? tricky.map(c => `<button class="row" data-a="open" data-id="${esc(c.id)}"><span class="big ${c.t === 'k' ? '' : 'sm'}" lang="ja">${esc(cardTitle(c))}</span><span><div class="t1" lang="en">${esc(cardSub(c))}</div></span><span class="t2">${S.cards[c.id][3]}×</span></button>`).join('') : '<p class="note">Nothing is giving you trouble yet.</p>';
+  return `${header()}<div class="sect"><h2 class="label">Your progress</h2><button class="btn" data-a="tab" data-v="home">Back</button></div>
+  <div class="ptiles">${tile(st.seen, 'cards started')}${tile(st.known, 'known well')}${tile(st.reviews, 'reviews done')}${tile(st.q, 'quiz answers right')}${tile(studied, studied === 1 ? 'day you studied' : 'days you studied')}${tile(coinsNow(), 'coins')}</div>
+  <div class="panel"><span class="label">Coming up</span><p class="note" style="margin:4px 0 0">Reviews due over the next week. Nothing to do until you want to.</p><div class="bars">${fbars}</div><div class="bar-labels">${flabs}</div></div>
+  <div class="panel"><span class="label">Reviews per week</span><p class="note" style="margin:4px 0 0">Last 8 weeks. Ups and downs are normal.</p><div class="bars">${wbars}</div><div class="bar-labels">${wlabs}</div></div>
+  <div class="panel"><span class="label">By deck</span><p class="note" style="margin:4px 0 8px"><i class="dot k"></i>known well &nbsp; <i class="dot l"></i>still learning</p>${rows}</div>
+  <div class="panel"><span class="label">Tricky cards</span><p class="note" style="margin:4px 0 8px">Ones you’ve missed more than once. Tap to look again.</p>${trow}</div>`;
 }
 function studyView() {
   const s = ui.sess, c = BY[s.queue[0]], pct = s.total ? Math.round(s.done / s.total * 100) : 0, rev = s.revealed, cur = S.cards[c.id], day = dayNum();
@@ -1939,6 +2066,7 @@ function quizSetup() {
     <div><h3 class="label">Format</h3><div class="choices" style="margin-top:8px">
       <button class="choice" data-a="qset" data-f="fmt" data-v="mc" aria-pressed="${z.fmt === 'mc'}"><b>Pick the answer</b><span>4 choices each</span></button>
       <button class="choice" data-a="qset" data-f="fmt" data-v="type" aria-pressed="${z.fmt === 'type'}"><b>Type the answer</b><span>romaji or kana</span></button>
+       <button class="choice" data-a="qset" data-f="fmt" data-v="write" aria-pressed="${z.fmt === 'write'}"><b>Write the kanji</b><span>draw it from memory</span></button>
       <button class="choice" data-a="qset" data-f="fmt" data-v="listen" aria-pressed="${z.fmt === 'listen'}" ${canSpeak ? '' : 'disabled'}><b>Listen</b><span>${canSpeak ? 'hear it, pick the answer' : 'no audio on this device'}</span></button></div></div>
     <div><h3 class="label">Questions</h3><div class="filters" style="margin:8px 0 0">${pill('5', 'n', 5)}${pill('10', 'n', 10)}${pill('20', 'n', 20)}</div></div>
     <div class="field"><label id="stl">Only cards I’ve started<small>${n} card${n === 1 ? '' : 's'} match right now</small></label><button class="switch" role="switch" aria-labelledby="stl" aria-checked="${z.started}" data-a="qstarted"></button></div>
@@ -1964,6 +2092,42 @@ function quizRun() {
     <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${r.mock ? `<span class="left" id="mocktimer">${fmtTime(r.mock.limit - (Date.now() - r.mock.start))}</span>` : `<span class="left">${r.i + 1}/${r.qs.length}</span>`}</div>
     <article class="card qprompt">${promptHTML}<p class="q">${ask}</p></article>${body}${fb}</div>
     <div class="actionbar"><div class="actionbar-in">${act}</div></div>`;
+}
+/* ---------- write-from-memory quiz ---------- */
+function wqNew(ids) {
+  ui.qz.run = { qs: ids.map(id => ({ id, type: 'write', fmt: 'write' })), i: 0, score: 0, answered: false, sel: null, ok: null, typed: '', missed: [], fmt: 'write', p0: points(stats()), w: { strokes: [], pts: null } };
+  ui.view = 'wrun'; render();
+}
+function writeRun() {
+  const r = ui.qz.run, q = r.qs[r.i], c = BY[q.id], W = r.w, pct = Math.round(r.i / r.qs.length * 100);
+  const rd = kRead(c).filter((x, i, a) => a.findIndex(y => y[1].replace(/[()-]/g, '') === x[1].replace(/[()-]/g, '')) === i).slice(0, 3).map(x => `<span lang="ja">${esc(x[0])}</span> <span class="ro">${esc(x[1])}</span>`).join(' · ');
+  const top = (W.rank || [])[0];
+  const fb = r.answered ? `<div class="fb ${r.ok ? 'ok' : 'no'}" role="status"><b>${r.ok ? 'Looks right!' : (W.gaveUp ? 'Here it is' : 'Not quite')}</b><span class="ans"><span lang="ja" style="font-size:2.6rem;line-height:1.2">${esc(c.c)}</span><br>${!r.ok && top && !W.gaveUp ? `Your drawing looked more like <span lang="ja">${esc(top)}</span>. ` : ''}${c.s ? c.s + ' strokes' : ''}</span></div>` : '';
+  const act = r.answered
+    ? `<button class="btn primary block" data-a="qnext">${r.i + 1 >= r.qs.length ? 'See results' : 'Next'}</button><div class="btns" style="width:100%;margin-top:8px"><button class="btn" data-a="wtrace" style="flex:1">Trace it</button>${r.ok ? '' : '<button class="btn" data-a="wright" style="flex:1">I got it right</button>'}</div>`
+    : `<div class="btns" style="width:100%"><button class="btn" data-a="wundo">Undo</button><button class="btn" data-a="wclear">Clear</button><button class="btn primary" data-a="wcheck">Check</button></div><button class="linkbtn" data-a="wgive" style="margin-top:6px">Show me the answer</button>`;
+  return `<div class="study-pad"><div class="study-top"><button class="x" data-a="qexit" aria-label="End quiz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span class="left">${r.i + 1}/${r.qs.length}</span></div>
+    <article class="card qprompt"><span class="label">Write this kanji</span><div class="q" lang="en" style="font-size:1.3rem;font-weight:700;margin:6px 0">${esc(c.m.slice(0, 3).join(', '))}</div><div>${rd}</div><p class="note" style="margin:6px 0 0">${c.s || ''} strokes · draw it in the box</p></article>
+    <div class="trwrap hwwrap" style="width:min(100%,${r.answered ? 150 : 260}px)"><svg id="wsvg" class="trsvg" viewBox="0 0 109 109"></svg></div>${fb}<div style="height:${r.answered ? 150 : 110}px"></div></div>
+    <div class="actionbar"><div class="actionbar-in">${act}</div></div>`;
+}
+function wDraw() {
+  const svg = $('#wsvg'), r = ui.qz.run; if (!svg || !r || !r.w) return;
+  svg.innerHTML = '<path class="so-grid" d="M54.5 4V105M4 54.5H105"/>' + r.w.strokes.map(st => `<path class="tr-ink" d="M${st.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}"/>`).join('') + '<path id="wlive" class="tr-live" d=""/>';
+}
+function wBind() {
+  const svg = $('#wsvg'); if (!svg) return; wDraw();
+  const pt = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 109, (e.clientY - b.top) / b.height * 109]; };
+  svg.addEventListener('pointerdown', e => { const r = ui.qz.run; if (!r || !r.w || r.answered) return; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) { /* ok */ } r.w.pts = [pt(e)]; });
+  svg.addEventListener('pointermove', e => { const r = ui.qz.run; if (r && r.w && r.w.pts) { r.w.pts.push(pt(e)); const l = $('#wlive'); if (l) l.setAttribute('d', 'M' + r.w.pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')); } });
+  const end = () => { const r = ui.qz.run; if (!r || !r.w || !r.w.pts) return; const p = r.w.pts; r.w.pts = null; r.w.strokes.push(p.length === 1 ? [p[0], [p[0][0] + .5, p[0][1] + .5]] : p); wDraw(); };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+}
+function wCheck() {
+  const r = ui.qz.run; if (!r || r.answered || !r.w || !r.w.strokes.length) return;
+  const c = BY[r.qs[r.i].id], rk = hwRank(r.w.strokes, 5).map(x => x.ch);
+  r.w.rank = rk; finishAnswer(rk.indexOf(c.c) >= 0 && rk.indexOf(c.c) < 3);
 }
 function quizResult() {
   const r = ui.qz.run, n = r.qs.length, ratio = r.score / n;
@@ -1995,7 +2159,7 @@ function browseList() {
     : c.t === 'k'
     ? `<button class="row" data-a="open" data-id="${esc(c.id)}"><span class="big" lang="ja">${esc(c.c)}</span><span><div class="t1" lang="en">${esc(c.m.slice(0, 3).join(', '))}</div><div class="t2" lang="ja">${esc(c.on.slice(0, 2).map(x => x[0]).join('・'))}${c.kun.length ? ' / ' + esc(c.kun.slice(0, 2).map(x => x[0]).join('・')) : ''}</div></span><span class="dot ${status(c.id)}" title="${status(c.id)}"></span></button>`
     : `<button class="row" data-a="open" data-id="${esc(c.id)}"><span class="big sm" lang="ja">${esc(c.w)}</span><span><div class="t1" lang="en">${esc(meaningText(c.m))}</div><div class="t2" lang="ja">${esc(c.r)} <span class="ro">${esc(c.ro)}</span></div></span><span class="dot ${status(c.id)}" title="${status(c.id)}"></span></button>`).join('');
-  $('#list').innerHTML = `<p class="count">${rows.length} card${rows.length === 1 ? '' : 's'}</p><div class="rows">${html || '<p class="msg">Nothing matches.</p>'}</div>` +
+  $('#list').innerHTML = `<p class="count">${rows.length} card${rows.length === 1 ? '' : 's'}</p><div class="rows">${html || `<p class="msg">Nothing matches.${q ? `<br><br><button class="btn" data-a="minenew" data-q="${esc(b.q.trim())}">Add “${esc(b.q.trim())}” to my cards</button>` : ''}</p>`}</div>` +
     (rows.length > shown.length ? `<p style="text-align:center;margin-top:12px"><button class="btn" data-a="more">Show more</button></p>` : '');
 }
 const gseg = cur => `<div class="seg" role="tablist"><button data-a="tab" data-v="garden" aria-pressed="${cur === 'garden'}">Garden</button><button data-a="tab" data-v="stickers" aria-pressed="${cur === 'stickers'}">Stickers</button></div>`;
@@ -2044,15 +2208,16 @@ function settingsView() {
     <details class="panel"><summary>On your phone</summary><p class="note">Open this page in your phone’s browser, then use “Add to Home Screen” (iPhone: Share button; Android: ⋮ menu) to get an icon that opens it like an app. It still needs an internet connection.</p></details>
     <details class="panel"><summary>Start over</summary><p class="note">Erases all review history, stickers and your garden on every synced device.</p>
       <div class="btns"><button class="btn danger" data-a="reset">${ui.resetArm ? 'Tap again to erase everything' : 'Reset progress'}</button></div></details>
-    <p class="credit" style="margin-top:0">Stroke order data (when added) comes from KanjiVG (CC BY-SA 3.0, Ulrich Apel).</p>`;
+    <p class="credit" style="margin-top:0">Stroke order data (when added) comes from KanjiVG (CC BY-SA 3.0, Ulrich Apel).</p>
+    <p class="credit" style="margin-top:8px">This webpage was made using Claude as a learning exercise for HTML and web hosting. I do not claim to be a web developer nor very smart. Mr. Fisk is an excellent developer and plenty of inspiration was taken from his works.</p>`;
 }
 
 /* ---------- render ---------- */
-const NOTABS = ['study', 'done', 'empty', 'quizrun', 'qresult', 'readrun', 'cjrun', 'bdrun'];
+const NOTABS = ['study', 'done', 'empty', 'quizrun', 'wrun', 'qresult', 'readrun', 'cjrun', 'bdrun'];
 function render() {
   document.documentElement.classList.toggle('hide-ro', !S.settings.romaji);
   const root = $('#root'), tabs = $('#tabs'), v = ui.view;
-  const views = { home: homeView, study: studyView, done: doneView, empty: emptyView, quiz: quizSetup, quizrun: quizRun, qresult: quizResult, readrun: readRun, cjrun: cjRun, bdrun: bdRun, browse: browseView, stickers: stickersView, garden: gardenView, settings: settingsView };
+  const views = { home: homeView, study: studyView, done: doneView, empty: emptyView, quiz: quizSetup, quizrun: quizRun, wrun: writeRun, progress: progressView, mine: mineView, qresult: quizResult, readrun: readRun, cjrun: cjRun, bdrun: bdRun, browse: browseView, stickers: stickersView, garden: gardenView, settings: settingsView };
   root.innerHTML = views[v]();
   tabs.hidden = NOTABS.includes(v);
   if (!tabs.hidden) {
@@ -2060,7 +2225,7 @@ function render() {
     tabs.innerHTML = `<div class="tabs-in">${[['home', 'Study', 'home'], ['quiz', 'Practice', 'quiz'], ['browse', 'Browse', 'browse'], ['garden', 'Garden', 'garden'], ['settings', 'Settings', 'settings']].map(([k, l, i]) =>
       `<button class="tab" data-a="tab" data-v="${k}" ${cur === k ? 'aria-current="page"' : ''}>${icon(i)}<span>${l}</span></button>`).join('')}</div>`;
   }
-  syncMusic(); typeBubbles(); if (v === 'quizrun') maybeSpeakQ();
+  syncMusic(); typeBubbles(); if (v === 'wrun') wBind(); if (v === 'quizrun') maybeSpeakQ();
   if (v === 'browse') browseList();
   if (v === 'quizrun' && ui.qz.run.fmt === 'type' && !ui.qz.run.answered) { const a = $('#ans'); if (a) a.focus({ preventScroll: true }); }
   if (['study', 'done', 'quizrun', 'qresult'].includes(v)) window.scrollTo(0, 0);
@@ -2094,6 +2259,17 @@ document.addEventListener('click', e => {
   if (a === 'ben') { Bau.en = !Bau.en; Bau.save(); render(); return; }
   if (a === 'gput') { const i = S.g.p.findIndex(q => q[3] === ui.g.sel); if (i >= 0) { S.g.spent = Math.max(0, S.g.spent - GALL[S.g.p[i][0]].p); S.g.p.splice(i, 1); ui.g.sel = null; gSave(); render(); } return; }
   if (a === 'mock') { startMock(); return; }
+  if (a === 'minenew') { ui.mine = { edit: null, msg: '', w: el.dataset.q || '' }; ui.view = 'mine'; render(); return; }
+  if (a === 'msave') { mineSave(); return; }
+  if (a === 'mcancel') { ui.mine = { edit: null, msg: '' }; render(); return; }
+  if (a === 'medit') { const o = S.own.find(x => x.id === el.dataset.id); if (o) { ui.mine = { edit: o.id, msg: '', w: o.w, r: o.rIn || o.r, m: o.m, n: o.n || '' }; render(); window.scrollTo(0, 0); } return; }
+  if (a === 'mdel') { const o = S.own.find(x => x.id === el.dataset.id); if (o && confirm('Delete “' + o.w + '”?')) { o.x = 1; o.u = Date.now(); rebuildOwn(); markDirty(); render(); } return; }
+  if (a === 'wundo') { const W = ui.qz.run && ui.qz.run.w; if (W && !ui.qz.run.answered) { W.strokes.pop(); wDraw(); } return; }
+  if (a === 'wclear') { const W = ui.qz.run && ui.qz.run.w; if (W && !ui.qz.run.answered) { W.strokes = []; wDraw(); } return; }
+  if (a === 'wcheck') { wCheck(); return; }
+  if (a === 'wgive') { const r = ui.qz.run; if (r && !r.answered) { r.w.gaveUp = true; finishAnswer(false); } return; }
+  if (a === 'wright') { const r = ui.qz.run; if (r && r.answered && !r.ok) { r.ok = true; r.score++; r.missed = r.missed.filter(x => x !== r.qs[r.i].id); dayRec().q = (dayRec().q || 0) + 1; markDirty(); render(); } return; }
+  if (a === 'wtrace') { const r = ui.qz.run; if (r) openTrace(BY[r.qs[r.i].id].c); return; }
   if (a === 'uset') { const o = ui[el.dataset.o], v = el.dataset.v; o[el.dataset.f] = /^\d+$/.test(v) ? +v : v; render(); return; }
   if (a === 'cjstart') { startConj(); return; }
   if (a === 'cjopt') { cjAnswer(+el.dataset.i); return; }
@@ -2154,7 +2330,7 @@ document.addEventListener('click', e => {
   else if (a === 'qnext') nextQ();
   else if (a === 'qexit' || a === 'qdone') { clearInterval(ui.mockTimer); z.run = null; ui.view = 'quiz'; render(); }
   else if (a === 'qagain') startQuiz();
-  else if (a === 'qretry') { const ids = z.run.missed.slice(), fmt = z.fmt; z.run = { qs: ids.map(id => buildQ(BY[id], fmt)), i: 0, score: 0, answered: false, sel: null, ok: null, typed: '', missed: [], fmt: fmt === 'listen' ? 'mc' : fmt, p0: points(stats()) }; ui.view = 'quizrun'; render(); }
+  else if (a === 'qretry') { const ids = z.run.missed.slice(), fmt = z.fmt; if (fmt === 'write') { wqNew(ids); return; } z.run = { qs: ids.map(id => buildQ(BY[id], fmt)), i: 0, score: 0, answered: false, sel: null, ok: null, typed: '', missed: [], fmt: fmt === 'listen' ? 'mc' : fmt, p0: points(stats()) }; ui.view = 'quizrun'; render(); }
   else if (a === 'furigana') { S.settings.furigana = !S.settings.furigana; S.settings.st = Date.now(); markDirty(); render(); }
   else if (a === 'haptics') { S.settings.haptics = S.settings.haptics === false; S.settings.st = Date.now(); markDirty(); render(); }
   else if (a === 'romaji') { S.settings.romaji = !S.settings.romaji; S.settings.st = Date.now(); markDirty(); render(); }
@@ -2188,14 +2364,18 @@ document.addEventListener('keydown', e => {
 function serialize() {
   const day = dayNum(), days = {};
   for (const k in S.days) if (+k > day - 400) days[k] = S.days[k];
-  return { v: 1, epoch: S.epoch, g: S.g, cards: S.cards, days, ack: S.ack, read: S.read, settings: S.settings, updated: Date.now() };
+  return { v: 1, epoch: S.epoch, g: S.g, own: S.own, cards: S.cards, days, ack: S.ack, read: S.read, settings: S.settings, updated: Date.now() };
 }
 // Merge a remote/imported snapshot into S. Returns {changed, needPush}.
 function mergeIn(r) {
   let changed = false, needPush = false;
   const re = r.epoch || 0;
-  if (re > S.epoch) { S = { ...fresh(), epoch: re, g: okG(r.g) || gfresh(), cards: r.cards || {}, days: r.days || {}, ack: r.ack || {}, read: r.read || {}, settings: { ...fresh().settings, ...(r.settings || {}) } }; return { changed: true, needPush: false }; }
+  if (re > S.epoch) { S = { ...fresh(), epoch: re, g: okG(r.g) || gfresh(), own: Array.isArray(r.own) ? r.own : [], cards: r.cards || {}, days: r.days || {}, ack: r.ack || {}, read: r.read || {}, settings: { ...fresh().settings, ...(r.settings || {}) } }; return { changed: true, needPush: false }; }
   if (re < S.epoch) return { changed: false, needPush: true };
+  const rown = Array.isArray(r.own) ? r.own : [];
+  for (const o of rown) { const l = S.own.find(x => x.id === o.id); if (!l) { S.own.push(o); changed = true; } else if ((o.u || 0) > (l.u || 0)) { Object.assign(l, o); changed = true; } }
+  for (const o of S.own) { const x = rown.find(y => y.id === o.id); if (!x || (o.u || 0) > (x.u || 0)) needPush = true; }
+  if (changed && DATA.length) rebuildOwn();
   const rc = r.cards || {};
   for (const id in rc) { const l = S.cards[id]; if (!l || (rc[id][5] || 0) > (l[5] || 0)) { S.cards[id] = rc[id]; changed = true; } }
   for (const id in S.cards) { const x = rc[id]; if (!x || (S.cards[id][5] || 0) > (x[5] || 0)) needPush = true; }
@@ -2277,12 +2457,13 @@ async function boot() {
     if (!a.ok || !b.ok || !gr.ok) throw new Error('load');
     DATA = await a.json(); SENT = await b.json();
     const jget = async u => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-    const [g2, ph, ct, rd, sk, sch, rd2, cj, bd, k3, v3, gr3, bj] = await Promise.all(['grammar2.json', 'phrases.json', 'counters.json', 'reading.json', 'strokes.json', 'school.json', 'reading2.json', 'conj.json', 'build.json', 'kanji3.json', 'vocab3.json', 'grammar3.json', 'bauer.json'].map(jget));
+    const [g2, ph, ct, rd, sk, sch, rd2, cj, bd, k3, v3, gr3, bj, sl] = await Promise.all(['grammar2.json', 'phrases.json', 'counters.json', 'reading.json', 'strokes.json', 'school.json', 'reading2.json', 'conj.json', 'build.json', 'kanji3.json', 'vocab3.json', 'grammar3.json', 'bauer.json', 'slang.json'].map(jget));
     for (const g of [...await gr.json(), ...(g2 || [])]) DATA.push({ ...g, t: 'g' });
     for (const p of [...(ph || []), ...(sch || [])]) DATA.push({ ...p, t: 'p' });
     CONJ = cj || []; BUILD = bd || [];
     for (const c of ct || []) DATA.push(c);
     if (bj && typeof bj === 'object') Bau.data = bj;
+    for (const p of sl || []) DATA.push({ ...p, t: 'p' });
     for (const c of k3 || []) DATA.push(c);
     for (const c of v3 || []) DATA.push(c);
     for (const g of gr3 || []) DATA.push({ ...g, t: 'g' });
@@ -2292,6 +2473,7 @@ async function boot() {
     $('#retry').onclick = boot; return;
   }
   for (const c of DATA) { BY[c.id] = c; (DECK_IDS[deckKeyOf(c)] ||= []).push(c.id); }
+  rebuildOwn();
   render(); initSync();
   if (window.FBAuth) window.FBAuth.onChange(() => {
     if (window.FBAuth.user()) { initSync(); } else if (dbDoc) { location.reload(); return; }
