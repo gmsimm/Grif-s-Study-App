@@ -522,6 +522,10 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 @keyframes wturn { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
 @keyframes zup { 0%, 100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-8px); opacity: 1; } }
 .seedbox { margin-top: 6px; padding: 8px 10px 10px; border-radius: 18px; background: rgba(255,255,255,.92); }
+.plot .tip { position: absolute; bottom: 92%; left: 50%; transform: translateX(-50%); z-index: 20; background: #fff; color: #4a3550; border-radius: 12px; padding: 4px 9px; font-size: .78rem; line-height: 1.3; text-align: center; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.2); pointer-events: none; display: none; }
+.plot .tip.c0 { left: 0; transform: none; text-align: left; } .plot .tip.c3 { left: auto; right: 0; transform: none; text-align: right; }
+.plot .tip small { color: #7a6585; }
+.plot .tip.on, .plot:hover .tip, .plot:focus-visible .tip { display: block; animation: pop .2s ease-out; }
 .fxp { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 9999; }
 .fxt { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.1rem; color: #fff; text-shadow: 0 1px 4px rgba(90,40,70,.7), 0 0 2px #7a4a68; }
 .fxc { position: fixed; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; pointer-events: none; z-index: 9999; }
@@ -1076,7 +1080,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v22${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v23${window.FBAuth ? ' · web' : ''}</p>`;
 }
 function homeGardenCard() {
   return `<button class="gcard" data-a="tab" data-v="garden" aria-label="Open your garden"><div class="gmini">${stageHTML(S.g, { mini: true })}</div>
@@ -2181,6 +2185,8 @@ function plotArt(p) {
 }
 const fName = (it, nl) => `<b>${esc(it.n)}</b> <small lang="ja">${it.jp} <span class="ro">${it.ro}</span></small>`;
 
+const FTK = 'benkyou-farmtip';
+const farmTipOn = () => { try { return localStorage.getItem(FTK) !== '0'; } catch (e) { return true; } };
 const reduceMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fxBurst(r, cols, n, txt) {
   if (!r || reduceMo()) return; const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -2224,7 +2230,8 @@ function fieldHTML() {
     const d0 = `style="--i:${i};${ph(3.4 + i % 3 * .5)}"`;
     if (!p) return `<button class="plot empty" ${d0} data-a="fplot" data-i="${i}" aria-pressed="${ui.farmSel === i}" aria-label="Empty plot, tap to plant"><i class="mound"></i><span class="plus">＋</span></button>`;
     const cr = FARM.crops[p.c], d = p.d || cr.ms, ready = now - p.t >= d;
-    return `<button class="plot ${ready ? 'ready' : ''}" ${d0} data-a="fplot" data-i="${i}" aria-label="${esc(cr.n)}, ${ready ? 'ready to harvest' : 'growing'}"><i class="mound"></i>${plotArt(p)}${ready ? '<em class="sparkle">✦</em><small class="chip hv">Harvest!</small>' : `<small class="chip" data-ft="${p.t + d}">${fLeft(p.t + d - now)}</small>`}</button>`;
+    const tip = farmTipOn() ? `<span class="tip c${i % 4}${ui.farmTip === i ? ' on' : ''}"><b>${esc(cr.n)}</b> <span lang="ja">${cr.jp}</span> <span class="ro">${cr.ro}</span><br><small>${ready ? 'Ready to harvest' : 'Ready in <span data-ft="' + (p.t + d) + '">' + fLeft(p.t + d - now) + '</span>'}</small></span>` : '';
+    return `<button class="plot ${ready ? 'ready' : ''}" ${d0} data-a="fplot" data-i="${i}" aria-label="${esc(cr.n)}, ${ready ? 'ready to harvest' : 'growing'}"><i class="mound"></i>${plotArt(p)}${tip}${ready ? '<em class="sparkle">✦</em><small class="chip hv">Harvest!</small>' : `<small class="chip" data-ft="${p.t + d}">${fLeft(p.t + d - now)}</small>`}</button>`;
   }).join('');
   const seeds = ui.farmSel != null && !F.plots[ui.farmSel] ? `<div class="seedbox"><span class="label">Choose a seed</span>${Object.entries(FARM.crops).map(([id, cr]) => `<button class="frow" data-a="fplant" data-c="${id}" ${c < cr.seed ? 'aria-disabled="true"' : ''}>${fArt(id)}<span>${fName(cr)}<br><small>${fLeft(fDur(cr.ms, F))} · gives ${cr.y} · sells ${cr.sell} each</small></span><span class="gcoinchip">${coinSvg}${cr.seed}</span></button>`).join('')}</div>` : '';
   return `<div class="farmfield"><div class="plots">${plots}</div><div class="lane"><div class="walker" style="${ph(48)}"><span class="wb"><svg viewBox="0 0 48 48" style="${ph(48)}" aria-hidden="true">${GA.cat()}</svg></span></div></div>${seeds}</div>`;
@@ -2259,7 +2266,7 @@ function farmView() { return gardenView(); }
 function farmPlot(i) {
   const F = farm(), p = F.plots[i];
   if (!p) { ui.farmSel = ui.farmSel === i ? null : i; render(); return; }
-  const cr = FARM.crops[p.c]; if (Date.now() - p.t < (p.d || cr.ms)) return;
+  const cr = FARM.crops[p.c]; if (Date.now() - p.t < (p.d || cr.ms)) { if (farmTipOn()) { ui.farmTip = ui.farmTip === i ? null : i; render(); } return; }
   const r0 = fRect(`.plot[data-i="${i}"]`); F.inv[p.c] = (F.inv[p.c] || 0) + cr.y; F.harv += cr.y; F.plots[i] = null; fSay('harvest'); farmSave(); render(); fxBurst(r0, ['#ffd86b', '#ff9fb8', '#a8e6cf', '#fff'], 12, '+' + cr.y);
 }
 function farmPlant(id) {
@@ -2502,6 +2509,7 @@ function settingsView() {
     <div class="panel set"><h3 class="label">Sound and feel</h3>
     <div class="field"><label id="msl">Lo-fi music<small>Plays on every page. Saved on this device only.</small></label><button class="switch" role="switch" aria-labelledby="msl" aria-checked="${Music.on}" data-a="gmusic"></button></div>
     <div class="field"><label id="bvl">Bauer’s voice<small>Little yips as he talks. Saved on this device only.</small></label><button class="switch" role="switch" aria-labelledby="bvl" aria-checked="${Bau.on}" data-a="bvoice"></button></div>
+    <div class="field"><label id="ftl">Show what is planted<small>Tap or hover a plant in the garden to see its name. Saved on this device only.</small></label><button class="switch" role="switch" aria-labelledby="ftl" aria-checked="${farmTipOn()}" data-a="ftip"></button></div>
     <div class="field"><label id="bel">English under Bauer’s words<small>Or tap any speech bubble to peek</small></label><button class="switch" role="switch" aria-labelledby="bel" aria-checked="${Bau.en}" data-a="ben"></button></div>
     <div class="field"><label for="mtr">Track<small>Buy more in the Garden shop</small></label><select id="mtr">${TRACKS.filter(t => S.g.own[t.id]).map(t => `<option value="${t.id}" ${S.g.tr === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></div>
     <div class="field"><label for="gvol">Volume</label><input id="gvol" type="range" min="0" max="100" value="${Math.round(Music.vol * 100)}" style="width:55%"></div>
@@ -2562,6 +2570,7 @@ document.addEventListener('click', e => {
   if (a === 'fbtest') { ui.fbtest = 'Testing… (up to 20 seconds)'; render(); window.FBAuth.test().then(r => { ui.fbtest = r; render(); }); return; }
   if (a === 'fbout') { window.FBAuth.signOut(); return; }
   if (a === 'bvoice') { Bau.on = !Bau.on; Bau.save(); if (Bau.on) { Bau.unlock(); setTimeout(() => ['わ','ん'].forEach((c, i) => setTimeout(() => Bau.blip(c), i * 110)), 60); } render(); return; }
+  if (a === 'ftip') { try { localStorage.setItem(FTK, farmTipOn() ? '0' : '1'); } catch (e) { /* ignore */ } ui.farmTip = null; render(); return; }
   if (a === 'ben') { Bau.en = !Bau.en; Bau.save(); render(); return; }
   if (a === 'gput') { const i = S.g.p.findIndex(q => q[3] === ui.g.sel); if (i >= 0) { S.g.spent = Math.max(0, S.g.spent - GALL[S.g.p[i][0]].p); S.g.p.splice(i, 1); ui.g.sel = null; gSave(); render(); } return; }
   if (a === 'mock') { startMock(); return; }
