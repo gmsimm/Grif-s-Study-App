@@ -465,13 +465,6 @@ details.panel[open] > summary { margin-bottom: 8px; }
 .bdans { font-size: 1.2rem; line-height: 2.1; }
 .field.col { flex-direction: column; align-items: stretch; gap: 4px; }
 .field.col .typein { width: 100%; }
-.plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0 14px; }
-.plot { aspect-ratio: 1.35; border-radius: 24px; background: linear-gradient(#ecd2ac, #d9b184); border: 1.5px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px; font: inherit; color: #5b3a4e; cursor: pointer; position: relative; }
-.plot svg { width: 56%; height: 56%; }
-.plot .plus { font-size: 2.2rem; line-height: 1; margin-bottom: 6px; opacity: .55; }
-.plot small { font-weight: 700; }
-.plot.ready { box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); animation: twk 1.6s ease-in-out infinite; }
-.plot[aria-pressed="true"] { outline: 3px solid var(--accent); }
 .frow { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 8px 10px; margin-top: 8px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--line); font: inherit; color: var(--fg); }
 button.frow { cursor: pointer; }
 button.frow[aria-disabled="true"] { opacity: .5; }
@@ -485,6 +478,57 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 .nw { white-space: nowrap; }
 .frow .btn svg, .order .btn svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; margin-right: 3px; }
 .frow small[lang=ja] { white-space: nowrap; }
+
+.scene { position: relative; border-radius: 28px; overflow: hidden; border: 1.5px solid var(--line); box-shadow: var(--shadow); background: #b9855a; }
+.scene .stage { aspect-ratio: 400 / 385; border: 0; border-radius: 0; box-shadow: none; }
+.scene .tod { position: absolute; inset: 0; pointer-events: none; z-index: 7000; transition: background 1s; }
+.scene[data-tod="dawn"] .tod { background: linear-gradient(rgba(255, 170, 150, .22), rgba(255, 220, 170, .12)); }
+.scene[data-tod="dusk"] .tod { background: linear-gradient(rgba(255, 140, 110, .28), rgba(180, 110, 170, .2)); }
+.scene[data-tod="night"] .tod { background: linear-gradient(rgba(25, 25, 80, .5), rgba(40, 30, 90, .4)); }
+.scene .wx { position: absolute; inset: 0; pointer-events: none; z-index: 7100; overflow: hidden; }
+.wdrop { position: absolute; top: -8%; width: 2px; height: 16px; border-radius: 2px; background: rgba(150, 190, 235, .75); animation: wfall linear infinite; }
+.wflake { position: absolute; top: -4%; border-radius: 50%; background: #fff; opacity: .9; animation: wfall linear infinite, wsway 3s ease-in-out infinite alternate; }
+.wpetal { position: absolute; top: -4%; width: 9px; height: 7px; border-radius: 80% 0 80% 0; background: #ffc4d6; animation: wfall linear infinite, wsway 2.4s ease-in-out infinite alternate; }
+@keyframes wfall { to { top: 104%; } }
+@keyframes wsway { from { transform: translateX(-10px) rotate(-20deg); } to { transform: translateX(14px) rotate(40deg); } }
+.stage .sun { position: absolute; right: 9%; top: 7%; width: 14%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#fff9d0 35%, rgba(255, 240, 160, .0) 72%); animation: glow 5s ease-in-out infinite; pointer-events: none; z-index: 1; }
+.stage .moon { position: absolute; right: 12%; top: 8%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: #fff8d8; box-shadow: inset -6px -2px 0 #e9deb0, 0 0 18px 6px rgba(255, 248, 200, .45); opacity: 0; pointer-events: none; z-index: 1; }
+.scene[data-tod="night"] .sun, .scene[data-tod="dusk"] .sun { opacity: 0; }
+.scene[data-tod="night"] .moon { opacity: 1; animation: glow 6s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.bfly { position: absolute; width: 5.5%; z-index: 3; pointer-events: none; animation: flutter linear infinite; }
+.bfly .bw { transform-origin: 50% 50%; animation: flap .25s ease-in-out infinite alternate; }
+.scene[data-tod="night"] .bfly { display: none; }
+@keyframes flutter { 0% { transform: translate(0, 0); } 25% { transform: translate(120px, -28px); } 50% { transform: translate(210px, 22px); } 75% { transform: translate(90px, 46px); } 100% { transform: translate(0, 0); } }
+.farmfield { position: relative; padding: 18px 10px 10px; background: radial-gradient(circle at 10px 0, #7fcf86 9px, transparent 10.5px) 0 0 / 20px 16px repeat-x, repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 6px, transparent 6px 14px), linear-gradient(#c99a6a, #b07d52); }
+.plots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.plot { position: relative; aspect-ratio: 1 / .92; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 0 4px; border: 0; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.plot .mound { position: absolute; left: 4%; right: 4%; bottom: 3px; height: 42%; border-radius: 50% 50% 46% 46% / 70% 70% 30% 30%; background: radial-gradient(ellipse at 50% 30%, #9c6a46, #7b5237 70%); box-shadow: inset 0 3px 0 rgba(255,255,255,.14), 0 3px 0 rgba(60,35,20,.25); }
+.plot svg { position: relative; width: 88%; height: 88%; margin-bottom: 12%; transform-origin: 50% 90%; animation: psway 4s ease-in-out infinite; filter: drop-shadow(0 2px 1px rgba(60,40,20,.25)); }
+.plot.ready svg { animation: pready 1s ease-in-out infinite; }
+.plot .plus { position: absolute; bottom: 14%; font-size: 1.5rem; color: rgba(255,255,255,.7); line-height: 1; }
+.plot.empty[aria-pressed="true"] .mound { outline: 3px solid #fff; outline-offset: 1px; }
+.plot .chip { position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.92); color: #6a4a5e; border-radius: 99px; padding: 0 6px; font-size: .62rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plot .chip.hv { background: #ff9fb8; color: #fff; }
+.plot .sparkle { position: absolute; top: 6%; right: 12%; font-style: normal; color: #fff3a0; font-size: 1.1rem; text-shadow: 0 0 6px #ffd86b; animation: twk 1s ease-in-out infinite; }
+@keyframes psway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes pready { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7%) scale(1.07, .96); } }
+.lane { position: relative; height: 34px; margin-top: 4px; }
+.walker { position: absolute; bottom: 0; left: 0; width: 13%; animation: walk 34s linear infinite; pointer-events: none; }
+.walker svg { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: wturn 34s steps(1) infinite, bob .5s ease-in-out infinite; }
+.walker.zz { animation-play-state: paused; } .walker.zz svg { animation: none; }
+.walker .zzz { position: absolute; right: -4px; top: -6px; color: #fff; font-size: .9rem; animation: zup 2s ease-in-out infinite; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+@keyframes walk { 0% { left: 1%; } 50% { left: 86%; } 100% { left: 1%; } }
+@keyframes wturn { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes zup { 0%, 100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-8px); opacity: 1; } }
+.seedbox { margin-top: 6px; padding: 8px 10px 10px; border-radius: 18px; background: rgba(255,255,255,.92); }
+.fxp { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 9999; }
+.fxt { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.1rem; color: #fff; text-shadow: 0 1px 4px rgba(90,40,70,.7), 0 0 2px #7a4a68; }
+.fxc { position: fixed; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; pointer-events: none; z-index: 9999; }
+.fxc svg { width: 100%; height: 100%; }
+.gcoins.bump { animation: cbump .35s ease-out; }
+@keyframes cbump { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .plot svg, .walker, .walker svg, .bfly, .bfly .bw, .wdrop, .wflake, .wpetal, .stage .sun, .stage .moon { animation: none !important; } }
 .linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: .85rem; cursor: pointer; padding: 6px; width: 100%; }
 .trwrap { width: min(100%, 340px); aspect-ratio: 1; margin: 10px auto; border: 1.5px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
 .trsvg { width: 100%; height: 100%; display: block; touch-action: none; }
@@ -963,7 +1007,10 @@ GCAT.bg.push(G('sunrise', 'bg', 'Sunrise', '朝焼け', 'asayake', 55, 0, 0, { s
 const GALL = {}; for (const k in GCAT) for (const it of GCAT[k]) GALL[it.id] = it;
 const GCATS = [['plant', 'Plants', 'お花'], ['animal', 'Animals', '動物'], ['decor', 'Decor', '飾り'], ['bg', 'Scenery', '景色'], ['music', 'Music', '音楽']];
 function gfresh() { return { t: 0, spent: 0, own: { meadow: 1, morning: 1 }, bg: 'meadow', tr: 'morning', bonus: 0, p: [['bauer', 50, 82, 1], ['clover', 22, 90, 2], ['daisy', 79, 88, 3]] }; }
-const coinsNow = () => Math.max(0, points(stats()) - S.g.spent + (S.g.bonus || 0));
+const studyCoins = () => Math.floor(points(stats()) / 2);
+const coinsNow = () => Math.max(0, studyCoins() - S.g.spent + (S.g.bonus || 0));
+const gainC = (a, b) => Math.max(0, Math.round(a - b)) / 2;
+function coinMig() { if (S.g && !S.g.m2) { S.g.m2 = 1; S.g.bonus = (S.g.bonus || 0) + Math.ceil(points(stats()) / 2); } }
 const gSave = () => { S.g.t = Date.now(); markDirty(); };
 const coinSvg = `<svg class="coin" viewBox="0 0 48 48" aria-hidden="true">${'<circle cx="24" cy="24" r="19" fill="#ffe58f" stroke="#7a4a68" stroke-width="2.4"/><circle cx="24" cy="24" r="13.5" fill="none" stroke="#f3c64f" stroke-width="2.4"/><path d="M24 14C25 20 28 23 34 24C28 25 25 28 24 34C23 28 20 25 14 24C20 23 23 20 24 14z" fill="#fff8d6" stroke="#7a4a68" stroke-width="1.6" stroke-linejoin="round"/>'}</svg>`;
 
@@ -984,7 +1031,7 @@ function stageHTML(g, o) {
     return `<${tag} class="gi ${it.c}${sel}" ${o.mini ? '' : `data-a="gtap" data-id="${id}" aria-label="${esc(it.name)}${ui.g.arr ? ', drag to move' : ''}"`}${live}><svg viewBox="0 0 48 48" aria-hidden="true">${GA[k]()}</svg></${tag}>`;
   }).join('');
   const vis = !o.mini && ui.g.visitor ? `<button class="gi animal visitor" data-a="gvisit" aria-label="A visitor! Tap for coins" style="--w:13%;left:${ui.g.visitor.x}%;top:${ui.g.visitor.y}%;z-index:5000"><svg viewBox="0 0 48 48" aria-hidden="true">${GA[ui.g.visitor.k]()}</svg></button>` : '';
-  return `<div class="stage ${o.arr ? 'arr' : ''}" ${o.mini ? '' : 'data-a="gstage"'} style="--sky1:${bg.sky[0]};--sky2:${bg.sky[1]}"><svg class="bgart" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${BGART[bg.id]}</svg>${fxHTML(bg.id)}${items}${vis}</div>`;
+  return `<div class="stage ${o.arr ? 'arr' : ''}" ${o.mini ? '' : 'data-a="gstage"'} style="--sky1:${bg.sky[0]};--sky2:${bg.sky[1]}"><svg class="bgart" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${BGART[bg.id]}</svg>${fxHTML(bg.id)}${o.mini ? '' : liveHTML()}${items}${vis}</div>`;
 }
 const GREET = [['いらっしゃい！', 'irasshai!'], ['こんにちは！', 'konnichiwa!'], ['ゆっくりしてね', 'yukkuri shite ne'], ['いい天気だね', 'ii tenki da ne'], ['おかえり！', 'okaeri!']];
 function gbarHTML() {
@@ -1012,21 +1059,24 @@ function itemCard(it) {
   return `<div class="gitem">${art}<b>${esc(it.name)}</b><small lang="ja">${esc(it.jp)} <span class="ro">${esc(it.ro)}</span></small>${btn}${short ? `<small class="need">${it.p - c} more coins</small>` : ''}</div>`;
 }
 function gardenView() {
-  const U = ui.g, g = S.g, c = coinsNow();
-  const gl = U.greet || (U.greet = bl('garden', 'chat'));
-  const musicPanel = U.cat === 'music' ? `<div class="panel set" style="margin-top:12px"><div class="field"><label id="mvl">Volume<small>Saved on this device only</small></label><input id="gvol" type="range" min="0" max="100" value="${Math.round(Music.vol * 100)}" aria-labelledby="mvl"></div></div>` : '';
+  const U = ui.g, g = S.g, c = coinsNow(), F = farm();
+  if (!F.gift) { F.gift = 1; S.g.bonus = (S.g.bonus || 0) + 6; gSave(); farmSave(); }
+  const away = farmSync(); if (away && !ui.away) ui.away = away;
+  const tab = ui.ftab || 'farm', gl = U.greet || (U.greet = bl('garden', 'chat')), w = weatherNow(), tod = todOf();
+  const tabs = `<div class="seg" role="tablist">${[['farm', 'Farm'], ['orders', 'Orders'], ['shop', 'Upgrades'], ['decor', 'Decor']].map(([k, n]) => `<button data-a="ftab" data-v="${k}" aria-pressed="${tab === k}">${n}</button>`).join('')}</div>`;
+  const boost = studyBoost() ? '<p class="note fboost">☀ Study boost on: plants and dishes you start now are 25% faster.</p>' : '<p class="note fboost">Review a few cards for a study boost: plants and dishes started in the next day grow 25% faster.</p>';
+  const awayHTML = ui.away ? `<div class="panel"><span class="label">While you were away</span><p>${Object.entries(ui.away).map(([id, n]) => `+${n} ${esc(FI(id).n.toLowerCase())}`).join(', ')}</p><button class="btn" data-a="fawayx">OK</button></div>` : '';
   return `${header()}${gseg('garden')}
   <div class="gtop"><div class="bauer-say"><button class="bchat" data-a="bchat" aria-label="Talk to Bauer"><img class="mascot lg" src="bauer-sweet.jpg" alt="Bauer" onerror="this.style.display='none'"></button>${bubble(gl, 'g' + (U.gk | 0))}</div>
     <div class="gcoins" role="status" aria-label="${c} coins">${coinSvg}<b>${c}</b></div></div>
   <div class="gctl"><button class="btn" data-a="garr" aria-pressed="${U.arr}">${U.arr ? 'Arranging…' : 'Arrange'}</button>
-    <button class="btn" data-a="gmusic" aria-pressed="${Music.on}" aria-label="Garden music">♪ ${Music.on ? 'Music on' : 'Music off'}</button>
-    <button class="btn" data-a="gshot">Share picture</button></div>
-  ${stageHTML(g, { arr: U.arr })}
+    <button class="btn" data-a="gmusic" aria-pressed="${Music.on}" aria-label="Garden music">♪ ${Music.on ? 'On' : 'Off'}</button>
+    <button class="btn" data-a="gweather" aria-label="Weather">${({ auto: '⛅ Auto', clear: '☀ Clear', rain: '☔ Rain', petals: '🌸 Petals', snow: '❄ Snow' })[ui.weather || 'auto']}</button>
+    <button class="btn" data-a="gshot">Share</button></div>
+  <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
-  <div class="sect" style="margin-top:12px"><h2 class="label">Shop</h2><span class="meta">Earn coins by studying</span></div>
-  <div class="filters gcats" role="tablist">${GCATS.map(([k, n, j]) => `<button class="pill" role="tab" data-a="gcat" data-v="${k}" aria-pressed="${U.cat === k}">${n}</button>`).join('')}</div>
-  <div class="gshop">${GCAT[U.cat].map(itemCard).join('')}</div>${musicPanel}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Put something away and you get its coins back.</p><p class="note" style="margin-top:6px;opacity:.6">Build v21${window.FBAuth ? ' · web' : ''}</p>`;
+  ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v22${window.FBAuth ? ' · web' : ''}</p>`;
 }
 function homeGardenCard() {
   return `<button class="gcard" data-a="tab" data-v="garden" aria-label="Open your garden"><div class="gmini">${stageHTML(S.g, { mini: true })}</div>
@@ -1113,8 +1163,8 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const plainJ = f => f.replace(/\{([^|{}]+)\|[^|{}]+\}/g, '$1');
 const fmtTime = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function rollGift() {
-  if (Math.random() > .2) return 0;
-  const amt = 5 + Math.floor(Math.random() * 11); S.g.bonus = (S.g.bonus || 0) + amt; gSave(); return amt;
+  if (Math.random() > .15) return 0;
+  const amt = 3 + Math.floor(Math.random() * 6); S.g.bonus = (S.g.bonus || 0) + amt; gSave(); return amt;
 }
 const giftHTML = n => n ? `<span class="gain gift">${coinSvg}Bauer dug up ${n} bonus coins!</span>` : '';
 const trickyIds = () => Object.keys(S.cards).filter(id => BY[id] && S.cards[id][3] >= 2 && S.cards[id][2] < 4);
@@ -1231,7 +1281,7 @@ function grade(g) {
   else { s.done++; s.combo++; toast(g === 3); buzz(10); }
   s.revealed = false;
   markDirty();
-  if (!s.queue.length) { s.gain = points(stats()) - s.p0; s.gift = rollGift(); s.say = bl('done', s.again >= 5 ? 'hard' : s.done < 10 ? 'small' : s.done < 30 ? 'mid' : 'big'); s.key = 'd' + Date.now(); ui.view = 'done'; }
+  if (!s.queue.length) { s.gain = gainC(points(stats()), s.p0); s.gift = rollGift(); s.say = bl('done', s.again >= 5 ? 'hard' : s.done < 10 ? 'small' : s.done < 30 ? 'mid' : 'big'); s.key = 'd' + Date.now(); ui.view = 'done'; }
   render();
   if (ui.view === 'done') setTimeout(() => celebrate(newStickers()), 450);
 }
@@ -1510,7 +1560,7 @@ function finishMock(timeout) {
   for (let i = r.i; i < r.qs.length; i++) { r.qs[i].ok = false; r.missed.push(r.qs[i].id); }
   r.i = r.qs.length; r.mock.used = Date.now() - r.mock.start; r.mock.timeout = !!timeout;
   dayRec().q = (dayRec().q || 0) + r.score; if (r.score === r.qs.length) dayRec().pq = (dayRec().pq || 0) + 1;
-  r.gain = points(stats()) - r.p0; r.gift = r.score ? rollGift() : 0; markDirty(); ui.view = 'qresult'; render();
+  r.gain = gainC(points(stats()), r.p0); r.gift = r.score ? rollGift() : 0; markDirty(); ui.view = 'qresult'; render();
   setTimeout(() => celebrate(newStickers()), 450);
 }
 function mockBreak(r) {
@@ -1527,7 +1577,7 @@ function nextQ() {
   if (r.i >= r.qs.length) {
     const perfect = r.score === r.qs.length && r.qs.length >= 5;
     if (perfect) dayRec().pq = (dayRec().pq || 0) + 1;
-    r.gain = points(stats()) - r.p0; r.gift = r.score ? rollGift() : 0; markDirty(); ui.view = 'qresult'; render();
+    r.gain = gainC(points(stats()), r.p0); r.gift = r.score ? rollGift() : 0; markDirty(); ui.view = 'qresult'; render();
     setTimeout(() => celebrate(newStickers()), 450); return;
   }
   render();
@@ -1611,7 +1661,7 @@ function cjNext() {
 }
 function finishDrill(r) {
   r.done = true; dayRec().q = (dayRec().q || 0) + r.score; if (r.score === r.qs.length) dayRec().pq = (dayRec().pq || 0) + 1;
-  markDirty(); r.gain = points(stats()) - r.p0; render(); window.scrollTo(0, 0);
+  markDirty(); r.gain = gainC(points(stats()), r.p0); render(); window.scrollTo(0, 0);
   setTimeout(() => celebrate(newStickers()), 450);
 }
 const drillSetupPill = (o, k, v, label) => `<button class="pill" data-a="uset" data-o="${o}" data-f="${k}" data-v="${v}" aria-pressed="${ui[o][k] === v}">${label}</button>`;
@@ -2027,21 +2077,21 @@ function mineSave() {
 /* ---------- Bauer's farm ---------- */
 const FARM = {
   crops: {
-    carrot: { n: 'Carrot', jp: 'にんじん', ro: 'ninjin', seed: 1, ms: 120e3, y: 2, sell: 1 },
-    strawberry: { n: 'Strawberry', jp: 'いちご', ro: 'ichigo', seed: 3, ms: 300e3, y: 2, sell: 2 },
-    rice: { n: 'Rice', jp: 'おこめ', ro: 'okome', seed: 4, ms: 900e3, y: 3, sell: 2 },
-    tomato: { n: 'Tomato', jp: 'トマト', ro: 'tomato', seed: 6, ms: 1800e3, y: 3, sell: 3 },
-    sweetpotato: { n: 'Sweet potato', jp: 'さつまいも', ro: 'satsumaimo', seed: 8, ms: 3600e3, y: 3, sell: 4 },
-    pumpkin: { n: 'Pumpkin', jp: 'かぼちゃ', ro: 'kabocha', seed: 12, ms: 7200e3, y: 2, sell: 9 },
+    carrot: { n: 'Carrot', jp: 'にんじん', ro: 'ninjin', seed: 1, ms: 300e3, y: 2, sell: 1 },
+    strawberry: { n: 'Strawberry', jp: 'いちご', ro: 'ichigo', seed: 3, ms: 720e3, y: 2, sell: 2 },
+    rice: { n: 'Rice', jp: 'おこめ', ro: 'okome', seed: 4, ms: 2400e3, y: 3, sell: 2 },
+    tomato: { n: 'Tomato', jp: 'トマト', ro: 'tomato', seed: 6, ms: 5400e3, y: 3, sell: 3 },
+    sweetpotato: { n: 'Sweet potato', jp: 'さつまいも', ro: 'satsumaimo', seed: 8, ms: 10800e3, y: 3, sell: 4 },
+    pumpkin: { n: 'Pumpkin', jp: 'かぼちゃ', ro: 'kabocha', seed: 12, ms: 21600e3, y: 2, sell: 9 },
   },
   recipes: {
-    soup: { n: 'Carrot soup', jp: 'にんじんスープ', ro: 'ninjin suupu', need: { carrot: 3 }, ms: 120e3, sell: 8 },
-    onigiri: { n: 'Rice ball', jp: 'おにぎり', ro: 'onigiri', need: { rice: 2 }, ms: 180e3, sell: 8 },
-    jam: { n: 'Strawberry jam', jp: 'いちごジャム', ro: 'ichigo jamu', need: { strawberry: 4 }, ms: 240e3, sell: 16 },
-    juice: { n: 'Tomato juice', jp: 'トマトジュース', ro: 'tomato juusu', need: { tomato: 3 }, ms: 360e3, sell: 14 },
-    yakiimo: { n: 'Roast sweet potato', jp: 'やきいも', ro: 'yakiimo', need: { sweetpotato: 2 }, ms: 480e3, sell: 14 },
-    curry: { n: 'Curry rice', jp: 'カレーライス', ro: 'karee raisu', need: { carrot: 2, sweetpotato: 1, rice: 2 }, ms: 900e3, sell: 24 },
-    pie: { n: 'Pumpkin pie', jp: 'パンプキンパイ', ro: 'panpukin pai', need: { pumpkin: 2, carrot: 2 }, ms: 1200e3, sell: 34 },
+    soup: { n: 'Carrot soup', jp: 'にんじんスープ', ro: 'ninjin suupu', need: { carrot: 3 }, ms: 240e3, sell: 8 },
+    onigiri: { n: 'Rice ball', jp: 'おにぎり', ro: 'onigiri', need: { rice: 2 }, ms: 360e3, sell: 8 },
+    jam: { n: 'Strawberry jam', jp: 'いちごジャム', ro: 'ichigo jamu', need: { strawberry: 4 }, ms: 480e3, sell: 16 },
+    juice: { n: 'Tomato juice', jp: 'トマトジュース', ro: 'tomato juusu', need: { tomato: 3 }, ms: 720e3, sell: 14 },
+    yakiimo: { n: 'Roast sweet potato', jp: 'やきいも', ro: 'yakiimo', need: { sweetpotato: 2 }, ms: 960e3, sell: 14 },
+    curry: { n: 'Curry rice', jp: 'カレーライス', ro: 'karee raisu', need: { carrot: 2, sweetpotato: 1, rice: 2 }, ms: 1800e3, sell: 24 },
+    pie: { n: 'Pumpkin pie', jp: 'パンプキンパイ', ro: 'panpukin pai', need: { pumpkin: 2, carrot: 2 }, ms: 2400e3, sell: 34 },
   },
 };
 const FUP = {
@@ -2052,9 +2102,9 @@ const FUP = {
   c: { n: 'Chef Squirrel', jp: 'りす', ro: 'risu', max: 1, cost: [150], d: () => 'Squirrel collects dishes and keeps cooking the same recipe' },
 };
 const FGOALS = [
-  ['harv', 'Harvest', 'crops', [10, 40, 120, 300], [10, 25, 60, 120]],
-  ['cooked', 'Cook', 'dishes', [3, 12, 30, 80], [15, 35, 70, 140]],
-  ['done', 'Finish', 'orders', [2, 8, 20, 50], [20, 50, 100, 200]],
+  ['harv', 'Harvest', 'crops', [10, 40, 120, 300], [5, 12, 30, 60]],
+  ['cooked', 'Cook', 'dishes', [3, 12, 30, 80], [8, 18, 35, 70]],
+  ['done', 'Finish', 'orders', [2, 8, 20, 50], [10, 25, 50, 100]],
 ];
 const FCUST = [['hamster', 'ハムスター', 'hamusutaa'], ['squirrel', 'りす', 'risu'], ['turtle', 'かめ', 'kame']];
 const FCOUNT = ['', 'ひとつ', 'ふたつ', 'みっつ', 'よっつ'];
@@ -2074,7 +2124,7 @@ function farm() {
   return F;
 }
 const farmSave = () => { farm().t = Date.now(); markDirty(); };
-const fSay = sub => { ui.farmSay = { l: bl('farm', sub), k: 'f' + Date.now() }; };
+const fSay = sub => { ui.g.greet = bl('farm', sub); ui.g.gk = (ui.g.gk | 0) + 1; };
 function studyBoost() { let m = 0; for (const id in S.cards) { const t = S.cards[id][5] || 0; if (t > m) m = t; } return Date.now() - m < FDAY; }
 const fDur = (ms, F) => Math.round(ms * (1 - .12 * F.up.s) * (studyBoost() ? .75 : 1));
 const fSpend = n => { if (coinsNow() < n) return false; S.g.spent += n; gSave(); return true; };
@@ -2084,7 +2134,7 @@ const fLeft = ms => { const t = Math.max(0, Math.ceil(ms / 1000)), h = Math.floo
 function newOrder(F) {
   const ids = [...Object.keys(FARM.crops), ...Object.keys(FARM.recipes)], id = ids[Math.floor(Math.random() * ids.length)];
   const dish = !!FARM.recipes[id], q = dish ? 1 + Math.floor(Math.random() * 2) : 2 + Math.floor(Math.random() * 3), it = FI(id);
-  return { w: Math.floor(Math.random() * FCUST.length), i: id, q, r: Math.round(it.sell * q * 1.6) + 2, s: Date.now() + Math.random() };
+  return { w: Math.floor(Math.random() * FCUST.length), i: id, q, r: Math.round(it.sell * q * 1.3) + 1, s: Date.now() + Math.random() };
 }
 /* catch up everything that happened while the app was closed; returns a summary */
 function farmSync() {
@@ -2130,56 +2180,92 @@ function plotArt(p) {
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(24 46) scale(.62) translate(-24 -46)">${GA[p.c]()}</g></svg>`;
 }
 const fName = (it, nl) => `<b>${esc(it.n)}</b> <small lang="ja">${it.jp} <span class="ro">${it.ro}</span></small>`;
-function farmView() {
-  const F = farm(), tab = ui.ftab || 'farm';
-  if (!F.gift) { F.gift = 1; S.g.bonus = (S.g.bonus || 0) + 8; gSave(); farmSave(); }
-  const away = farmSync(); if (away && !ui.away) ui.away = away;
-  const now = Date.now(), c = coinsNow();
-  const say = ui.farmSay || (ui.farmSay = { l: bl('farm', 'wait'), k: 'f' + now });
-  const tabs = `<div class="seg" role="tablist">${[['farm', 'Farm'], ['orders', 'Orders'], ['shop', 'Upgrades']].map(([k, n]) => `<button data-a="ftab" data-v="${k}" aria-pressed="${tab === k}">${n}</button>`).join('')}</div>`;
-  const boost = studyBoost() ? '<p class="note fboost">☀ Study boost on: crops and dishes you start now are 25% faster.</p>' : '<p class="note fboost">Review a few cards to get a study boost: plants and dishes started within the next day grow 25% faster.</p>';
-  const awayHTML = ui.away ? `<div class="panel"><span class="label">While you were away</span><p>${Object.entries(ui.away).map(([id, n]) => `+${n} ${esc(FI(id).n.toLowerCase())}`).join(', ')}</p><button class="btn" data-a="fawayx">OK</button></div>` : '';
-  let body = '';
+
+const reduceMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fxBurst(r, cols, n, txt) {
+  if (!r || reduceMo()) return; const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('i'); e.className = 'fxp'; e.setAttribute('aria-hidden', 'true'); e.style.cssText = `left:${cx}px;top:${cy}px;background:${cols[i % cols.length]}`;
+    document.body.appendChild(e); const a = i / n * 6.283 + Math.random() * .6, d = 34 + Math.random() * 30;
+    e.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d - 14}px)) scale(.2)`, opacity: 0 }], { duration: 650 + Math.random() * 200, easing: 'ease-out' }).onfinish = () => e.remove();
+  }
+  if (txt) { const t = document.createElement('b'); t.className = 'fxt'; t.textContent = txt; t.style.cssText = `left:${cx}px;top:${cy}px`; document.body.appendChild(t); t.animate([{ transform: 'translate(-50%,-30%)', opacity: 0 }, { transform: 'translate(-50%,-90%)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-190%)', opacity: 0 }], { duration: 1100, easing: 'ease-out' }).onfinish = () => t.remove(); }
+}
+function fxCoins(r, n) {
+  if (!r || reduceMo()) return; const tg = document.querySelector('.gcoins'); if (!tg) return; const t = tg.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+  for (let i = 0; i < Math.min(8, Math.max(3, n)); i++) {
+    const e = document.createElement('i'); e.className = 'fxc'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = coinSvg; document.body.appendChild(e);
+    const dx = t.left + t.width / 2 - x0, dy = t.top + t.height / 2 - y0, jx = (Math.random() - .5) * 60, jy = -20 - Math.random() * 30;
+    e.animate([{ transform: `translate(${x0}px,${y0}px) scale(.6)`, opacity: 0 }, { transform: `translate(${x0 + jx}px,${y0 + jy}px) scale(1)`, opacity: 1, offset: .25 }, { transform: `translate(${x0 + dx}px,${y0 + dy}px) scale(.5)`, opacity: .9 }], { duration: 750 + i * 70, easing: 'cubic-bezier(.5,0,.7,1)', delay: i * 60, fill: 'backwards' }).onfinish = () => { e.remove(); tg.classList.remove('bump'); void tg.offsetWidth; tg.classList.add('bump'); };
+  }
+}
+const fRect = sel => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect() : null; };
+const ph = d => `animation-delay:-${((Date.now() / 1000) % d).toFixed(2)}s`;
+const todOf = () => { const h = new Date().getHours(); return h >= 5 && h < 7 ? 'dawn' : h >= 7 && h < 16 ? 'day' : h >= 16 && h < 18 ? 'dusk' : 'night'; };
+const WEATHERS = ['auto', 'clear', 'rain', 'petals', 'snow'];
+function weatherNow() {
+  const w = ui.weather || 'auto'; if (w !== 'auto') return w;
+  const h = Math.floor(Date.now() / 36e5), r = (h * 7919 + 13) % 100, m = new Date().getMonth();
+  return r < 55 ? 'clear' : r < 72 ? 'rain' : r < 86 ? 'petals' : (m === 11 || m < 2) ? 'snow' : 'clear';
+}
+function weatherHTML(w) {
+  if (w === 'rain') return Array.from({ length: 26 }, (_, i) => `<i class="wdrop" style="left:${(i * 37 + 5) % 100}%;animation-duration:${.7 + (i % 4) * .12}s;${ph(1)}"></i>`).join('');
+  if (w === 'snow') return Array.from({ length: 26 }, (_, i) => `<i class="wflake" style="left:${(i * 41 + 9) % 100}%;width:${4 + i % 3 * 2}px;height:${4 + i % 3 * 2}px;animation-duration:${7 + i % 5}s;${ph(7 + i % 5)}"></i>`).join('');
+  if (w === 'petals') return Array.from({ length: 16 }, (_, i) => `<i class="wpetal" style="left:${(i * 53 + 11) % 100}%;animation-duration:${8 + i % 4 * 2}s;${ph(8 + i % 4 * 2)}"></i>`).join('');
+  return '';
+}
+function liveHTML() {
+  const bf = [[18, 30, 0], [64, 22, 1.7]].map(([x, y, d], i) => `<svg class="bfly" viewBox="0 0 24 16" style="left:${x}%;top:${y}%;animation-duration:${14 + i * 5}s;${ph(14 + i * 5)}" aria-hidden="true"><g class="bw"><ellipse cx="7" cy="6" rx="6" ry="5" fill="${i ? '#bfe3ff' : '#ffc9da'}"/><ellipse cx="17" cy="6" rx="6" ry="5" fill="${i ? '#d9ccff' : '#ffd9a8'}"/></g><rect x="11.2" y="3" width="1.6" height="10" rx=".8" fill="#6b4a5e"/></svg>`).join('');
+  return `<div class="sun" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>${bf}`;
+}
+function fieldHTML() {
+  const F = farm(), now = Date.now(), c = coinsNow(), night = todOf() === 'night';
+  const plots = F.plots.map((p, i) => {
+    const d0 = `style="--i:${i};${ph(3.4 + i % 3 * .5)}"`;
+    if (!p) return `<button class="plot empty" ${d0} data-a="fplot" data-i="${i}" aria-pressed="${ui.farmSel === i}" aria-label="Empty plot, tap to plant"><i class="mound"></i><span class="plus">＋</span></button>`;
+    const cr = FARM.crops[p.c], d = p.d || cr.ms, ready = now - p.t >= d;
+    return `<button class="plot ${ready ? 'ready' : ''}" ${d0} data-a="fplot" data-i="${i}" aria-label="${esc(cr.n)}, ${ready ? 'ready to harvest' : 'growing'}"><i class="mound"></i>${plotArt(p)}${ready ? '<em class="sparkle">✦</em><small class="chip hv">Harvest!</small>' : `<small class="chip" data-ft="${p.t + d}">${fLeft(p.t + d - now)}</small>`}</button>`;
+  }).join('');
+  const seeds = ui.farmSel != null && !F.plots[ui.farmSel] ? `<div class="seedbox"><span class="label">Choose a seed</span>${Object.entries(FARM.crops).map(([id, cr]) => `<button class="frow" data-a="fplant" data-c="${id}" ${c < cr.seed ? 'aria-disabled="true"' : ''}>${fArt(id)}<span>${fName(cr)}<br><small>${fLeft(fDur(cr.ms, F))} · gives ${cr.y} · sells ${cr.sell} each</small></span><span class="gcoinchip">${coinSvg}${cr.seed}</span></button>`).join('')}</div>` : '';
+  return `<div class="farmfield"><div class="plots">${plots}</div><div class="lane"><div class="walker ${night ? 'zz' : ''}" style="${ph(34)}"><svg viewBox="0 0 48 48" aria-hidden="true">${GA.bauer()}</svg>${night ? '<b class="zzz">z</b>' : ''}</div></div>${seeds}</div>`;
+}
+function farmPane(tab) {
+  const F = farm(), now = Date.now(), c = coinsNow();
   if (tab === 'farm') {
-    const plots = F.plots.map((p, i) => {
-      if (!p) return `<button class="plot" data-a="fplot" data-i="${i}" aria-pressed="${ui.farmSel === i}" aria-label="Empty plot, tap to plant"><span class="plus">＋</span><small>Plant</small></button>`;
-      const cr = FARM.crops[p.c], d = p.d || cr.ms, ready = now - p.t >= d;
-      return `<button class="plot ${ready ? 'ready' : ''}" data-a="fplot" data-i="${i}" aria-label="${esc(cr.n)}, ${ready ? 'ready to harvest' : 'growing'}">${plotArt(p)}${ready ? '<small><b>Harvest!</b></small>' : `<small data-ft="${p.t + d}">${fLeft(p.t + d - now)}</small>`}</button>`;
-    }).join('');
-    const seeds = ui.farmSel != null && !F.plots[ui.farmSel] ? `<div class="panel"><span class="label">Choose a seed</span>${Object.entries(FARM.crops).map(([id, cr]) => `<button class="frow" data-a="fplant" data-c="${id}" ${c < cr.seed ? 'aria-disabled="true"' : ''}>${fArt(id)}<span>${fName(cr)}<br><small>${fLeft(fDur(cr.ms, F))} · gives ${cr.y} · sells ${cr.sell} each</small></span><span class="gcoinchip">${coinSvg}${cr.seed}</span></button>`).join('')}</div>` : '';
     const items = Object.keys(F.inv).filter(id => F.inv[id] > 0 && FI(id));
-    const inv = `<div class="panel"><span class="label">Basket</span>${items.length ? items.map(id => { const it = FI(id), n = F.inv[id]; return `<div class="frow">${fArt(id)}<span>${fName(it)} ×${n}</span><button class="btn" data-a="fsell" data-id="${id}">Sell ${coinSvg}${it.sell * n}</button></div>`; }).join('') : '<p class="note">Nothing yet. Plant something and check back later.</p>'}</div>`;
+    const inv = `<div class="panel"><span class="label">Basket</span>${items.length ? items.map(id => { const it = FI(id), n = F.inv[id]; return `<div class="frow">${fArt(id)}<span>${fName(it)} ×${n}</span><button class="btn" data-a="fsell" data-id="${id}">Sell ${coinSvg}${it.sell * n}</button></div>`; }).join('') : '<p class="note">Nothing yet. Tap an empty plot in the field to plant something.</p>'}</div>`;
     const spots = 1 + F.up.k, kits = F.kits.map((k, i) => { const r = FARM.recipes[k.r], d = fKitMs(k), ready = now - k.t >= d; return `<div class="frow">${fArt(k.r)}<span>${fName(r)}<br><small>${ready ? 'Ready!' : 'Cooking… <span data-ft="' + (k.t + d) + '">' + fLeft(k.t + d - now) + '</span>'}</small></span>${ready ? `<button class="btn primary" data-a="fcollect" data-i="${i}">Collect</button>` : ''}</div>`; }).join('');
     const free = F.kits.length < spots;
     const kitchen = `<div class="panel"><span class="label">Bauer’s kitchen · ${F.kits.length}/${spots}${F.up.c ? ' · 🐿 Chef' : ''}</span>${kits}${Object.entries(FARM.recipes).map(([id, r]) => `<div class="frow">${fArt(id)}<span>${fName(r)}<br><small>${Object.entries(r.need).map(([k, n]) => n + ' ' + FARM.crops[k].n.toLowerCase()).join(' + ')} · ${fLeft(fDur(r.ms, F))} · sells ${r.sell}</small></span><button class="btn" data-a="fcraft" data-r="${id}" ${fCan(r, F) && free ? '' : 'disabled'}>Make</button></div>`).join('')}</div>`;
-    body = `<div class="plots">${plots}</div>${seeds}${inv}${kitchen}`;
-  } else if (tab === 'orders') {
+    return inv + kitchen;
+  }
+  if (tab === 'orders') {
     const orders = F.orders.map((o, i) => { const it = FI(o.i), cu = FCUST[o.w], have = F.inv[o.i] || 0, ok = have >= o.q;
       return `<div class="order"><svg viewBox="0 0 48 48" class="cust" aria-hidden="true">${GA[cu[0]]()}</svg><div><b lang="ja"><span class="nw">${it.jp}を</span> <span class="nw">${FCOUNT[o.q] || o.q + 'こ'}</span> <span class="nw">ください</span></b><br><small class="ro">${it.ro} o ${FCOUNTRO[o.q] || o.q + ' ko'} kudasai</small>${ui.farmEn ? `<br><small>“${o.q} ${esc(it.n.toLowerCase())}, please” — ${cu[1]} <span class="ro">${cu[2]}</span></small>` : ''}<br><small>You have ${have}/${o.q}</small></div><button class="btn ${ok ? 'primary' : ''}" data-a="fdeliver" data-i="${i}" ${ok ? '' : 'disabled'}>${coinSvg}${o.r}</button></div>`; }).join('');
     const goals = FGOALS.map(([k, v, what, tg, rw]) => { const have = F[k] || 0, ci = tg.findIndex((_, j) => !F.cl[k + j]); if (ci < 0) return `<div class="frow"><span></span><span><b>${v} ${what}</b><br><small>All goals done</small></span><span></span></div>`; const ok = have >= tg[ci];
       return `<div class="frow"><span class="goalico">★</span><span><b>${v} ${tg[ci]} ${what}</b><br><small>${Math.min(have, tg[ci])}/${tg[ci]}</small></span><button class="btn ${ok ? 'primary' : ''}" data-a="fgoal" data-k="${k}" data-j="${ci}" ${ok ? '' : 'disabled'}>${coinSvg}${rw[ci]}</button></div>`; }).join('');
-    body = `<div class="panel"><span class="label">Order board</span><p class="note">Read each request in Japanese to see what the customer wants.</p>${orders}<button class="linkbtn" data-a="fen">${ui.farmEn ? 'Hide English' : 'Show English'}</button></div><div class="panel"><span class="label">Goals</span>${goals}</div>`;
-  } else {
+    return `<div class="panel"><span class="label">Order board</span><p class="note">Read each request in Japanese to see what the customer wants.</p>${orders}<button class="linkbtn" data-a="fen">${ui.farmEn ? 'Hide English' : 'Show English'}</button></div><div class="panel"><span class="label">Goals</span>${goals}</div>`;
+  }
+  if (tab === 'shop') {
     const ups = Object.entries(FUP).map(([k, u]) => { const l = F.up[k], maxed = l >= u.max, cost = u.cost[l];
       return `<div class="frow"><span class="goalico">${k === 'h' ? '🐶' : k === 'c' ? '🐿' : k === 'p' ? '🌱' : k === 's' ? '✨' : '🍳'}</span><span><b>${u.n}</b> <small lang="ja">${u.jp} <span class="ro">${u.ro}</span></small><br><small>${maxed ? 'Maxed out' : u.d(l)}</small></span>${maxed ? '' : `<button class="btn" data-a="fup" data-k="${k}" ${c < cost ? 'disabled' : ''}>${coinSvg}${cost}</button>`}</div>`; }).join('');
     const known = new Set(S.own.filter(o => !o.x).map(o => o.w)), all = [...Object.values(FARM.crops), ...Object.values(FARM.recipes)], newW = all.filter(i => !known.has(i.jp)).length;
-    body = `<div class="panel"><span class="label">Upgrades</span>${ups}</div><div class="panel"><span class="label">Farm words</span><p class="note">Every crop and dish is a Japanese word. Add them to <b>My cards</b> to study them.</p><button class="btn" data-a="fwords" ${newW ? '' : 'disabled'}>${newW ? 'Add ' + newW + ' words to My cards' : 'All farm words added'}</button></div>`;
+    return `<div class="panel"><span class="label">Upgrades</span>${ups}</div><div class="panel"><span class="label">Farm words</span><p class="note">Every crop and dish is a Japanese word. Add them to <b>My cards</b> to study them.</p><button class="btn" data-a="fwords" ${newW ? '' : 'disabled'}>${newW ? 'Add ' + newW + ' words to My cards' : 'All farm words added'}</button></div>`;
   }
-  return `${header()}${gseg('farm')}
-  <div class="gtop"><div class="bauer-say"><img class="mascot lg" src="bauer-happy.jpg" alt="Bauer" onerror="this.style.display='none'">${bubble(say.l, say.k)}</div><div class="gcoins" role="status" aria-label="${c} coins">${coinSvg}<b>${c}</b></div></div>
-  ${tabs}${boost}${awayHTML}${body}
-  <p class="note" style="margin-top:12px">Plants and cooking keep going while the app is closed. Coins come from studying; the farm turns them into more coins.</p>`;
+  const U = ui.g, musicPanel = U.cat === 'music' ? `<div class="panel set" style="margin-top:12px"><div class="field"><label id="mvl">Volume<small>Saved on this device only</small></label><input id="gvol" type="range" min="0" max="100" value="${Math.round(Music.vol * 100)}" aria-labelledby="mvl"></div></div>` : '';
+  return `<div class="filters gcats" role="tablist">${GCATS.map(([k, n, j]) => `<button class="pill" role="tab" data-a="gcat" data-v="${k}" aria-pressed="${U.cat === k}">${n}</button>`).join('')}</div><div class="gshop">${GCAT[U.cat].map(itemCard).join('')}</div>${musicPanel}<p class="note" style="margin-top:12px">Put something away and you get its coins back.</p>`;
 }
+function farmView() { return gardenView(); }
 function farmPlot(i) {
   const F = farm(), p = F.plots[i];
   if (!p) { ui.farmSel = ui.farmSel === i ? null : i; render(); return; }
   const cr = FARM.crops[p.c]; if (Date.now() - p.t < (p.d || cr.ms)) return;
-  F.inv[p.c] = (F.inv[p.c] || 0) + cr.y; F.harv += cr.y; F.plots[i] = null; fSay('harvest'); farmSave(); render();
+  const r0 = fRect(`.plot[data-i="${i}"]`); F.inv[p.c] = (F.inv[p.c] || 0) + cr.y; F.harv += cr.y; F.plots[i] = null; fSay('harvest'); farmSave(); render(); fxBurst(r0, ['#ffd86b', '#ff9fb8', '#a8e6cf', '#fff'], 12, '+' + cr.y);
 }
 function farmPlant(id) {
   const F = farm(), cr = FARM.crops[id], i = ui.farmSel; if (!cr || i == null || F.plots[i]) return;
   if (!fSpend(cr.seed)) { fSay('poor'); render(); return; }
-  F.plots[i] = { c: id, t: Date.now(), d: fDur(cr.ms, F) }; ui.farmSel = null; fSay('plant'); farmSave(); render();
+  const r0 = fRect(`.plot[data-i="${i}"]`); F.plots[i] = { c: id, t: Date.now(), d: fDur(cr.ms, F) }; ui.farmSel = null; fSay('plant'); farmSave(); render(); fxBurst(r0, ['#a8744e', '#c99a6a', '#8fd9b6'], 9);
 }
 function farmCraft(id) {
   const F = farm(), r = FARM.recipes[id]; if (!r || F.kits.length >= 1 + F.up.k || !fCan(r, F)) return;
@@ -2188,19 +2274,19 @@ function farmCraft(id) {
 }
 function farmCollect(i) {
   const F = farm(), k = F.kits[i]; if (!k || Date.now() - k.t < fKitMs(k)) return;
-  F.inv[k.r] = (F.inv[k.r] || 0) + 1; F.cooked++; F.kits.splice(i, 1); fSay('harvest'); farmSave(); render();
+  const r0 = fRect(`[data-a="fcollect"][data-i="${i}"]`); F.inv[k.r] = (F.inv[k.r] || 0) + 1; F.cooked++; F.kits.splice(i, 1); fSay('harvest'); farmSave(); render(); fxBurst(r0, ['#ffd86b', '#ffb067', '#fff'], 10, '+1');
 }
 function farmSell(id) {
   const F = farm(), n = F.inv[id] || 0, it = FI(id); if (!n || !it) return;
-  F.inv[id] = 0; S.g.bonus = (S.g.bonus || 0) + it.sell * n; gSave(); fSay('sell'); farmSave(); render();
+  const r0 = fRect(`[data-a="fsell"][data-id="${id}"]`); F.inv[id] = 0; S.g.bonus = (S.g.bonus || 0) + it.sell * n; gSave(); fSay('sell'); farmSave(); render(); fxCoins(r0, it.sell * n);
 }
 function farmDeliver(i) {
   const F = farm(), o = F.orders[i]; if (!o || (F.inv[o.i] || 0) < o.q) return;
-  F.inv[o.i] -= o.q; S.g.bonus = (S.g.bonus || 0) + o.r; gSave(); F.done++; F.orders[i] = newOrder(F); fSay('order'); farmSave(); render();
+  const r0 = fRect(`[data-a="fdeliver"][data-i="${i}"]`); F.inv[o.i] -= o.q; S.g.bonus = (S.g.bonus || 0) + o.r; gSave(); F.done++; F.orders[i] = newOrder(F); fSay('order'); farmSave(); render(); fxCoins(r0, o.r);
 }
 function farmGoal(k, j) {
   const F = farm(), g = FGOALS.find(x => x[0] === k); if (!g || F.cl[k + j] || (F[k] || 0) < g[3][j]) return;
-  F.cl[k + j] = 1; S.g.bonus = (S.g.bonus || 0) + g[4][j]; gSave(); fSay('goal'); farmSave(); render();
+  const r0 = fRect(`[data-a="fgoal"][data-k="${k}"]`); F.cl[k + j] = 1; S.g.bonus = (S.g.bonus || 0) + g[4][j]; gSave(); fSay('goal'); farmSave(); render(); fxCoins(r0, g[4][j]);
 }
 function farmUp(k) {
   const F = farm(), u = FUP[k], l = F.up[k]; if (!u || l >= u.max || !fSpend(u.cost[l])) return;
@@ -2215,10 +2301,10 @@ function farmWords() {
   rebuildOwn(); markDirty(); render();
 }
 function farmTick() {
-  if (ui.view !== 'farm') return;
+  if (ui.view !== 'garden' && ui.view !== 'farm') return;
   const now = Date.now(); let flip = false;
   document.querySelectorAll('[data-ft]').forEach(el => { const left = +el.dataset.ft - now; if (left <= 0) flip = true; else el.textContent = fLeft(left); });
-  if (flip) { fSay('ready'); render(); }
+  if (flip) { const gn = farmSync(); fSay('ready'); render(); }
 }
 setInterval(farmTick, 1000);
 function cardTitle(c) { return c.t === 'k' ? c.c : c.t === 'g' ? c.p : c.t === 'p' ? plainJ(c.f) : c.w; }
@@ -2381,7 +2467,7 @@ function browseList() {
   $('#list').innerHTML = `<p class="count">${rows.length} card${rows.length === 1 ? '' : 's'}</p><div class="rows">${html || `<p class="msg">Nothing matches.${q ? `<br><br><button class="btn" data-a="minenew" data-q="${esc(b.q.trim())}">Add “${esc(b.q.trim())}” to my cards</button>` : ''}</p>`}</div>` +
     (rows.length > shown.length ? `<p style="text-align:center;margin-top:12px"><button class="btn" data-a="more">Show more</button></p>` : '');
 }
-const gseg = cur => `<div class="seg" role="tablist"><button data-a="tab" data-v="garden" aria-pressed="${cur === 'garden'}">Garden</button><button data-a="tab" data-v="farm" aria-pressed="${cur === 'farm'}">Farm</button><button data-a="tab" data-v="stickers" aria-pressed="${cur === 'stickers'}">Stickers</button></div>`;
+const gseg = cur => `<div class="seg" role="tablist"><button data-a="tab" data-v="garden" aria-pressed="${cur === 'garden'}">Garden</button><button data-a="tab" data-v="stickers" aria-pressed="${cur === 'stickers'}">Stickers</button></div>`;
 const prSeg = () => `<div class="seg" role="tablist"><button data-a="prseg" data-v="quiz" aria-pressed="${ui.pr === 'quiz'}">Quizzes</button><button data-a="prseg" data-v="read" aria-pressed="${ui.pr === 'read'}">Reading</button><button data-a="prseg" data-v="cj" aria-pressed="${ui.pr === 'cj'}">Verbs</button><button data-a="prseg" data-v="bd" aria-pressed="${ui.pr === 'bd'}">Build</button></div>`;
 function stickersView() {
   const st = stats(), have = STICKERS.filter(s => unlocked(s, st)).length;
@@ -2437,6 +2523,7 @@ function render() {
   document.documentElement.classList.toggle('hide-ro', !S.settings.romaji);
   const root = $('#root'), tabs = $('#tabs'), v = ui.view;
   const views = { home: homeView, study: studyView, done: doneView, empty: emptyView, quiz: quizSetup, quizrun: quizRun, wrun: writeRun, progress: progressView, mine: mineView, farm: farmView, qresult: quizResult, readrun: readRun, cjrun: cjRun, bdrun: bdRun, browse: browseView, stickers: stickersView, garden: gardenView, settings: settingsView };
+  coinMig();
   root.innerHTML = views[v]();
   tabs.hidden = NOTABS.includes(v);
   if (!tabs.hidden) {
@@ -2478,6 +2565,7 @@ document.addEventListener('click', e => {
   if (a === 'ben') { Bau.en = !Bau.en; Bau.save(); render(); return; }
   if (a === 'gput') { const i = S.g.p.findIndex(q => q[3] === ui.g.sel); if (i >= 0) { S.g.spent = Math.max(0, S.g.spent - GALL[S.g.p[i][0]].p); S.g.p.splice(i, 1); ui.g.sel = null; gSave(); render(); } return; }
   if (a === 'mock') { startMock(); return; }
+  if (a === 'gweather') { ui.weather = WEATHERS[(WEATHERS.indexOf(ui.weather || 'auto') + 1) % WEATHERS.length]; render(); return; }
   if (a === 'fplot') { farmPlot(+el.dataset.i); return; }
   if (a === 'fplant') { farmPlant(el.dataset.c); return; }
   if (a === 'fcraft') { farmCraft(el.dataset.r); return; }
@@ -2532,7 +2620,7 @@ document.addEventListener('click', e => {
   if (a === 'shotshare') { shotShare(); return; }
   if (a === 'tricky') { startSession('tricky'); return; }
   if (a === 'speakq') { const r = ui.qz.run; if (r) speak(spokenOf(BY[r.qs[r.i].id])); return; }
-  if (a === 'gvisit') { const amt = RARE_V.includes(ui.g.visitor.k) ? 8 + Math.floor(Math.random() * 8) : 2 + Math.floor(Math.random() * 5); S.g.bonus = (S.g.bonus || 0) + amt; ui.g.visitor = null; buzz(20); gSave(); gToast('+' + amt, 'coins'); render(); return; }
+  if (a === 'gvisit') { const amt = RARE_V.includes(ui.g.visitor.k) ? 4 + Math.floor(Math.random() * 5) : 1 + Math.floor(Math.random() * 3); S.g.bonus = (S.g.bonus || 0) + amt; ui.g.visitor = null; buzz(20); gSave(); gToast('+' + amt, 'coins'); render(); return; }
   if (a === 'gcat') { ui.g.cat = el.dataset.v; render(); return; }
   if (a === 'gbuy') { gBuy(el.dataset.id); return; }
   if (a === 'gmusic') { Music.on = !Music.on; Music.save(); if (Music.on) gSayB('music'); render(); return; }
