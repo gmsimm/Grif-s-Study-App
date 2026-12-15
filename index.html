@@ -514,11 +514,11 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 @keyframes psway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 @keyframes pready { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7%) scale(1.07, .96); } }
 .lane { position: relative; height: 34px; margin-top: 4px; }
-.walker { position: absolute; bottom: 0; left: 0; width: 13%; animation: walk 34s linear infinite; pointer-events: none; }
-.walker svg { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: wturn 34s steps(1) infinite, bob .5s ease-in-out infinite; }
-.walker.zz { animation-play-state: paused; } .walker.zz svg { animation: none; }
+.walker { position: absolute; bottom: 0; left: 0; width: 13%; animation: walk 48s linear infinite; pointer-events: none; }
+.wb { display: block; animation: bob .7s ease-in-out infinite; }
+.walker svg { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: wturn 48s steps(1) infinite; }
 .walker .zzz { position: absolute; right: -4px; top: -6px; color: #fff; font-size: .9rem; animation: zup 2s ease-in-out infinite; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
-@keyframes walk { 0% { left: 1%; } 50% { left: 86%; } 100% { left: 1%; } }
+@keyframes walk { 0% { left: 1%; } 49.5% { left: 86%; } 50% { left: 86%; } 99.5% { left: 1%; } 100% { left: 1%; } }
 @keyframes wturn { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
 @keyframes zup { 0%, 100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-8px); opacity: 1; } }
 .seedbox { margin-top: 6px; padding: 8px 10px 10px; border-radius: 18px; background: rgba(255,255,255,.92); }
@@ -528,7 +528,7 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 .fxc svg { width: 100%; height: 100%; }
 .gcoins.bump { animation: cbump .35s ease-out; }
 @keyframes cbump { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .plot svg, .walker, .walker svg, .bfly, .bfly .bw, .wdrop, .wflake, .wpetal, .stage .sun, .stage .moon { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .plot svg, .walker, .walker svg, .bfly, .bfly .bw, .wb, .wdrop, .wflake, .wpetal, .stage .sun, .stage .moon { animation: none !important; } }
 .linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: .85rem; cursor: pointer; padding: 6px; width: 100%; }
 .trwrap { width: min(100%, 340px); aspect-ratio: 1; margin: 10px auto; border: 1.5px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
 .trsvg { width: 100%; height: 100%; display: block; touch-action: none; }
@@ -2227,7 +2227,7 @@ function fieldHTML() {
     return `<button class="plot ${ready ? 'ready' : ''}" ${d0} data-a="fplot" data-i="${i}" aria-label="${esc(cr.n)}, ${ready ? 'ready to harvest' : 'growing'}"><i class="mound"></i>${plotArt(p)}${ready ? '<em class="sparkle">✦</em><small class="chip hv">Harvest!</small>' : `<small class="chip" data-ft="${p.t + d}">${fLeft(p.t + d - now)}</small>`}</button>`;
   }).join('');
   const seeds = ui.farmSel != null && !F.plots[ui.farmSel] ? `<div class="seedbox"><span class="label">Choose a seed</span>${Object.entries(FARM.crops).map(([id, cr]) => `<button class="frow" data-a="fplant" data-c="${id}" ${c < cr.seed ? 'aria-disabled="true"' : ''}>${fArt(id)}<span>${fName(cr)}<br><small>${fLeft(fDur(cr.ms, F))} · gives ${cr.y} · sells ${cr.sell} each</small></span><span class="gcoinchip">${coinSvg}${cr.seed}</span></button>`).join('')}</div>` : '';
-  return `<div class="farmfield"><div class="plots">${plots}</div><div class="lane"><div class="walker ${night ? 'zz' : ''}" style="${ph(34)}"><svg viewBox="0 0 48 48" aria-hidden="true">${GA.bauer()}</svg>${night ? '<b class="zzz">z</b>' : ''}</div></div>${seeds}</div>`;
+  return `<div class="farmfield"><div class="plots">${plots}</div><div class="lane"><div class="walker" style="${ph(48)}"><span class="wb"><svg viewBox="0 0 48 48" style="${ph(48)}" aria-hidden="true">${GA.cat()}</svg></span></div></div>${seeds}</div>`;
 }
 function farmPane(tab) {
   const F = farm(), now = Date.now(), c = coinsNow();

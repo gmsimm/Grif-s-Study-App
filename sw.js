@@ -1,5 +1,5 @@
 /* Offline support: network first (so updates always arrive), cached copy when offline. */
-const CACHE = 'gs-v22';
+const CACHE = 'gs-v23';
 const CORE = ["./", "index.html", "bauer-happy.jpg", "bauer-silly.jpg", "bauer-sweet.jpg", "bauer.json", "build.json", "conj.json", "counters.json", "data.json", "fbshim.js", "grammar.json", "grammar2.json", "grammar3.json", "icon-180.png", "icon-192.png", "icon-512.png", "kanji3.json", "manifest.json", "phrases.json", "reading.json", "reading2.json", "school.json", "sentences.json", "slang.json", "strokes.json", "vocab3.json"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
