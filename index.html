@@ -521,7 +521,7 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 @keyframes walk { 0% { left: 1%; } 49.5% { left: 86%; } 50% { left: 86%; } 99.5% { left: 1%; } 100% { left: 1%; } }
 @keyframes wturn { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
 @keyframes zup { 0%, 100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-8px); opacity: 1; } }
-.seedbox { margin-top: 6px; padding: 8px 10px 10px; border-radius: 18px; background: rgba(255,255,255,.92); }
+.seedbox { color: #4a3550; margin-top: 6px; padding: 8px 10px 10px; border-radius: 18px; background: rgba(255,255,255,.92); }
 .plot .tip { position: absolute; bottom: 92%; left: 50%; transform: translateX(-50%); z-index: 20; background: #fff; color: #4a3550; border-radius: 12px; padding: 4px 9px; font-size: .78rem; line-height: 1.3; text-align: center; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.2); pointer-events: none; display: none; }
 .plot .tip.c0 { left: 0; transform: none; text-align: left; } .plot .tip.c3 { left: auto; right: 0; transform: none; text-align: right; }
 .plot .tip small { color: #7a6585; }
@@ -540,7 +540,12 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 .wlab { position: absolute; transform: translate(-50%, -50%); background: rgba(255,255,255,.92); color: #5b3a4e; border-radius: 99px; padding: 1px 7px; font-size: .6rem; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
 .wtip { position: absolute; transform: translate(-50%, -110%); background: #fff; color: #4a3550; border-radius: 12px; padding: 4px 9px; font-size: .78rem; line-height: 1.3; text-align: center; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.25); pointer-events: none; z-index: 5; }
 .wtip small { color: #7a6585; }
-.vbub { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 10px 14px; margin: 8px 0; font-size: 1.05rem; }
+.vrow { display: flex; align-items: flex-end; gap: 10px; margin: 8px 0 4px; }
+.vrow .bubble { flex: 1; font-size: 1.05rem; padding: 10px 14px; min-height: 52px; }
+.vface { flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--accent-soft, #ffe3ec); border: 2px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+.vface svg { width: 40px; height: 40px; }
+.vhint { font-size: .78rem; margin: 2px 4px 8px; }
+.btn.sm { font-size: .8rem; padding: 5px 12px; min-height: 0; border-radius: 99px; }
 .vbtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .wnote { align-self: center; font-size: .8rem; }
 .wscrim { position: fixed; inset: 0; background: rgba(60,30,60,.28); z-index: 60; }
@@ -1094,7 +1099,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v25${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v26${window.FBAuth ? ' · web' : ''}</p>`;
 }
 function homeGardenCard() {
   return `<button class="gcard" data-a="tab" data-v="garden" aria-label="Open your garden"><div class="gmini">${stageHTML(S.g, { mini: true })}</div>
@@ -1205,18 +1210,19 @@ const Bau = {
     if (!this.on) return;
     try { if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); } if (this.ctx && this.ctx.state !== 'running') this.ctx.resume(); } catch (e) { /* ignore */ }
   },
-  blip(ch) {
+  blip(ch, v) {
     const c = this.ctx; if (!this.on || !c || c.state !== 'running' || /[\s、。！？!?,.…〜~ー]/.test(ch)) return;
+    const P = { bauer: { b: 520, s: 1, a: [.8, 1.15], t: .045, d: .085, g: .16, t1: 'triangle', t2: 'sine', r: [1.6, 2.3] }, hamster: { b: 1000, s: .6, a: [.72, 1.32], t: .03, d: .06, g: .12, t1: 'sine', t2: 'triangle', r: [2, 2.6] }, squirrel: { b: 760, s: .8, a: [1, 1.5], t: .018, d: .065, g: .07, t1: 'square', t2: 'sine', r: [1.5, 2] }, turtle: { b: 215, s: .5, a: [1.2, .82], t: .12, d: .19, g: .2, t1: 'triangle', t2: 'sine', r: [1.5, 1.25] } }[v] || null, p = P || { b: 520, s: 1, a: [.8, 1.15], t: .045, d: .085, g: .16, t1: 'triangle', t2: 'sine', r: [1.6, 2.3] };
     try {
-      const t = c.currentTime, code = ch.charCodeAt(0), sc = [0, 2, 4, 7, 9], n = sc[code % 5] + 12 * ((code >> 3) % 2);
-      const f = 520 * Math.pow(2, n / 12) * (1 + (Math.random() - .5) * .05);
+      const t = c.currentTime, code = ch.charCodeAt(0), sc = [0, 2, 4, 7, 9], n = (sc[code % 5] + 12 * ((code >> 3) % 2)) * p.s;
+      const f = p.b * Math.pow(2, n / 12) * (1 + (Math.random() - .5) * .05);
       const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
-      o.type = 'triangle'; o2.type = 'sine';
-      o.frequency.setValueAtTime(f * .8, t); o.frequency.exponentialRampToValueAtTime(f * 1.15, t + .045);
-      o2.frequency.setValueAtTime(f * 1.6, t); o2.frequency.exponentialRampToValueAtTime(f * 2.3, t + .045);
-      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.16, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .085);
+      o.type = p.t1; o2.type = p.t2;
+      o.frequency.setValueAtTime(f * p.a[0], t); o.frequency.exponentialRampToValueAtTime(f * p.a[1], t + p.t);
+      o2.frequency.setValueAtTime(f * p.r[0], t); o2.frequency.exponentialRampToValueAtTime(f * p.r[1], t + p.t);
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(p.g, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + p.d);
       g2.gain.value = .35; o.connect(g); o2.connect(g2); g2.connect(g); g.connect(c.destination);
-      o.start(t); o2.start(t); o.stop(t + .1); o2.stop(t + .1);
+      o.start(t); o2.start(t); o.stop(t + p.d + .02); o2.stop(t + p.d + .02);
     } catch (e) { /* ignore */ }
   },
 };
@@ -1225,9 +1231,9 @@ const bl = (cat, sub) => {
   if (!Array.isArray(a) || !a.length) a = cat === 'done' ? LINES.done : cat === 'quiz' ? LINES[sub] : cat === 'empty' ? LINES.empty : GREET;
   return pick(a);
 };
-const bubble = (l, key) => {
+const bubble = (l, key, voice, who) => {
   const typing = !!key && !Bau.spoken.has(key) && !RM(); if (key) Bau.spoken.add(key);
-  return `<span class="bubble${typing ? ' typing' : ''}" data-a="bsay" role="button" tabindex="0" aria-label="Bauer says: ${esc(l[0])}"${typing ? ' data-type="1"' : ''} data-ja="${esc(l[0])}"><b class="bj" lang="ja">${typing ? `<span class="gh">${esc(l[0])}</span>` : esc(l[0])}</b> <span class="ro">${esc(l[1])}</span>${l[2] ? `<span class="en">${esc(l[2])}</span>` : ''}</span>`;
+  return `<span class="bubble${typing ? ' typing' : ''}" data-a="bsay" role="button" tabindex="0" aria-label="${who || 'Bauer'} says: ${esc(l[0])}" data-voice="${voice || 'bauer'}"${typing ? ' data-type="1"' : ''} data-ja="${esc(l[0])}"><b class="bj" lang="ja">${typing ? `<span class="gh">${esc(l[0])}</span>` : esc(l[0])}</b> <span class="ro">${esc(l[1])}</span>${l[2] ? `<span class="en">${esc(l[2])}</span>` : ''}</span>`;
 };
 function typeBubbles() {
   document.querySelectorAll('.bubble[data-type]').forEach(el => {
@@ -1239,8 +1245,8 @@ function typeBubbles() {
       if (el.dataset.skip) { fin(); return; }
       const ch = chars[i++];
       bj.innerHTML = esc(chars.slice(0, i).join('')) + '<span class="gh">' + esc(chars.slice(i).join('')) + '</span>';
-      Bau.blip(ch);
-      if (i < chars.length) setTimeout(step, /[、。！？!?…]/.test(ch) ? 190 : 62); else fin();
+      Bau.blip(ch, el.dataset.voice);
+      if (i < chars.length) setTimeout(step, (/[、。！？!?…]/.test(ch) ? 230 : 0) + ({ hamster: 72, squirrel: 66, turtle: 108 }[el.dataset.voice] || 80)); else fin();
     };
     setTimeout(step, 120);
   });
@@ -2582,15 +2588,16 @@ function wVilUpdate(dt) {
   });
 }
 function wVilAt(tx, ty) { let best = -1, bd = 9; W.vil.forEach((v, i) => { const d = Math.max(Math.abs(Math.round(v.x / WT) - tx), Math.abs(Math.round(v.y / WT) - ty)); if (d <= 1 && d < bd) { bd = d; best = i; } }); return best; }
-function wTalk(i) { const v = W.vil[i]; v.path = []; v.talk = true; v.face = W.px > v.x ? 1 : -1; ui.wtalk = i; ui.wline = Math.floor(Math.random() * vPool(i).length); ui.wsheet = 'talk'; render(); }
+function wTalk(i) { const v = W.vil[i]; v.path = []; v.talk = true; v.face = W.px > v.x ? 1 : -1; ui.wtalk = i; ui.wline = Math.floor(Math.random() * vPool(i).length); ui.wn = (ui.wn | 0) + 1; ui.wsheet = 'talk'; render(); }
 function wTalkHTML() {
   const F = farm(), i = ui.wtalk | 0, V = FVIL[i], pool = vPool(i), ln = pool[(ui.wline | 0) % pool.length], o = F.orders[i], hearts = Math.min(5, Math.floor((F.fr[i] | 0) / 3));
   const it = FI(o.i), have = F.inv[o.i] || 0, ok = have >= o.q;
   const known = S.own.some(x => !x.x && x.w === ln[0]);
   return `<div class="panel"><span class="label">${V.n} <span class="ro">${V.ro}</span> · <span aria-label="${hearts} hearts">${'♥'.repeat(hearts)}${'♡'.repeat(5 - hearts)}</span></span>
-    <div class="vbub"><b lang="ja">${ln[0]}</b><br><small class="ro">${ln[1]}</small>${ui.farmEn ? `<br><small>“${esc(ln[2])}”</small>` : ''}</div>
-    <div class="vbtns"><button class="btn" data-a="wmore">Another phrase</button><button class="btn" data-a="wsave" ${known ? 'disabled' : ''}>${known ? 'Saved' : 'Save to My cards'}</button><button class="linkbtn" data-a="fen">${ui.farmEn ? 'Hide English' : 'Show English'}</button></div></div>
-    <div class="panel"><span class="label">Request</span><div class="order"><svg viewBox="0 0 48 48" class="cust" aria-hidden="true">${GA[V.k]()}</svg><div><b lang="ja"><span class="nw">${it.jp}を</span> <span class="nw">${FCOUNT[o.q] || o.q + 'こ'}</span> <span class="nw">ください</span></b><br><small class="ro">${it.ro} o ${FCOUNTRO[o.q] || o.q + ' ko'} kudasai</small>${ui.farmEn ? `<br><small>“${o.q} ${esc(it.n.toLowerCase())}, please”</small>` : ''}<br><small>You have ${have}/${o.q}</small></div><button class="btn ${ok ? 'primary' : ''}" data-a="fdeliver" data-i="${i}" ${ok ? '' : 'disabled'}>${coinSvg}${o.r}</button></div></div>`;
+    <div class="vrow"><span class="vface" aria-hidden="true"><svg viewBox="0 0 48 48">${GA[V.k]()}</svg></span>${bubble(ln, 'v' + i + ':' + (ui.wn | 0), V.k, V.n)}</div>
+    <p class="note vhint">Tap the speech bubble for English.</p>
+    <div class="vbtns"><button class="btn sm" data-a="wmore">↻ Another phrase</button><button class="btn sm" data-a="wsave" ${known ? 'disabled' : ''}>${known ? '✓ Saved' : '＋ Save phrase'}</button></div></div>
+    <div class="panel"><span class="label">Request</span><div class="order"><svg viewBox="0 0 48 48" class="cust" aria-hidden="true">${GA[V.k]()}</svg><div><b lang="ja"><span class="nw">${it.jp}を</span> <span class="nw">${FCOUNT[o.q] || o.q + 'こ'}</span> <span class="nw">ください</span></b><br><small class="ro">${it.ro} o ${FCOUNTRO[o.q] || o.q + ' ko'} kudasai</small><br><small>“${o.q} ${esc(it.n.toLowerCase())}, please” · You have ${have}/${o.q}</small></div><button class="btn ${ok ? 'primary' : ''}" data-a="fdeliver" data-i="${i}" ${ok ? '' : 'disabled'}>${coinSvg}${o.r}</button></div></div>`;
 }
 function wvDraw(t) {
   const season = wSeason(), c = W.cx, F = farm(), now = Date.now();
@@ -2920,7 +2927,7 @@ document.addEventListener('click', e => {
   if (a === 'gput') { const i = S.g.p.findIndex(q => q[3] === ui.g.sel); if (i >= 0) { S.g.spent = Math.max(0, S.g.spent - GALL[S.g.p[i][0]].p); S.g.p.splice(i, 1); ui.g.sel = null; gSave(); render(); } return; }
   if (a === 'mock') { startMock(); return; }
   if (a === 'wclose') { ui.wsheet = null; ui.farmSel = null; ui.wtalk = null; if (W.vil) W.vil.forEach(v => { v.talk = false; }); render(); return; }
-  if (a === 'wmore') { ui.wline = ((ui.wline | 0) + 1) % vPool(ui.wtalk | 0).length; render(); return; }
+  if (a === 'wmore') { ui.wline = ((ui.wline | 0) + 1) % vPool(ui.wtalk | 0).length; ui.wn = (ui.wn | 0) + 1; render(); return; }
   if (a === 'wsave') { const ln = vPool(ui.wtalk | 0)[(ui.wline | 0) % vPool(ui.wtalk | 0).length]; if (!S.own.some(x => !x.x && x.w === ln[0])) { S.own.push({ id: 'o:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), w: ln[0], r: ln[0], rIn: '', ro: ln[1], m: ln[2], n: 'Villager phrase', u: Date.now() }); rebuildOwn(); markDirty(); } render(); return; }
   if (a === 'gweather') { ui.weather = WEATHERS[(WEATHERS.indexOf(ui.weather || 'auto') + 1) % WEATHERS.length]; render(); return; }
   if (a === 'fplot') { farmPlot(+el.dataset.i); return; }
