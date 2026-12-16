@@ -533,6 +533,18 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 .gcoins.bump { animation: cbump .35s ease-out; }
 @keyframes cbump { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .plot svg, .walker, .walker svg, .bfly, .bfly .bw, .wb, .wdrop, .wflake, .wpetal, .stage .sun, .stage .moon { animation: none !important; } }
+
+.whost { position: relative; margin: 10px auto 0; max-width: 520px; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--line); box-shadow: var(--shadow); line-height: 0; background: #7fcf86; }
+.wcanvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: manipulation; cursor: pointer; }
+.wlabs { position: absolute; inset: 0; pointer-events: none; line-height: 1.2; }
+.wlab { position: absolute; transform: translate(-50%, -50%); background: rgba(255,255,255,.92); color: #5b3a4e; border-radius: 99px; padding: 1px 7px; font-size: .6rem; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.wtip { position: absolute; transform: translate(-50%, -110%); background: #fff; color: #4a3550; border-radius: 12px; padding: 4px 9px; font-size: .78rem; line-height: 1.3; text-align: center; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.25); pointer-events: none; z-index: 5; }
+.wtip small { color: #7a6585; }
+.wnote { align-self: center; font-size: .8rem; }
+.wscrim { position: fixed; inset: 0; background: rgba(60,30,60,.28); z-index: 60; }
+.wsheet { position: fixed; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 76px); max-width: 560px; margin: 0 auto; max-height: 64vh; display: flex; flex-direction: column; background: var(--bg, #fff7fb); border: 1.5px solid var(--line); border-radius: 24px; box-shadow: 0 10px 40px rgba(60,30,60,.35); z-index: 61; overflow: hidden; }
+.wsh-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1.5px solid var(--line); }
+.wsh-body { overflow-y: auto; padding: 4px 12px 12px; -webkit-overflow-scrolling: touch; }
 .linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: .85rem; cursor: pointer; padding: 6px; width: 100%; }
 .trwrap { width: min(100%, 340px); aspect-ratio: 1; margin: 10px auto; border: 1.5px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
 .trsvg { width: 100%; height: 100%; display: block; touch-action: none; }
@@ -1073,14 +1085,14 @@ function gardenView() {
   return `${header()}${gseg('garden')}
   <div class="gtop"><div class="bauer-say"><button class="bchat" data-a="bchat" aria-label="Talk to Bauer"><img class="mascot lg" src="bauer-sweet.jpg" alt="Bauer" onerror="this.style.display='none'"></button>${bubble(gl, 'g' + (U.gk | 0))}</div>
     <div class="gcoins" role="status" aria-label="${c} coins">${coinSvg}<b>${c}</b></div></div>
-  <div class="gctl"><button class="btn" data-a="garr" aria-pressed="${U.arr}">${U.arr ? 'Arranging…' : 'Arrange'}</button>
+  <div class="gctl"><button class="btn primary" data-a="tab" data-v="world">🌾 Farm world</button><button class="btn" data-a="garr" aria-pressed="${U.arr}">${U.arr ? 'Arranging…' : 'Arrange'}</button>
     <button class="btn" data-a="gmusic" aria-pressed="${Music.on}" aria-label="Garden music">♪ ${Music.on ? 'On' : 'Off'}</button>
     <button class="btn" data-a="gweather" aria-label="Weather">${({ auto: '⛅ Auto', clear: '☀ Clear', rain: '☔ Rain', petals: '🌸 Petals', snow: '❄ Snow' })[ui.weather || 'auto']}</button>
     <button class="btn" data-a="gshot">Share</button></div>
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v23${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v24${window.FBAuth ? ' · web' : ''}</p>`;
 }
 function homeGardenCard() {
   return `<button class="gcard" data-a="tab" data-v="garden" aria-label="Open your garden"><div class="gmini">${stageHTML(S.g, { mini: true })}</div>
@@ -2238,13 +2250,13 @@ function fieldHTML() {
 }
 function farmPane(tab) {
   const F = farm(), now = Date.now(), c = coinsNow();
-  if (tab === 'farm') {
+  if (tab === 'farm' || tab === 'basket' || tab === 'kitchen') {
     const items = Object.keys(F.inv).filter(id => F.inv[id] > 0 && FI(id));
     const inv = `<div class="panel"><span class="label">Basket</span>${items.length ? items.map(id => { const it = FI(id), n = F.inv[id]; return `<div class="frow">${fArt(id)}<span>${fName(it)} ×${n}</span><button class="btn" data-a="fsell" data-id="${id}">Sell ${coinSvg}${it.sell * n}</button></div>`; }).join('') : '<p class="note">Nothing yet. Tap an empty plot in the field to plant something.</p>'}</div>`;
     const spots = 1 + F.up.k, kits = F.kits.map((k, i) => { const r = FARM.recipes[k.r], d = fKitMs(k), ready = now - k.t >= d; return `<div class="frow">${fArt(k.r)}<span>${fName(r)}<br><small>${ready ? 'Ready!' : 'Cooking… <span data-ft="' + (k.t + d) + '">' + fLeft(k.t + d - now) + '</span>'}</small></span>${ready ? `<button class="btn primary" data-a="fcollect" data-i="${i}">Collect</button>` : ''}</div>`; }).join('');
     const free = F.kits.length < spots;
     const kitchen = `<div class="panel"><span class="label">Bauer’s kitchen · ${F.kits.length}/${spots}${F.up.c ? ' · 🐿 Chef' : ''}</span>${kits}${Object.entries(FARM.recipes).map(([id, r]) => `<div class="frow">${fArt(id)}<span>${fName(r)}<br><small>${Object.entries(r.need).map(([k, n]) => n + ' ' + FARM.crops[k].n.toLowerCase()).join(' + ')} · ${fLeft(fDur(r.ms, F))} · sells ${r.sell}</small></span><button class="btn" data-a="fcraft" data-r="${id}" ${fCan(r, F) && free ? '' : 'disabled'}>Make</button></div>`).join('')}</div>`;
-    return inv + kitchen;
+    return tab === 'basket' ? inv : tab === 'kitchen' ? kitchen : inv + kitchen;
   }
   if (tab === 'orders') {
     const orders = F.orders.map((o, i) => { const it = FI(o.i), cu = FCUST[o.w], have = F.inv[o.i] || 0, ok = have >= o.q;
@@ -2267,12 +2279,12 @@ function farmPlot(i) {
   const F = farm(), p = F.plots[i];
   if (!p) { ui.farmSel = ui.farmSel === i ? null : i; render(); return; }
   const cr = FARM.crops[p.c]; if (Date.now() - p.t < (p.d || cr.ms)) { if (farmTipOn()) { ui.farmTip = ui.farmTip === i ? null : i; render(); } return; }
-  const r0 = fRect(`.plot[data-i="${i}"]`); F.inv[p.c] = (F.inv[p.c] || 0) + cr.y; F.harv += cr.y; F.plots[i] = null; fSay('harvest'); farmSave(); render(); fxBurst(r0, ['#ffd86b', '#ff9fb8', '#a8e6cf', '#fff'], 12, '+' + cr.y);
+  const r0 = ui.view === 'world' ? wPlotRect(i) : fRect(`.plot[data-i="${i}"]`); F.inv[p.c] = (F.inv[p.c] || 0) + cr.y; F.harv += cr.y; F.plots[i] = null; fSay('harvest'); farmSave(); render(); fxBurst(r0, ['#ffd86b', '#ff9fb8', '#a8e6cf', '#fff'], 12, '+' + cr.y);
 }
 function farmPlant(id) {
   const F = farm(), cr = FARM.crops[id], i = ui.farmSel; if (!cr || i == null || F.plots[i]) return;
   if (!fSpend(cr.seed)) { fSay('poor'); render(); return; }
-  const r0 = fRect(`.plot[data-i="${i}"]`); F.plots[i] = { c: id, t: Date.now(), d: fDur(cr.ms, F) }; ui.farmSel = null; fSay('plant'); farmSave(); render(); fxBurst(r0, ['#a8744e', '#c99a6a', '#8fd9b6'], 9);
+  const r0 = ui.view === 'world' ? wPlotRect(i) : fRect(`.plot[data-i="${i}"]`); F.plots[i] = { c: id, t: Date.now(), d: fDur(cr.ms, F) }; ui.farmSel = null; ui.wsheet = null; fSay('plant'); farmSave(); render(); fxBurst(r0, ['#a8744e', '#c99a6a', '#8fd9b6'], 9);
 }
 function farmCraft(id) {
   const F = farm(), r = FARM.recipes[id]; if (!r || F.kits.length >= 1 + F.up.k || !fCan(r, F)) return;
@@ -2308,12 +2320,294 @@ function farmWords() {
   rebuildOwn(); markDirty(); render();
 }
 function farmTick() {
-  if (ui.view !== 'garden' && ui.view !== 'farm') return;
+  if (ui.view !== 'garden' && ui.view !== 'farm' && ui.view !== 'world') return;
   const now = Date.now(); let flip = false;
   document.querySelectorAll('[data-ft]').forEach(el => { const left = +el.dataset.ft - now; if (left <= 0) flip = true; else el.textContent = fLeft(left); });
   if (flip) { const gn = farmSync(); fSay('ready'); render(); }
 }
 setInterval(farmTick, 1000);
+/* ---------- Farm World: pixel-art map ---------- */
+const WT = 16, WCOLS = 15, WROWS = 22;
+const WMAP = [
+  'TTTTTTTTTTTTTTT',
+  'T.T.........T.T',
+  'TBBBB.BB.BBBB.T',
+  'TBBBB.BB.BBBB.T',
+  'TBBBB.BB.BBBB.T',
+  'TpDpppDpppDpppT',
+  'TpppppppppppppT',
+  'T......p......T',
+  'T.SS.SSpSS.SS.T',
+  'T.SS.SSpSS.SS.T',
+  'T......p......T',
+  'T.SS.SSpSS.SS.T',
+  'T.SS.SSpSS.SS.T',
+  'T......p......T',
+  'TpppppppppppppT',
+  'T......p......T',
+  'T.hh.bb..WWWW.T',
+  'T.hh....WWWWW.T',
+  'T.......WWWWW.T',
+  'T..*.*...WWWW.T',
+  'T.............T',
+  'TTTTTTTTTTTTTTT',
+];
+const WPLOTX = [2, 5, 8, 11], WPLOTY = [8, 11];
+const WDOOR = { house: [2, 5], market: [6, 5], kitchen: [10, 5] };
+const WBLD = { house: [1, 2, 4], market: [6, 2, 2], kitchen: [9, 2, 4] }; // x, y, width (3 tall)
+const WLABEL = { house: ['いえ', 'ie'], market: ['いちば', 'ichiba'], kitchen: ['だいどころ', 'daidokoro'] };
+const WPAL = {
+  spring: { g1: '#8fd694', g2: '#7cc785', g3: '#b0e8ae', path: '#ead5a6', path2: '#d6bb88', leaf: '#79c27f', leaf2: '#52a064', water: '#8ccfee', f: ['#ffc4d6', '#fff', '#ffe58a'] },
+  summer: { g1: '#7fcf86', g2: '#69bb73', g3: '#9bdc9a', path: '#e6cc99', path2: '#d1b27c', leaf: '#5fb86a', leaf2: '#3f9654', water: '#78c3ea', f: ['#ffe58a', '#fff', '#ff9fb8'] },
+  autumn: { g1: '#bccb7c', g2: '#a8ba6a', g3: '#ccd98e', path: '#dfc48e', path2: '#c8a870', leaf: '#ec9a4c', leaf2: '#c4602f', water: '#8fbfd8', f: ['#e8743c', '#f5b94a', '#c4602f'] },
+  winter: { g1: '#e9f2f6', g2: '#d3e2ea', g3: '#fbfeff', path: '#dcd5ca', path2: '#c6beb2', leaf: '#5f9080', leaf2: '#3f6e60', water: '#b9deee', f: ['#fff', '#fff', '#cfe6f2'] },
+};
+const wSeason = () => { const m = new Date().getMonth() + 1; return m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter'; };
+const W = { cv: null, cx: null, raf: 0, last: 0, st: null, season: '', path: [], after: null, mark: null, px: 7 * WT, py: 6 * WT, dir: 'down', step: 0, moving: false, trail: [], dx: 6 * WT, dy: 6 * WT, dface: 1, tipT: 0, tick: 0 };
+const wCh = (x, y) => (WMAP[y] || '')[x] || 'T';
+const wWalk = (x, y) => x >= 0 && y >= 0 && x < WCOLS && y < WROWS && '.pD*'.includes(wCh(x, y));
+function mul32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const wR = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
+function wTree(c, P, season, x, y, rnd) {
+  const bx = x * WT, by = y * WT;
+  if (season === 'winter') {
+    wR(c, bx + 6, by + 10, 4, 6, '#6b4a30');
+    [[2, 12, 12], [3, 7, 10], [4, 3, 8], [6, -1, 4]].forEach(([ox, oy, w]) => { wR(c, bx + ox, by + oy, w, 6, P.leaf2); wR(c, bx + ox + 1, by + oy, w - 2, 2, P.leaf); wR(c, bx + ox + 1, by + oy, w - 2, 1, '#fff'); });
+    return;
+  }
+  wR(c, bx + 6, by + 8, 4, 8, '#7b5233'); wR(c, bx + 6, by + 8, 1, 8, '#8d6340');
+  wR(c, bx + 1, by - 7, 14, 12, P.leaf); wR(c, bx - 1, by - 4, 18, 9, P.leaf); wR(c, bx + 3, by - 9, 10, 4, P.leaf);
+  wR(c, bx - 1, by + 1, 18, 4, P.leaf2); wR(c, bx + 3, by - 6, 4, 2, P.g3); wR(c, bx + 9, by - 3, 3, 2, P.g3);
+  for (let i = 0; i < 5; i++) wR(c, bx + 1 + Math.floor(rnd() * 13), by - 6 + Math.floor(rnd() * 9), 1, 1, season === 'spring' ? '#ffc4d6' : season === 'autumn' ? '#f5c76a' : P.leaf2);
+}
+function wBuilding(c, P, kind, season) {
+  const [x, y, w] = WBLD[kind], X = x * WT, Y = y * WT, Wd = w * WT;
+  const roof = kind === 'house' ? '#e8767c' : '#6fa8dc', roof2 = kind === 'house' ? '#c95a62' : '#4f88bd';
+  if (kind === 'market') {
+    wR(c, X, Y + 16, Wd, 32, '#c99a6a'); wR(c, X, Y + 16, Wd, 2, '#a97a4c');
+    for (let i = 0; i < Wd; i += 4) wR(c, X + i, Y + 8, 4, 14, i % 8 === 0 ? '#ef6f6f' : '#fff7ee');
+    wR(c, X - 1, Y + 22, Wd + 2, 2, '#b04f50'); wR(c, X, Y + 8, Wd, 1, '#fff');
+    wR(c, X + 2, Y + 28, Wd - 4, 3, '#a97a4c'); wR(c, X + 2, Y + 38, Wd - 4, 10, '#b88455');
+    [['#ff9a3c', 4], ['#ff5f7a', 10], ['#f2d56a', 16], ['#ff5a4d', 22], ['#b46ad2', 28]].forEach(([col, ox]) => { if (ox < Wd - 4) wR(c, X + ox, Y + 24, 4, 4, col); });
+    [['#ff9a3c', 3], ['#ff5a4d', 11], ['#7fbf6a', 19]].forEach(([col, ox]) => { if (ox < Wd - 6) { wR(c, X + ox, Y + 40, 6, 6, col); wR(c, X + ox, Y + 40, 6, 1, 'rgba(255,255,255,.4)'); } });
+    wR(c, X, Y + 46, Wd, 2, '#8a5c34');
+    return;
+  }
+  wR(c, X, Y + 16, Wd, 32, '#fff1d6'); wR(c, X, Y + 44, Wd, 4, '#d8c4a0'); wR(c, X, Y + 16, Wd, 1, '#e6d3ae');
+  for (let r = 0; r < 24; r++) { const inset = Math.floor((23 - r) / 3); wR(c, X - 2 + inset, Y - 8 + r, Wd + 4 - inset * 2, 1, r % 4 === 3 ? roof2 : roof); }
+  wR(c, X - 2, Y + 14, Wd + 4, 2, roof2);
+  wR(c, X + Wd - 14, Y - 14, 6, 10, '#a9877a'); wR(c, X + Wd - 15, Y - 15, 8, 2, '#8a6a5e');
+  if (season === 'winter') for (let r = 0; r < 8; r++) { const inset = Math.floor((23 - r) / 3); wR(c, X - 2 + inset, Y - 8 + r, Wd + 4 - inset * 2, 1, r < 3 ? '#fff' : '#eef5f9'); }
+  const dx = WDOOR[kind][0] * WT;
+  wR(c, dx + 2, Y + 34, 12, 14, '#8a5a3a'); wR(c, dx + 3, Y + 35, 10, 13, '#a56f48'); wR(c, dx + 11, Y + 42, 2, 2, '#ffd86b'); wR(c, dx + 5, Y + 36, 6, 3, '#c28a5a');
+  const wins = []; for (let i = 0; i < w; i++) { const wx = X + i * WT + 3; if (Math.abs(X + i * WT - dx) > 4) wins.push(wx); }
+  wins.forEach(wx => { wR(c, wx, Y + 24, 10, 9, '#8a6a5e'); wR(c, wx + 1, Y + 25, 8, 7, '#bfe3ff'); wR(c, wx + 4, Y + 25, 1, 7, '#8a6a5e'); wR(c, wx + 1, Y + 28, 8, 1, '#8a6a5e'); wR(c, wx, Y + 33, 10, 3, '#a56f48'); wR(c, wx + 1, Y + 32, 2, 2, '#ff9fb8'); wR(c, wx + 5, Y + 32, 2, 2, '#ffe58a'); (W.wins = W.wins || []).push([wx + 1, Y + 25]); });
+}
+function wBuildStatic(season) {
+  const P = WPAL[season], cv = document.createElement('canvas'); cv.width = WCOLS * WT; cv.height = WROWS * WT; const c = cv.getContext('2d'), rnd = mul32(season.length * 977 + 11);
+  W.wins = [];
+  for (let y = 0; y < WROWS; y++) for (let x = 0; x < WCOLS; x++) {
+    const ch = wCh(x, y), X = x * WT, Y = y * WT;
+    if (ch === 'p' || ch === 'D') { wR(c, X, Y, WT, WT, P.path); for (let i = 0; i < 6; i++) wR(c, X + Math.floor(rnd() * 14), Y + Math.floor(rnd() * 14), 2, 1, P.path2); continue; }
+    if (ch === 'W') { wR(c, X, Y, WT, WT, P.water); continue; }
+    wR(c, X, Y, WT, WT, (x + y) % 2 ? P.g1 : P.g1);
+    for (let i = 0; i < 5; i++) wR(c, X + Math.floor(rnd() * 14), Y + Math.floor(rnd() * 14), rnd() > .5 ? 2 : 1, 1, rnd() > .5 ? P.g2 : P.g3);
+    if ('.*'.includes(ch) && (rnd() < (ch === '*' ? 1 : .07) || ch === '*')) { const col = P.f[Math.floor(rnd() * 3)], n = ch === '*' ? 4 : 1; for (let k = 0; k < n; k++) { const fx = X + 2 + Math.floor(rnd() * 11), fy = Y + 3 + Math.floor(rnd() * 10); if (season === 'winter' && ch !== '*') { wR(c, fx, fy, 3, 1, P.g3); } else { wR(c, fx, fy - 1, 1, 2, '#4f9a5c'); wR(c, fx - 1, fy - 2, 3, 1, col); wR(c, fx, fy - 3, 1, 3, col); wR(c, fx, fy - 2, 1, 1, '#ffe58a'); } } }
+  }
+  // pond
+  for (let y = 16; y < 20; y++) for (let x = 8; x < 13; x++) if (wCh(x, y) === 'W') {
+    const X = x * WT, Y = y * WT; if (wCh(x, y - 1) !== 'W') wR(c, X, Y, WT, 3, '#5aa7cf'); if (wCh(x - 1, y) !== 'W') wR(c, X, Y, 3, WT, '#5aa7cf'); if (wCh(x + 1, y) !== 'W') wR(c, X + 13, Y, 3, WT, '#5aa7cf'); if (wCh(x, y + 1) !== 'W') wR(c, X, Y + 13, WT, 3, '#5aa7cf');
+  }
+  [[9, 17], [11, 18], [10, 16]].forEach(([lx, ly]) => { wR(c, lx * WT + 4, ly * WT + 6, 7, 4, season === 'winter' ? '#e6f4fa' : '#5fb86a'); wR(c, lx * WT + 8, ly * WT + 6, 3, 1, P.water); if (season === 'spring' || season === 'summer') wR(c, lx * WT + 6, ly * WT + 6, 2, 2, '#ffc4d6'); });
+  // fields
+  for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) {
+    const X = WPLOTX[q] * WT, Y = WPLOTY[r] * WT;
+    wR(c, X, Y, 32, 32, '#5e3a25'); wR(c, X + 1, Y + 1, 30, 29, '#8d5b3d'); wR(c, X + 1, Y + 1, 30, 1, '#a06c4a');
+    for (let k = 4; k < 30; k += 5) wR(c, X + 2, Y + k, 28, 1, '#7a4c31');
+    [[0, 0], [31, 0], [0, 31], [31, 31]].forEach(([cx, cy]) => wR(c, X + cx, Y + cy, 1, 1, 'rgba(0,0,0,0)'));
+  }
+  // dog house, bench
+  { const X = 2 * WT, Y = 16 * WT; wR(c, X + 2, Y + 14, 28, 18, '#c99a6a'); for (let r = 0; r < 12; r++) wR(c, X + r + 1, Y + 2 + r, 30 - r * 2, 1, r % 3 === 2 ? '#c95a62' : '#e8767c'); wR(c, X + 11, Y + 20, 10, 12, '#4a3550'); wR(c, X + 12, Y + 19, 8, 2, '#4a3550'); wR(c, X + 10, Y + 14, 12, 1, '#a97a4c'); wR(c, X + 3, Y + 29, 5, 3, '#ff9fb8'); wR(c, X + 4, Y + 28, 3, 1, '#ff9fb8'); if (season === 'winter') wR(c, X + 9, Y + 2, 14, 2, '#fff'); }
+  { const X = 5 * WT, Y = 16 * WT; wR(c, X + 1, Y + 6, 30, 4, '#b88455'); wR(c, X + 1, Y + 6, 30, 1, '#d4a06a'); wR(c, X + 3, Y + 10, 3, 5, '#8a5c34'); wR(c, X + 26, Y + 10, 3, 5, '#8a5c34'); wR(c, X + 1, Y + 1, 30, 3, '#a97a4c'); if (season === 'winter') wR(c, X + 1, Y + 5, 30, 2, '#fff'); }
+  // trees in y order
+  for (let y = 0; y < WROWS; y++) for (let x = 0; x < WCOLS; x++) if (wCh(x, y) === 'T') wTree(c, P, season, x, y, rnd);
+  ['house', 'market', 'kitchen'].forEach(k => wBuilding(c, P, k, season));
+  return cv;
+}
+function wCrop(c, id, stage, X, Y, t, i, ready) {
+  const L = { carrot: '#5fbf6a', strawberry: '#4fae66', rice: '#b5d66a', tomato: '#4fae66', sweetpotato: '#7fbf6a', pumpkin: '#4fae66' }[id], D = { carrot: '#3f9a4f', strawberry: '#2f8a4f', rice: '#8fb04a', tomato: '#2f8a4f', sweetpotato: '#5ea04f', pumpkin: '#2f8a4f' }[id];
+  const bob = ready ? Math.round(Math.sin(t * 5 + i) * 1) : 0, y0 = Y + bob;
+  if (stage === 0) { wR(c, X + 6, Y + 10, 2, 2, '#5e3a25'); wR(c, X + 10, Y + 11, 2, 2, '#5e3a25'); wR(c, X + 8, Y + 8, 1, 2, L); return; }
+  if (stage === 1) { wR(c, X + 7, y0 + 7, 2, 6, L); wR(c, X + 4, y0 + 6, 4, 2, L); wR(c, X + 9, y0 + 5, 4, 2, D); return; }
+  wR(c, X + 7, y0 + 5, 2, 8, D); wR(c, X + 3, y0 + 4, 5, 4, L); wR(c, X + 8, y0 + 3, 5, 4, L); wR(c, X + 5, y0 + 1, 6, 4, L); wR(c, X + 4, y0 + 7, 3, 2, D); wR(c, X + 9, y0 + 7, 3, 2, D);
+  if (!ready) return;
+  if (id === 'carrot') { wR(c, X + 6, y0 + 11, 4, 3, '#ff9a3c'); wR(c, X + 7, y0 + 13, 2, 2, '#e07a20'); }
+  else if (id === 'strawberry') { [[3, 9], [9, 10], [6, 7]].forEach(([a, b]) => { wR(c, X + a, y0 + b, 3, 3, '#ff5f7a'); wR(c, X + a + 1, y0 + b + 1, 1, 1, '#fff'); }); }
+  else if (id === 'rice') { [[4, 1], [7, 0], [10, 1]].forEach(([a, b]) => { wR(c, X + a, y0 + b, 2, 5, '#f2d56a'); wR(c, X + a, y0 + b, 1, 5, '#d9b94a'); }); }
+  else if (id === 'tomato') { [[3, 8], [9, 9], [6, 6]].forEach(([a, b]) => { wR(c, X + a, y0 + b, 4, 4, '#ff5a4d'); wR(c, X + a + 1, y0 + b, 2, 1, '#4fae66'); wR(c, X + a + 1, y0 + b + 1, 1, 1, '#ffb3a8'); }); }
+  else if (id === 'sweetpotato') { wR(c, X + 3, y0 + 11, 6, 3, '#b46ad2'); wR(c, X + 8, y0 + 12, 5, 3, '#9a4fb8'); wR(c, X + 4, y0 + 11, 2, 1, '#d59be8'); }
+  else { wR(c, X + 3, y0 + 7, 11, 8, '#ff9a2e'); wR(c, X + 5, y0 + 7, 1, 8, '#d97a14'); wR(c, X + 9, y0 + 7, 1, 8, '#d97a14'); wR(c, X + 4, y0 + 8, 2, 2, '#ffc26b'); wR(c, X + 7, y0 + 4, 2, 4, '#4fae66'); }
+}
+function wPlayer(c, x, y, dir, moving, step) {
+  const o = moving ? (step ? 1 : 0) : 0, fy = moving && step ? 1 : 0;
+  wR(c, x + 3, y + 14, 10, 2, 'rgba(60,40,70,.28)');
+  wR(c, x + 4, y + 12 - o, 3, 3, '#4a3550'); wR(c, x + 9, y + 12 - (moving ? 1 - o : 0), 3, 3, '#4a3550');
+  wR(c, x + 4, y + 7 - fy, 8, 6, '#6f8fd8'); wR(c, x + 4, y + 7 - fy, 8, 2, '#fff'); wR(c, x + 6, y + 9 - fy, 4, 3, '#5a78c4');
+  wR(c, x + 3, y + 8 - fy + (moving ? o : 0), 2, 4, '#ffd9b8'); wR(c, x + 11, y + 8 - fy + (moving ? 1 - o : 0), 2, 4, '#ffd9b8');
+  wR(c, x + 4, y + 2 - fy, 8, 6, '#ffd9b8');
+  if (dir === 'down') { wR(c, x + 5, y + 5 - fy, 1, 2, '#3a2a40'); wR(c, x + 10, y + 5 - fy, 1, 2, '#3a2a40'); wR(c, x + 4, y + 6 - fy, 1, 1, '#ffb3b8'); wR(c, x + 11, y + 6 - fy, 1, 1, '#ffb3b8'); wR(c, x + 4, y + 2 - fy, 8, 2, '#7a4a35'); }
+  else if (dir === 'up') { wR(c, x + 4, y + 2 - fy, 8, 6, '#7a4a35'); }
+  else { const f = dir === 'right'; wR(c, f ? x + 10 : x + 5, y + 5 - fy, 1, 2, '#3a2a40'); wR(c, x + 4, y + 2 - fy, 8, 2, '#7a4a35'); wR(c, f ? x + 4 : x + 9, y + 3 - fy, 3, 5, '#7a4a35'); }
+  wR(c, x + 1, y + 1 - fy, 14, 2, '#f6d56a'); wR(c, x + 3, y - 2 - fy, 10, 3, '#f6d56a'); wR(c, x + 3, y - 1 - fy, 10, 1, '#e0b94a'); wR(c, x + 3, y - 2 - fy, 10, 1, '#ff9fb8');
+}
+function wDog(c, x, y, face, moving, step, t) {
+  c.save(); c.translate(Math.round(x) + (face < 0 ? 14 : 0), Math.round(y)); c.scale(face, 1);
+  wR(c, 1, 11, 12, 2, 'rgba(60,40,70,.25)');
+  const w = Math.sin(t * 14) > 0 ? 0 : 1; wR(c, 0, 3 + w, 2, 4, '#2b2833');
+  wR(c, 2, 5, 9, 5, '#2b2833'); wR(c, 2, 5, 9, 1, '#3b3745');
+  const l = moving ? (step ? 1 : 0) : 0; wR(c, 3, 10, 2, 2 - l, '#2b2833'); wR(c, 5, 10, 2, 1 + l, '#2b2833'); wR(c, 8, 10, 2, 2 - l, '#2b2833'); wR(c, 10, 10, 1, 1 + l, '#2b2833');
+  wR(c, 9, 2, 5, 5, '#2b2833'); wR(c, 8, 2, 2, 4, '#1f1c26'); wR(c, 12, 4, 2, 3, '#d9a77a'); wR(c, 13, 4, 1, 1, '#111'); wR(c, 11, 3, 1, 1, '#fff'); wR(c, 10, 2, 1, 1, '#d9a77a'); wR(c, 9, 7, 3, 1, '#6fa8dc'); wR(c, 11, 8, 1, 1, '#ffd86b');
+  c.restore();
+}
+function wBFS(sx, sy, goalFn) {
+  const q = [[sx, sy]], prev = new Map([[sy * WCOLS + sx, null]]);
+  while (q.length) {
+    const [x, y] = q.shift();
+    if (goalFn(x, y)) { const out = []; let k = y * WCOLS + x; while (prev.get(k)) { out.push([k % WCOLS, Math.floor(k / WCOLS)]); k = prev.get(k); } return out.reverse(); }
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = ny * WCOLS + nx; if (wWalk(nx, ny) && !prev.has(k)) { prev.set(k, y * WCOLS + x); q.push([nx, ny]); } }
+  }
+  return null;
+}
+const wTile = () => [Math.round(W.px / WT), Math.round(W.py / WT)];
+function wGo(goalFn, after, mark) {
+  const [sx, sy] = wTile(), p = wBFS(sx, sy, goalFn);
+  if (!p) return; W.path = p; W.after = after; W.mark = mark ? { x: mark[0], y: mark[1], t: performance.now() } : null; if (!p.length) wArrive();
+}
+function wArrive() { const a = W.after; W.after = null; if (a) a(); }
+function wPlotAt(x, y) { for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) if (x >= WPLOTX[q] && x < WPLOTX[q] + 2 && y >= WPLOTY[r] && y < WPLOTY[r] + 2) return r * 4 + q; return -1; }
+function wTap(tx, ty) {
+  if (tx < 0 || ty < 0 || tx >= WCOLS || ty >= WROWS) return;
+  const pi = wPlotAt(tx, ty);
+  if (pi >= 0) { const px = WPLOTX[pi % 4], py = WPLOTY[Math.floor(pi / 4)]; wGo((x, y) => wWalk(x, y) && [[px - 1, py], [px - 1, py + 1], [px + 2, py], [px + 2, py + 1], [px, py - 1], [px + 1, py - 1], [px, py + 2], [px + 1, py + 2]].some(([a, b]) => a === x && b === y), () => wPlotAct(pi), [px, py]); return; }
+  for (const k in WBLD) { const [bx, by, bw] = WBLD[k]; if (tx >= bx && tx < bx + bw && ty >= by && ty < by + 3) { wGoDoor(k); return; } }
+  for (const k in WDOOR) if (WDOOR[k][0] === tx && WDOOR[k][1] === ty) { wGoDoor(k); return; }
+  if (wWalk(tx, ty)) wGo((x, y) => x === tx && y === ty, null, [tx, ty]);
+}
+function wGoDoor(k) { const [dx, dy] = WDOOR[k]; wGo((x, y) => x === dx && y === dy, () => { ui.wsheet = k; render(); }, [dx, dy]); }
+function wPlotRect(i) { const r = W.cv.getBoundingClientRect(), x = WPLOTX[i % 4], y = WPLOTY[Math.floor(i / 4)]; return { left: r.left + x / WCOLS * r.width, top: r.top + y / WROWS * r.height, width: 2 / WCOLS * r.width, height: 2 / WROWS * r.height }; }
+function wPlotAct(i) {
+  const F = farm(), p = F.plots[i];
+  if (i >= F.plots.length) { fSay('locked'); render(); return; }
+  if (!p) { ui.farmSel = i; ui.wsheet = 'seed'; render(); return; }
+  const cr = FARM.crops[p.c];
+  if (Date.now() - p.t < (p.d || cr.ms)) { wShowTip(i); return; }
+  farmPlot(i);
+}
+function wShowTip(i) {
+  const F = farm(), p = F.plots[i], cr = FARM.crops[p.c], d = p.d || cr.ms, t = W.tip;
+  t.innerHTML = `<b>${esc(cr.n)}</b> <span lang="ja">${cr.jp}</span> <span class="ro">${cr.ro}</span><br><small>Ready in ${fLeft(p.t + d - Date.now())}</small>`;
+  const x = (WPLOTX[i % 4] + 1) / WCOLS * 100, y = WPLOTY[Math.floor(i / 4)] / WROWS * 100;
+  t.style.left = Math.min(78, Math.max(22, x)) + '%'; t.style.top = y + '%'; t.hidden = false; clearTimeout(W.tipT); W.tipT = setTimeout(() => { t.hidden = true; }, 3500);
+}
+function wInit() {
+  const cv = W.cv = document.createElement('canvas'); cv.width = WCOLS * WT; cv.height = WROWS * WT; cv.className = 'wcanvas'; cv.setAttribute('aria-label', 'Bauer’s farm map. Tap to walk around.'); cv.setAttribute('role', 'img');
+  W.cx = cv.getContext('2d'); W.cx.imageSmoothingEnabled = false;
+  const labs = W.labs = document.createElement('div'); labs.className = 'wlabs';
+  labs.innerHTML = Object.entries(WBLD).map(([k, [x, y, w]]) => `<span class="wlab" style="left:${(x + w / 2) / WCOLS * 100}%;top:${(y + (k === 'market' ? 1.1 : -.1)) / WROWS * 100}%"><b lang="ja">${WLABEL[k][0]}</b> <span class="ro">${WLABEL[k][1]}</span></span>`).join('');
+  const tip = W.tip = document.createElement('div'); tip.className = 'wtip'; tip.hidden = true;
+  cv.addEventListener('click', e => { if (ui.view !== 'world' || ui.wsheet) return; const r = cv.getBoundingClientRect(); wTap(Math.floor((e.clientX - r.left) / r.width * WCOLS), Math.floor((e.clientY - r.top) / r.height * WROWS)); });
+  window.addEventListener('keydown', e => {
+    if (ui.view !== 'world' || ui.wsheet || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
+    const m = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] }[e.key]; if (!m || W.path.length) return;
+    const [x, y] = wTile(), nx = x + m[0], ny = y + m[1]; if (wWalk(nx, ny)) { W.path = [[nx, ny]]; W.after = null; e.preventDefault(); }
+  });
+}
+function wMount() {
+  const host = document.getElementById('whost'); if (!host) return;
+  if (!W.cv) wInit();
+  host.append(W.cv, W.labs, W.tip); W.tip.hidden = true;
+  if (!W.raf) { W.last = 0; W.raf = requestAnimationFrame(wLoop); }
+}
+function wLoop(ts) {
+  if (ui.view !== 'world' || !W.cv || !W.cv.isConnected) { W.raf = 0; return; }
+  W.raf = requestAnimationFrame(wLoop);
+  if (ts - W.last < 32) return; const dt = Math.min(.08, (ts - (W.last || ts)) / 1000); W.last = ts;
+  try { wUpdate(dt, ts / 1000); wvDraw(ts / 1000); } catch (e) { if (!W.err) { W.err = 1; console.error('world: ' + e.message + ' @ ' + (e.stack || '').split('\n')[1]); } }
+}
+function wUpdate(dt, t) {
+  W.tick += dt; if (W.tick > 4) { W.tick = 0; farmSync(); }
+  W.moving = false;
+  if (W.path.length) {
+    const [tx, ty] = W.path[0], gx = tx * WT, gy = ty * WT, dx = gx - W.px, dy = gy - W.py, d = Math.hypot(dx, dy), sp = 58 * dt;
+    W.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    W.moving = true; W.step = Math.floor(t * 8) % 2;
+    if (d <= sp) { W.px = gx; W.py = gy; W.path.shift(); if (!W.path.length) { W.moving = false; wArrive(); } } else { W.px += dx / d * sp; W.py += dy / d * sp; }
+  }
+  const last = W.trail[W.trail.length - 1];
+  if (!last || Math.hypot(last[0] - W.px, last[1] - W.py) > 3) { W.trail.push([W.px, W.py]); if (W.trail.length > 60) W.trail.shift(); }
+  const tg = W.trail[Math.max(0, W.trail.length - 7)] || [W.px, W.py], ddx = tg[0] - W.dx, ddy = tg[1] - W.dy, dd = Math.hypot(ddx, ddy);
+  W.dmov = dd > 3 && Math.hypot(W.px - W.dx, W.py - W.dy) > 18;
+  if (W.dmov) { const s = Math.min(dd, 66 * dt); W.dx += ddx / dd * s; W.dy += ddy / dd * s; if (Math.abs(ddx) > 1) W.dface = ddx > 0 ? 1 : -1; }
+}
+function wvDraw(t) {
+  const season = wSeason(), c = W.cx, F = farm(), now = Date.now();
+  if (W.season !== season || !W.st) { W.st = wBuildStatic(season); W.season = season; }
+  c.drawImage(W.st, 0, 0);
+  const P = WPAL[season];
+  // water shimmer
+  for (let i = 0; i < 9; i++) { const x = 8 * WT + ((t * 9 + i * 17) % 76), y = 16 * WT + 6 + (i * 13) % 56; if (wCh(Math.floor(x / WT), Math.floor(y / WT)) === 'W') wR(c, x, y, 6, 1, season === 'winter' ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.55)'); }
+  // crops and locked plots
+  for (let i = 0; i < 8; i++) {
+    const X = WPLOTX[i % 4] * WT, Y = WPLOTY[Math.floor(i / 4)] * WT;
+    if (i >= F.plots.length) { wR(c, X, Y, 32, 32, P.g1); for (let k = 0; k < 14; k++) wR(c, X + 2 + (k * 7) % 28, Y + 2 + (k * 11) % 28, 2, 1, P.g2); wR(c, X + 3, Y + 3, 26, 1, '#a97a4c'); wR(c, X + 3, Y + 28, 26, 1, '#a97a4c'); wR(c, X + 3, Y + 3, 1, 26, '#a97a4c'); wR(c, X + 28, Y + 3, 1, 26, '#a97a4c'); wR(c, X + 12, Y + 12, 8, 7, '#c99a6a'); wR(c, X + 14, Y + 9, 4, 4, '#8a5c34'); wR(c, X + 15, Y + 14, 2, 3, '#4a3550'); continue; }
+    const p = F.plots[i]; if (!p) continue;
+    const cr = FARM.crops[p.c], f = (now - p.t) / (p.d || cr.ms), stage = f >= 1 ? 3 : f < .12 ? 0 : f < .4 ? 1 : 2;
+    for (let k = 0; k < 4; k++) wCrop(c, p.c, stage === 3 ? 2 : stage, X + (k % 2) * 16, Y + Math.floor(k / 2) * 16, t, i + k, stage === 3);
+    if (stage === 3) { const b = Math.sin(t * 6 + i) * 1.5; wR(c, X + 11, Y - 9 + b, 10, 9, '#fff'); wR(c, X + 12, Y - 10 + b, 8, 11, '#fff'); wR(c, X + 15, Y - 8 + b, 2, 5, '#ff7a9a'); wR(c, X + 15, Y - 2 + b, 2, 2, '#ff7a9a'); wR(c, X + 14, Y + 1 + b, 4, 1, '#fff'); if (Math.sin(t * 3 + i * 2) > .8) { wR(c, X + 3, Y + 5, 3, 1, '#fffbd0'); wR(c, X + 4, Y + 4, 1, 3, '#fffbd0'); } }
+  }
+  // smoke
+  const cooking = F.kits.length > 0;
+  [[WBLD.house, true], [WBLD.kitchen, cooking]].forEach(([b, on], bi) => { if (!on && season !== 'winter') return; const X = (b[0] + b[2]) * WT - 11, Y = b[1] * WT - 16; for (let i = 0; i < 4; i++) { const ph = ((t * .5 + i / 4 + bi * .3) % 1); wR(c, X + Math.sin(ph * 6 + i) * 3 + ph * 4, Y - ph * 22, 3 + Math.floor(ph * 3), 3 + Math.floor(ph * 3), `rgba(255,255,255,${(on ? .75 : .35) * (1 - ph)})`); } });
+  // tap marker
+  if (W.mark) { const a = (performance.now() - W.mark.t) / 700; if (a > 1) W.mark = null; else { const r = 3 + a * 9; c.strokeStyle = `rgba(255,255,255,${1 - a})`; c.lineWidth = 1; c.strokeRect(W.mark.x * WT + 8 - r, W.mark.y * WT + 8 - r, r * 2, r * 2); } }
+  // entities y-sorted
+  const ents = [[W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]].sort((a, b) => a[0] - b[0]);
+  ents.forEach(e => e[1]());
+  // weather and ambient
+  const wx = weatherNow(), n = wx === 'rain' ? 46 : wx === 'snow' ? 38 : wx === 'petals' ? 20 : season === 'winter' ? 14 : season === 'autumn' ? 10 : season === 'spring' ? 8 : 0, kind = wx === 'clear' || wx === 'auto' ? (season === 'winter' ? 'snow' : season === 'autumn' ? 'leaf' : season === 'spring' ? 'petals' : '') : wx;
+  for (let i = 0; i < n && kind; i++) {
+    const sp = kind === 'rain' ? 150 : kind === 'snow' ? 18 : 14, x = (i * 37.7 + Math.sin(t * .8 + i) * (kind === 'rain' ? 0 : 9)) % (WCOLS * WT), y = (t * sp + i * 53.3) % (WROWS * WT + 8) - 4;
+    if (kind === 'rain') wR(c, x, y, 1, 5, 'rgba(160,200,240,.75)'); else if (kind === 'snow') wR(c, x, y, 2, 2, 'rgba(255,255,255,.95)'); else wR(c, x, y, 2, 2, kind === 'leaf' ? (i % 2 ? '#ec9a4c' : '#c4602f') : '#ffc4d6');
+  }
+  // time of day
+  const tod = todOf(), tint = { dawn: 'rgba(255,170,150,.16)', dusk: 'rgba(255,130,110,.2)', night: 'rgba(22,26,90,.42)' }[tod];
+  if (tint) { c.fillStyle = tint; c.fillRect(0, 0, WCOLS * WT, WROWS * WT); }
+  if (tod === 'night' || tod === 'dusk') (W.wins || []).forEach(([x, y]) => { wR(c, x, y, 8, 7, '#ffe9a0'); wR(c, x + 3, y, 1, 7, '#c9a24a'); wR(c, x, y + 3, 8, 1, '#c9a24a'); });
+}
+const wBasket = () => { const F = farm(); return Object.values(F.inv).reduce((a, b) => a + (b > 0 ? b : 0), 0); };
+function wSheetHTML() {
+  const k = ui.wsheet; if (!k) return '';
+  const F = farm(), c = coinsNow();
+  const title = { house: ['いえ', 'ie', 'Farmhouse'], market: ['いちば', 'ichiba', 'Market'], kitchen: ['だいどころ', 'daidokoro', 'Kitchen'], seed: ['たね', 'tane', 'Choose a seed'] }[k];
+  let body = '';
+  if (k === 'house') body = farmPane('orders') + farmPane('shop');
+  else if (k === 'market') body = farmPane('basket');
+  else if (k === 'kitchen') body = farmPane('basket') + farmPane('kitchen');
+  else if (k === 'seed') { body = `<div class="panel"><span class="label">Plot ${ui.farmSel + 1}</span>${Object.entries(FARM.crops).map(([id, cr]) => `<button class="frow" data-a="fplant" data-c="${id}" ${c < cr.seed ? 'aria-disabled="true"' : ''}>${fArt(id)}<span>${fName(cr)}<br><small>${fLeft(fDur(cr.ms, F))} · gives ${cr.y} · sells ${cr.sell} each</small></span><span class="gcoinchip">${coinSvg}${cr.seed}</span></button>`).join('')}</div>`; }
+  return `<div class="wscrim" data-a="wclose"></div><div class="wsheet" role="dialog" aria-label="${title[2]}"><div class="wsh-head"><b>${title[2]} <span lang="ja">${title[0]}</span> <span class="ro">${title[1]}</span></b><button class="btn" data-a="wclose">Close</button></div><div class="wsh-body">${body}</div></div>`;
+}
+function worldView() {
+  const U = ui.g, c = coinsNow(), F = farm();
+  if (!F.gift) { F.gift = 1; S.g.bonus = (S.g.bonus || 0) + 6; gSave(); farmSave(); }
+  const away = farmSync(); if (away && !ui.away) ui.away = away;
+  const gl = U.greet || (U.greet = bl('garden', 'chat'));
+  const awayHTML = ui.away ? `<div class="panel"><span class="label">While you were away</span><p>${Object.entries(ui.away).map(([id, n]) => `+${n} ${esc(FI(id).n.toLowerCase())}`).join(', ')}</p><button class="btn" data-a="fawayx">OK</button></div>` : '';
+  return `${header()}
+  <div class="gtop"><div class="bauer-say"><button class="bchat" data-a="bchat" aria-label="Talk to Bauer"><img class="mascot lg" src="bauer-sweet.jpg" alt="Bauer" onerror="this.style.display='none'"></button>${bubble(gl, 'g' + (U.gk | 0))}</div><div class="gcoins" role="status" aria-label="${c} coins">${coinSvg}<b>${c}</b></div></div>
+  <div class="gctl"><button class="btn" data-a="tab" data-v="garden">‹ Garden</button><button class="btn" data-a="gweather">${({ auto: '⛅ Auto', clear: '☀ Clear', rain: '☔ Rain', petals: '🌸 Petals', snow: '❄ Snow' })[ui.weather || 'auto']}</button><span class="note wnote">Tap the map to walk. Tap a plot or building.</span></div>
+  ${awayHTML}<div id="whost" class="whost"></div>${wSheetHTML()}`;
+}
+
 function cardTitle(c) { return c.t === 'k' ? c.c : c.t === 'g' ? c.p : c.t === 'p' ? plainJ(c.f) : c.w; }
 function cardSub(c) { return c.t === 'k' ? c.m.slice(0, 2).join(', ') : c.t === 'g' ? c.m : c.t === 'p' ? c.en : meaningText(c.m); }
 function progressView() {
@@ -2530,16 +2824,16 @@ const NOTABS = ['study', 'done', 'empty', 'quizrun', 'wrun', 'qresult', 'readrun
 function render() {
   document.documentElement.classList.toggle('hide-ro', !S.settings.romaji);
   const root = $('#root'), tabs = $('#tabs'), v = ui.view;
-  const views = { home: homeView, study: studyView, done: doneView, empty: emptyView, quiz: quizSetup, quizrun: quizRun, wrun: writeRun, progress: progressView, mine: mineView, farm: farmView, qresult: quizResult, readrun: readRun, cjrun: cjRun, bdrun: bdRun, browse: browseView, stickers: stickersView, garden: gardenView, settings: settingsView };
+  const views = { home: homeView, study: studyView, done: doneView, empty: emptyView, quiz: quizSetup, quizrun: quizRun, wrun: writeRun, progress: progressView, mine: mineView, farm: farmView, world: worldView, qresult: quizResult, readrun: readRun, cjrun: cjRun, bdrun: bdRun, browse: browseView, stickers: stickersView, garden: gardenView, settings: settingsView };
   coinMig();
   root.innerHTML = views[v]();
   tabs.hidden = NOTABS.includes(v);
   if (!tabs.hidden) {
-    const cur = v === 'quiz' ? 'quiz' : v === 'browse' ? 'browse' : (v === 'stickers' || v === 'garden' || v === 'farm') ? 'garden' : v === 'settings' ? 'settings' : 'home';
+    const cur = v === 'quiz' ? 'quiz' : v === 'browse' ? 'browse' : (v === 'stickers' || v === 'garden' || v === 'farm' || v === 'world') ? 'garden' : v === 'settings' ? 'settings' : 'home';
     tabs.innerHTML = `<div class="tabs-in">${[['home', 'Study', 'home'], ['quiz', 'Practice', 'quiz'], ['browse', 'Browse', 'browse'], ['garden', 'Garden', 'garden'], ['settings', 'Settings', 'settings']].map(([k, l, i]) =>
       `<button class="tab" data-a="tab" data-v="${k}" ${cur === k ? 'aria-current="page"' : ''}>${icon(i)}<span>${l}</span></button>`).join('')}</div>`;
   }
-  syncMusic(); typeBubbles(); if (v === 'wrun') wBind(); if (v === 'quizrun') maybeSpeakQ();
+  syncMusic(); typeBubbles(); if (v === 'wrun') wBind(); if (v === 'world') wMount(); if (v === 'quizrun') maybeSpeakQ();
   if (v === 'browse') browseList();
   if (v === 'quizrun' && ui.qz.run.fmt === 'type' && !ui.qz.run.answered) { const a = $('#ans'); if (a) a.focus({ preventScroll: true }); }
   if (['study', 'done', 'quizrun', 'qresult'].includes(v)) window.scrollTo(0, 0);
@@ -2574,6 +2868,7 @@ document.addEventListener('click', e => {
   if (a === 'ben') { Bau.en = !Bau.en; Bau.save(); render(); return; }
   if (a === 'gput') { const i = S.g.p.findIndex(q => q[3] === ui.g.sel); if (i >= 0) { S.g.spent = Math.max(0, S.g.spent - GALL[S.g.p[i][0]].p); S.g.p.splice(i, 1); ui.g.sel = null; gSave(); render(); } return; }
   if (a === 'mock') { startMock(); return; }
+  if (a === 'wclose') { ui.wsheet = null; ui.farmSel = null; render(); return; }
   if (a === 'gweather') { ui.weather = WEATHERS[(WEATHERS.indexOf(ui.weather || 'auto') + 1) % WEATHERS.length]; render(); return; }
   if (a === 'fplot') { farmPlot(+el.dataset.i); return; }
   if (a === 'fplant') { farmPlant(el.dataset.c); return; }
