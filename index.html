@@ -325,6 +325,10 @@ html.show-en .bubble .en, .bubble.sen .en { display: block; }
 .note-thumb { background: var(--lav); display: grid; place-items: center; }
 .note-thumb svg { position: static; width: 48px; height: 48px; }
 .gcard { display: block; width: 100%; text-align: left; padding: 0; border: 1.5px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); margin-bottom: 16px; }
+.chch { display: grid; gap: 8px; margin: 8px 0; }
+.chbtn { text-align: left; white-space: normal; line-height: 1.35; }
+.chbtn small { display: block; opacity: .7; font-size: .78rem; }
+.chres { font-weight: 700; margin: 8px 2px; color: var(--accent, #e0507a); }
 .fthumb { display: block; width: 100%; aspect-ratio: 3 / 2; image-rendering: pixelated; object-fit: cover; pointer-events: none; }
 .gcard .gfoot small { display: block; font-size: .72rem; opacity: .75; font-weight: 500; }
 .gmini { position: relative; aspect-ratio: 400 / 240; overflow: hidden; pointer-events: none; }
@@ -1105,7 +1109,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v28${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v29${window.FBAuth ? ' · web' : ''}</p>`;
 }
 const HF = { s: '', cv: null };
 function homeFarmCard() {
@@ -1121,7 +1125,7 @@ function homeFarmCard() {
     }
     url = cv.toDataURL();
     const bits = [], pr = F.plots.filter(p => p && now - p.t >= (p.d || FARM.crops[p.c].ms)).length, ar = F.an.filter(a => a.f && now >= a.f).length, kr = F.kits.filter(k => now - k.t >= fKitMs(k)).length, or = F.orders.filter(o => (F.inv[o.i] || 0) >= o.q).length;
-    if (pr) bits.push(pr + ' ready to pick'); if (ar) bits.push(ar + ' from the barn'); if (kr) bits.push('dish ready'); if (or) bits.push(or + (or === 1 ? ' order' : ' orders') + ' to fill');
+    const cr2 = [0, 1, 2].filter(chatAvail).length; if (cr2) bits.push(cr2 + (cr2 === 1 ? ' villager wants' : ' villagers want') + ' to chat'); if (pr) bits.push(pr + ' ready to pick'); if (ar) bits.push(ar + ' from the barn'); if (kr) bits.push('dish ready'); if (or) bits.push(or + (or === 1 ? ' order' : ' orders') + ' to fill');
     st = bits.length ? bits.join(' · ') : 'Everything is growing';
   } catch (e) { /* thumbnail is optional */ }
   return `<button class="gcard" data-a="tab" data-v="world" aria-label="Open Bauer's farm">${url ? `<img class="fthumb" src="${url}" alt="">` : ''}
@@ -2182,6 +2186,8 @@ function farm() {
   if (!F.inv) F.inv = {};
   if (!Array.isArray(F.kits)) { F.kits = F.kit ? [F.kit] : []; delete F.kit; }
   F.up = Object.assign({ p: 0, s: 0, k: 0, h: 0, c: 0, n: 0, m: 0 }, F.up || {});
+  if (!Array.isArray(F.vc)) F.vc = [{}, {}, {}];
+  if (!Array.isArray(F.hp)) F.hp = [0, 0, 0];
   if (!Array.isArray(F.an)) F.an = [];
   if (F.an.length !== 1 + F.up.n + F.up.m) { const ck = F.an.filter(a => a && a.k === 'chicken'), cw = F.an.filter(a => a && a.k === 'cow'); while (ck.length < 1 + F.up.n) ck.push({ k: 'chicken', f: 0 }); while (cw.length < F.up.m) cw.push({ k: 'cow', f: 0 }); F.an = [...ck.slice(0, 1 + F.up.n), ...cw.slice(0, F.up.m)]; }
   while (F.plots.length < 4 + F.up.p) F.plots.push(null);
@@ -2525,7 +2531,7 @@ function wBuildStatic(season) {
     [[0, 0], [31, 0], [0, 31], [31, 31]].forEach(([cx, cy]) => wR(c, X + cx, Y + cy, 1, 1, 'rgba(0,0,0,0)'));
   }
   // dog house, bench
-  { const X = 6 * WT, Y = 16 * WT; wR(c, X + 2, Y + 14, 28, 18, '#c99a6a'); for (let r = 0; r < 12; r++) wR(c, X + r + 1, Y + 2 + r, 30 - r * 2, 1, r % 3 === 2 ? '#c95a62' : '#e8767c'); wR(c, X + 11, Y + 20, 10, 12, '#4a3550'); wR(c, X + 12, Y + 19, 8, 2, '#4a3550'); wR(c, X + 10, Y + 14, 12, 1, '#a97a4c'); wR(c, X + 3, Y + 29, 5, 3, '#ff9fb8'); wR(c, X + 4, Y + 28, 3, 1, '#ff9fb8'); if (season === 'winter') wR(c, X + 9, Y + 2, 14, 2, '#fff'); }
+  { const X = 6 * WT, Y = 16 * WT; wR(c, X + 2, Y + 14, 28, 18, '#c99a6a'); for (let r = 0; r < 12; r++) wR(c, X + 14 - r, Y + 2 + r, 4 + r * 2, 1, r % 3 === 2 ? '#c95a62' : '#e8767c'); wR(c, X + 11, Y + 20, 10, 12, '#4a3550'); wR(c, X + 12, Y + 19, 8, 2, '#4a3550'); wR(c, X + 10, Y + 14, 12, 1, '#a97a4c'); wR(c, X + 3, Y + 29, 5, 3, '#ff9fb8'); wR(c, X + 4, Y + 28, 3, 1, '#ff9fb8'); if (season === 'winter') wR(c, X + 12, Y + 1, 8, 3, '#fff'); }
   { const X = 5 * WT, Y = 20 * WT; wR(c, X + 1, Y + 6, 30, 4, '#b88455'); wR(c, X + 1, Y + 6, 30, 1, '#d4a06a'); wR(c, X + 3, Y + 10, 3, 5, '#8a5c34'); wR(c, X + 26, Y + 10, 3, 5, '#8a5c34'); wR(c, X + 1, Y + 1, 30, 3, '#a97a4c'); if (season === 'winter') wR(c, X + 1, Y + 5, 30, 2, '#fff'); }
   // trees in y order
   for (let y = 0; y < WROWS; y++) for (let x = 0; x < WCOLS; x++) if (wCh(x, y) === 'T') wTree(c, P, season, x, y, rnd);
@@ -2705,14 +2711,77 @@ function wVilUpdate(dt) {
   });
 }
 function wVilAt(tx, ty) { let best = -1, bd = 9; W.vil.forEach((v, i) => { const d = Math.max(Math.abs(Math.round(v.x / WT) - tx), Math.abs(Math.round(v.y / WT) - ty)); if (d <= 1 && d < bd) { bd = d; best = i; } }); return best; }
-function wTalk(i) { const v = W.vil[i]; v.path = []; v.talk = true; v.face = W.px > v.x ? 1 : -1; ui.wtalk = i; ui.wline = Math.floor(Math.random() * vPool(i).length); ui.wn = (ui.wn | 0) + 1; ui.wsheet = 'talk'; render(); }
+function wTalk(i) { const v = W.vil[i]; v.path = []; v.talk = true; v.face = W.px > v.x ? 1 : -1; ui.wtalk = i; ui.cnote = ''; if (chatAvail(i)) chatStart(i); else ui.chat = null; ui.wline = Math.floor(Math.random() * vPool(i).length); ui.wn = (ui.wn | 0) + 1; ui.wsheet = 'talk'; render(); }
+const vHearts = i => { const F = farm(); return Math.min(5, Math.floor(((F.fr[i] | 0) + (F.hp[i] | 0)) / 3)); };
+const todayStr = () => new Date().toDateString();
+function vcDue(i) { const d = new Date(); d.setHours(0, 0, 0, 0); const r = mul32(d.getDate() * 31 + d.getMonth() * 367 + i * 101 + 7)(); return d.getTime() + (8 + i * 3 + r * 2.5) * 3600e3; }
+function chatAvail(i) { const v = farm().vc[i] || {}; return v.d !== todayStr() && Date.now() >= vcDue(i); }
+const FREACT = {
+  hamster: [['やった！うれしい！', 'yatta! ureshii!', 'Yay! I am happy!'], ['そっか。', 'sokka.', 'I see.'], ['えっ…ひどい。', 'e... hidoi.', 'Huh... that is mean.']],
+  squirrel: [['いいね！最高！', 'ii ne! saikou!', 'Nice! The best!'], ['ふーん、そっか。', 'fuun, sokka.', 'Hmm, okay.'], ['ええ…ざんねん。', 'ee... zannen.', 'Aww... too bad.']],
+  turtle: [['ほっほっ、うれしいね。', 'hoho, ureshii ne.', 'Hoho, that makes me glad.'], ['ふむふむ。', 'fumufumu.', 'Hm-hm.'], ['おやおや…かなしいね。', 'oyaoya... kanashii ne.', 'Oh dear... how sad.']],
+};
+/* each chat: two steps; a step is [question, good reply, so-so reply, rude reply] */
+const FCHAT = {
+  hamster: [
+    [[['今日は何を食べた？', 'kyou wa nani o tabeta?', 'What did you eat today?'], ['おにぎりを食べたよ。おいしかった！', 'onigiri o tabeta yo. oishikatta!', 'I ate a rice ball. It was delicious!'], ['まだ食べてないよ。', 'mada tabetenai yo.', 'I have not eaten yet.'], ['どうでもいいよ。', 'dou demo ii yo.', 'Whatever.']],
+     [['好きな料理は？', 'sukina ryouri wa?', 'What is your favorite dish?'], ['カレーライスが好き！ハムちゃんは？', 'karee raisu ga suki! hamu-chan wa?', 'I like curry rice! How about you?'], ['全部好きだよ。', 'zenbu suki da yo.', 'I like everything.'], ['料理はきらい。', 'ryouri wa kirai.', 'I hate cooking.']]],
+    [[['手伝ってくれる？', 'tetsudatte kureru?', 'Will you help me?'], ['もちろん！何を作る？', 'mochiron! nani o tsukuru?', 'Of course! What are we making?'], ['ちょっとだけね。', 'chotto dake ne.', 'Just a little.'], ['いそがしいから、むり。', 'isogashii kara, muri.', 'I am busy, no way.']],
+     [['ありがとう！今日はどう？', 'arigatou! kyou wa dou?', 'Thanks! How is your day?'], ['いい一日だよ。', 'ii ichinichi da yo.', 'It is a good day.'], ['ふつうだね。', 'futsuu da ne.', 'It is so-so.'], ['話しかけないで。', 'hanashikakenai de.', 'Do not talk to me.']]],
+    [[['このにおい、わかる？', 'kono nioi, wakaru?', 'Can you smell this?'], ['いいにおい！おなかがすいた。', 'ii nioi! onaka ga suita.', 'Smells great! I am hungry.'], ['ちょっとわかるよ。', 'chotto wakaru yo.', 'A little.'], ['くさい！', 'kusai!', 'Stinky!']],
+     [['一緒に食べようよ。', 'issho ni tabeyou yo.', 'Let us eat together.'], ['うん、食べよう！', 'un, tabeyou!', 'Yes, let us eat!'], ['あとでね。', 'ato de ne.', 'Later.'], ['ひとりで食べて。', 'hitori de tabete.', 'Eat by yourself.']]],
+  ],
+  squirrel: [
+    [[['走るのは好き？', 'hashiru no wa suki?', 'Do you like running?'], ['好きだよ！一緒に走ろう！', 'suki da yo! issho ni hashirou!', 'I do! Let us run together!'], ['ちょっとだけ。', 'chotto dake.', 'A little.'], ['つかれるから、きらい。', 'tsukareru kara, kirai.', 'It is tiring, I dislike it.']],
+     [['朝は何時に起きる？', 'asa wa nanji ni okiru?', 'What time do you wake up?'], ['六時に起きるよ。', 'rokuji ni okiru yo.', 'I wake up at six.'], ['七時ごろかな。', 'shichiji goro kana.', 'Around seven, I guess.'], ['起きないよ。', 'okinai yo.', 'I do not.']]],
+    [[['どんぐりを見なかった？', 'donguri o minakatta?', 'Have you seen any acorns?'], ['見たよ！あっちにあったよ。', 'mita yo! atchi ni atta yo.', 'I did! They were over there.'], ['見てないよ。', 'mitenai yo.', 'I have not.'], ['知らない。うるさいな。', 'shiranai. urusai na.', 'Do not know. You are noisy.']],
+     [['見つけたらあげるね。', 'mitsuketara ageru ne.', 'If I find some, they are yours.'], ['ありがとう、楽しみ！', 'arigatou, tanoshimi!', 'Thanks, I am looking forward to it!'], ['うん、わかった。', 'un, wakatta.', 'Yeah, okay.'], ['いらないよ。', 'iranai yo.', 'I do not want them.']]],
+    [[['今日は寒いね。', 'kyou wa samui ne.', 'It is cold today.'], ['うん、寒いね。あたたかくしてね。', 'un, samui ne. atatakaku shite ne.', 'Yes it is. Keep warm.'], ['そうだね。', 'sou da ne.', 'It is.'], ['どうでもいいよ。', 'dou demo ii yo.', 'Whatever.']],
+     [['休みの日は何をする？', 'yasumi no hi wa nani o suru?', 'What do you do on days off?'], ['犬と散歩するよ。', 'inu to sanpo suru yo.', 'I walk my dog.'], ['寝るよ。', 'neru yo.', 'I sleep.'], ['何もしない。', 'nani mo shinai.', 'Nothing.']]],
+  ],
+  turtle: [
+    [[['お茶はいかが？', 'ocha wa ikaga?', 'Would you like some tea?'], ['いただきます。ありがとう。', 'itadakimasu. arigatou.', 'Yes please. Thank you.'], ['少しだけください。', 'sukoshi dake kudasai.', 'Just a little, please.'], ['いらない。', 'iranai.', 'No.']],
+     [['今日はゆっくりできた？', 'kyou wa yukkuri dekita?', 'Could you relax today?'], ['うん、ゆっくりできたよ。', 'un, yukkuri dekita yo.', 'Yes, I could relax.'], ['あまりできなかった。', 'amari dekinakatta.', 'Not really.'], ['そんなひま、ないよ。', 'sonna hima, nai yo.', 'I have no time for that.']]],
+    [[['池を見て。きれいでしょう？', 'ike o mite. kirei deshou?', 'Look at the pond. Pretty, right?'], ['うん、とてもきれいだね。', 'un, totemo kirei da ne.', 'Yes, very pretty.'], ['まあまあだね。', 'maa maa da ne.', 'It is okay.'], ['ただの水でしょ。', 'tada no mizu desho.', 'It is just water.']],
+     [['魚がいるよ。', 'sakana ga iru yo.', 'There are fish.'], ['ほんとう？見たい！', 'hontou? mitai!', 'Really? I want to see!'], ['へえ。', 'hee.', 'Oh.'], ['つまらない。', 'tsumaranai.', 'Boring.']]],
+    [[['昔の話をしようか？', 'mukashi no hanashi o shiyou ka?', 'Shall I tell you an old story?'], ['お願いします！', 'onegai shimasu!', 'Yes please!'], ['短いのなら。', 'mijikai no nara.', 'If it is a short one.'], ['長い話はいやだ。', 'nagai hanashi wa iya da.', 'I do not like long stories.']],
+     [['ゆっくり歩くと、いろいろ見えるよ。', 'yukkuri aruku to, iroiro mieru yo.', 'If you walk slowly, you see many things.'], ['なるほど。私もゆっくり歩くよ。', 'naruhodo. watashi mo yukkuri aruku yo.', 'I see. I will walk slowly too.'], ['そうなんだ。', 'sou nanda.', 'Is that so.'], ['おそいね。', 'osoi ne.', 'You are slow.']]],
+  ],
+};
+const vl = l => [l[0], hasK(l[0]) || farmRoOn() ? l[1] : '', l[2]];
+function chatStart(i) {
+  const F = farm(), n = (F.vc[i] || {}).n | 0, sh = () => [0, 1, 2].sort(() => Math.random() - .5);
+  ui.chat = { i, n, s: 0, r: null, gain: 0, o: [sh(), sh()] }; ui.cnote = '';
+}
+function chatPick(q) { const C = ui.chat; if (!C || C.r != null) return; C.r = q; C.gain += [2, 1, -1][q]; render(); }
+function chatNext() {
+  const C = ui.chat; if (!C || C.r == null) return;
+  if (C.s < 1) { C.s++; C.r = null; render(); return; }
+  const F = farm(), i = C.i, before = vHearts(i);
+  F.hp[i] = Math.max(0, (F.hp[i] | 0) + C.gain); F.vc[i] = { d: todayStr(), n: C.n + 1 };
+  const after = vHearts(i); let coins = Math.max(0, C.gain), note = `Chat done. Hearts ${C.gain >= 0 ? '+' : '−'}${Math.abs(C.gain)}${coins ? ' · +' + coins + ' coins' : ''}`;
+  if (after > before) { coins += 5 * (after - before); note += ` · new heart! +${5 * (after - before)} coins`; }
+  if (coins) { S.g.bonus = (S.g.bonus || 0) + coins; gSave(); }
+  ui.cnote = note; ui.chat = null; farmSave(); render();
+}
+function chatHTML() {
+  const C = ui.chat, F = farm(), V = FVIL[C.i], cv = FCHAT[V.k][C.n % FCHAT[V.k].length], st = cv[C.s], hearts = vHearts(C.i);
+  const q = C.r == null ? vl(st[0]) : vl(FREACT[V.k][C.r]), key = `c${C.i}:${C.n}:${C.s}:${C.r}`;
+  const en = ui.farmEn ? '<br><small class="chen">' : '';
+  const choices = C.r == null ? `<div class="chch">${C.o[C.s].map(k => { const l = vl(st[k + 1]); return `<button class="btn chbtn" data-a="chpick" data-q="${k}"><span lang="ja">${esc(l[0])}</span>${l[1] ? ` <span class="ro">${esc(l[1])}</span>` : ''}${ui.farmEn ? `<small>${esc(l[2])}</small>` : ''}</button>`; }).join('')}</div>` :
+    `<p class="chres">${['♥ +2', '♥ +1', '♥ −1'][C.r]}</p><div class="vbtns"><button class="btn primary" data-a="chnext">${C.s < 1 ? 'Next' : 'Finish'}</button></div>`;
+  return `<div class="panel"><span class="label">${V.n}${fro(V.n, V.ro)} · <span aria-label="${hearts} hearts">${'♥'.repeat(hearts)}${'♡'.repeat(5 - hearts)}</span> · chat ${C.s + 1}/2</span>
+    <div class="vrow"><span class="vface" aria-hidden="true"><svg viewBox="0 0 48 48">${GA[V.k]()}</svg></span>${bubble(q, key, V.k, V.n)}</div>
+    ${choices}<button class="linkbtn" data-a="fen">${ui.farmEn ? 'Hide English' : 'Show English'}</button><p class="note vhint">Tap the speech bubble for English. Pick a reply.</p></div>`;
+}
 function wTalkHTML() {
-  const F = farm(), i = ui.wtalk | 0, V = FVIL[i], pool = vPool(i), ln = pool[(ui.wline | 0) % pool.length], o = F.orders[i], hearts = Math.min(5, Math.floor((F.fr[i] | 0) / 3));
+  if (ui.chat && ui.chat.i === (ui.wtalk | 0)) return chatHTML();
+  const F = farm(), i = ui.wtalk | 0, V = FVIL[i], pool = vPool(i), ln = pool[(ui.wline | 0) % pool.length], o = F.orders[i], hearts = vHearts(i);
   const it = FI(o.i), have = F.inv[o.i] || 0, ok = have >= o.q;
   const known = S.own.some(x => !x.x && x.w === ln[0]);
   return `<div class="panel"><span class="label">${V.n}${fro(V.n, V.ro)} · <span aria-label="${hearts} hearts">${'♥'.repeat(hearts)}${'♡'.repeat(5 - hearts)}</span></span>
     <div class="vrow"><span class="vface" aria-hidden="true"><svg viewBox="0 0 48 48">${GA[V.k]()}</svg></span>${bubble(ln, 'v' + i + ':' + (ui.wn | 0), V.k, V.n)}</div>
-    <p class="note vhint">Tap the speech bubble for English.</p>
+    <p class="note vhint">Tap the speech bubble for English.</p>${ui.cnote ? `<p class="chres">${esc(ui.cnote)}</p>` : ""}
     <div class="vbtns"><button class="btn sm" data-a="wmore">↻ Another phrase</button><button class="btn sm" data-a="wsave" ${known ? 'disabled' : ''}>${known ? '✓ Saved' : '＋ Save phrase'}</button></div></div>
     <div class="panel"><span class="label">Request</span><div class="order"><svg viewBox="0 0 48 48" class="cust" aria-hidden="true">${GA[V.k]()}</svg><div><b lang="ja"><span class="nw">${it.jp}を</span> <span class="nw">${FCOUNT[o.q] || o.q + 'こ'}</span> <span class="nw">ください</span></b>${ordRo(it, o)}<br><small>“${o.q} ${esc(it.n.toLowerCase())}, please” · You have ${have}/${o.q}</small></div><button class="btn ${ok ? 'primary' : ''}" data-a="fdeliver" data-i="${i}" ${ok ? '' : 'disabled'}>${coinSvg}${o.r}</button></div></div>`;
 }
@@ -2779,7 +2848,7 @@ function wvDraw(t) {
   // tap marker
   if (W.mark) { const a = (performance.now() - W.mark.t) / 700; if (a > 1) W.mark = null; else { const r = 3 + a * 9; c.strokeStyle = `rgba(255,255,255,${1 - a})`; c.lineWidth = 1; c.strokeRect(W.mark.x * WT + 8 - r, W.mark.y * WT + 8 - r, r * 2, r * 2); } }
   // entities y-sorted
-  const ents = [...wAniEnts(c, F, t, now), ...W.vil.map((v, i) => [v.y, () => { wAnimal(c, v.k, v.x, v.y + 2, v.face, v.mov, Math.floor(t * 6 + i) % 2); const o = F.orders[i]; if (o && (F.inv[o.i] || 0) >= o.q && !v.talk) { const b = Math.sin(t * 6 + i) * 1; wR(c, v.x + 4, v.y - 9 + b, 7, 8, '#fff'); wR(c, v.x + 3, v.y - 8 + b, 9, 6, '#fff'); wR(c, v.x + 7, v.y - 8 + b, 1, 4, '#ff7a9a'); wR(c, v.x + 7, v.y - 3 + b, 1, 1, '#ff7a9a'); } }]), [W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]].sort((a, b) => a[0] - b[0]);
+  const ents = [...wAniEnts(c, F, t, now), ...W.vil.map((v, i) => [v.y, () => { wAnimal(c, v.k, v.x, v.y + 2, v.face, v.mov, Math.floor(t * 6 + i) % 2); const o = F.orders[i], ch = !v.talk && chatAvail(i); if (ch) { const b = Math.sin(t * 5 + i) * 1.5; wR(c, v.x + 3, v.y - 11 + b, 9, 10, '#ffe58a'); wR(c, v.x + 4, v.y - 12 + b, 7, 12, '#ffe58a'); wR(c, v.x + 7, v.y - 10 + b, 2, 5, '#8a5a00'); wR(c, v.x + 7, v.y - 4 + b, 2, 2, '#8a5a00'); wR(c, v.x + 6, v.y - 1 + b, 3, 1, '#ffe58a'); } else if (o && (F.inv[o.i] || 0) >= o.q && !v.talk) { const b = Math.sin(t * 6 + i) * 1; wR(c, v.x + 4, v.y - 9 + b, 7, 8, '#fff'); wR(c, v.x + 3, v.y - 8 + b, 9, 6, '#fff'); wR(c, v.x + 7, v.y - 8 + b, 1, 4, '#ff7a9a'); wR(c, v.x + 7, v.y - 3 + b, 1, 1, '#ff7a9a'); } }]), [W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]].sort((a, b) => a[0] - b[0]);
   ents.forEach(e => e[1]());
   // weather and ambient
   const wx = weatherNow(), n = wx === 'rain' ? 46 : wx === 'snow' ? 38 : wx === 'petals' ? 20 : season === 'winter' ? 14 : season === 'autumn' ? 10 : season === 'spring' ? 8 : 0, kind = wx === 'clear' || wx === 'auto' ? (season === 'winter' ? 'snow' : season === 'autumn' ? 'leaf' : season === 'spring' ? 'petals' : '') : wx;
@@ -3143,12 +3212,14 @@ document.addEventListener('click', e => {
   if (a === 'bvoice') { Bau.on = !Bau.on; Bau.save(); if (Bau.on) { Bau.unlock(); setTimeout(() => ['わ','ん'].forEach((c, i) => setTimeout(() => Bau.blip(c), i * 110)), 60); } render(); return; }
   if (a === 'ftip') { try { localStorage.setItem(FTK, farmTipOn() ? '0' : '1'); } catch (e) { /* ignore */ } ui.farmTip = null; render(); return; }
   if (a === 'fromaji') { try { localStorage.setItem(FRK, farmRoOn() ? '0' : '1'); } catch (e) { /* ignore */ } render(); return; }
+  if (a === 'chpick') { chatPick(+el.dataset.q); return; }
+  if (a === 'chnext') { chatNext(); return; }
   if (a === 'afeed') { aniFeed(+el.dataset.i); return; }
   if (a === 'acollect') { aniCollect(+el.dataset.i); return; }
   if (a === 'ben') { Bau.en = !Bau.en; Bau.save(); render(); return; }
   if (a === 'gput') { const i = S.g.p.findIndex(q => q[3] === ui.g.sel); if (i >= 0) { S.g.spent = Math.max(0, S.g.spent - GALL[S.g.p[i][0]].p); S.g.p.splice(i, 1); ui.g.sel = null; gSave(); render(); } return; }
   if (a === 'mock') { startMock(); return; }
-  if (a === 'wclose') { ui.wsheet = null; ui.farmSel = null; ui.wtalk = null; if (W.vil) W.vil.forEach(v => { v.talk = false; }); render(); return; }
+  if (a === 'wclose') { ui.chat = null; ui.cnote = ''; ui.wsheet = null; ui.farmSel = null; ui.wtalk = null; if (W.vil) W.vil.forEach(v => { v.talk = false; }); render(); return; }
   if (a === 'wmore') { ui.wline = ((ui.wline | 0) + 1) % vPool(ui.wtalk | 0).length; ui.wn = (ui.wn | 0) + 1; render(); return; }
   if (a === 'wsave') { const ln = vPool(ui.wtalk | 0)[(ui.wline | 0) % vPool(ui.wtalk | 0).length]; if (!S.own.some(x => !x.x && x.w === ln[0])) { S.own.push({ id: 'o:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), w: ln[0], r: ln[0], rIn: '', ro: ln[1], m: ln[2], n: 'Villager phrase', u: Date.now() }); rebuildOwn(); markDirty(); } render(); return; }
   if (a === 'gweather') { ui.weather = WEATHERS[(WEATHERS.indexOf(ui.weather || 'auto') + 1) % WEATHERS.length]; render(); return; }
