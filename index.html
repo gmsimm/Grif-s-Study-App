@@ -1117,7 +1117,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v31${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v32${window.FBAuth ? ' · web' : ''}</p>`;
 }
 const HF = { s: '', cv: null };
 function homeFarmCard() {
@@ -1250,7 +1250,7 @@ const Bau = {
   },
   blip(ch, v) {
     const c = this.ctx; if (!this.on || !c || c.state !== 'running' || /[\s、。！？!?,.…〜~ー]/.test(ch)) return;
-    const P = { bauer: { b: 520, s: 1, a: [.8, 1.15], t: .045, d: .085, g: .16, t1: 'triangle', t2: 'sine', r: [1.6, 2.3] }, hamster: { b: 1000, s: .6, a: [.72, 1.32], t: .03, d: .06, g: .12, t1: 'sine', t2: 'triangle', r: [2, 2.6] }, squirrel: { b: 760, s: .8, a: [1, 1.5], t: .018, d: .065, g: .07, t1: 'square', t2: 'sine', r: [1.5, 2] }, turtle: { b: 215, s: .5, a: [1.2, .82], t: .12, d: .19, g: .2, t1: 'triangle', t2: 'sine', r: [1.5, 1.25] } }[v] || null, p = P || { b: 520, s: 1, a: [.8, 1.15], t: .045, d: .085, g: .16, t1: 'triangle', t2: 'sine', r: [1.6, 2.3] };
+    const P = { bauer: { b: 520, s: 1, a: [.8, 1.15], t: .045, d: .085, g: .16, t1: 'triangle', t2: 'sine', r: [1.6, 2.3] }, hamster: { b: 1000, s: .6, a: [.72, 1.32], t: .03, d: .06, g: .12, t1: 'sine', t2: 'triangle', r: [2, 2.6] }, squirrel: { b: 760, s: .8, a: [1, 1.5], t: .018, d: .065, g: .07, t1: 'square', t2: 'sine', r: [1.5, 2] }, bear: { b: 150, s: .5, a: [1.15, .8], t: .1, d: .17, g: .2, t1: 'triangle', t2: 'sine', r: [1.5, 1.3] }, turtle: { b: 215, s: .5, a: [1.2, .82], t: .12, d: .19, g: .2, t1: 'triangle', t2: 'sine', r: [1.5, 1.25] } }[v] || null, p = P || { b: 520, s: 1, a: [.8, 1.15], t: .045, d: .085, g: .16, t1: 'triangle', t2: 'sine', r: [1.6, 2.3] };
     try {
       const t = c.currentTime, code = ch.charCodeAt(0), sc = [0, 2, 4, 7, 9], n = (sc[code % 5] + 12 * ((code >> 3) % 2)) * p.s;
       const f = p.b * Math.pow(2, n / 12) * (1 + (Math.random() - .5) * .05);
@@ -1284,7 +1284,7 @@ function typeBubbles() {
       const ch = chars[i++];
       bj.innerHTML = esc(chars.slice(0, i).join('')) + '<span class="gh">' + esc(chars.slice(i).join('')) + '</span>';
       Bau.blip(ch, el.dataset.voice);
-      if (i < chars.length) setTimeout(step, (/[、。！？!?…]/.test(ch) ? 230 : 0) + ({ hamster: 72, squirrel: 66, turtle: 108 }[el.dataset.voice] || 80)); else fin();
+      if (i < chars.length) setTimeout(step, (/[、。！？!?…]/.test(ch) ? 230 : 0) + ({ hamster: 72, squirrel: 66, turtle: 108, bear: 96 }[el.dataset.voice] || 80)); else fin();
     };
     setTimeout(step, 120);
   });
@@ -2258,6 +2258,7 @@ Object.assign(GA, {
   curry: () => `<ellipse cx="24" cy="36" rx="20" ry="8" fill="#fff" ${ln}/><path d="M6 34C6 22 24 20 30 26C40 24 44 32 40 38C32 42 12 42 6 34z" fill="#d99a4a" ${ln}/><circle cx="16" cy="32" r="3" fill="#ff9a4d"/><circle cx="26" cy="35" r="3" fill="#ffe08a"/><path d="M8 40C16 44 32 44 40 40" fill="none" stroke="#fff" stroke-width="3"/>`,
 });
 Object.assign(GA, {
+  bear: () => `<circle cx="12" cy="12" r="6" fill="#8a5a3a" ${ln}/><circle cx="36" cy="12" r="6" fill="#8a5a3a" ${ln}/><circle cx="24" cy="26" r="17" fill="#9c6b45" ${ln}/><ellipse cx="24" cy="31" rx="8" ry="6" fill="#e8c9a0"/><ellipse cx="24" cy="28" rx="3" ry="2" fill="#3a2a30"/><circle cx="17" cy="22" r="2" fill="#3a2a30"/><circle cx="31" cy="22" r="2" fill="#3a2a30"/><path d="M14 8L24 4L34 8L34 11L14 11z" fill="#fff" ${ln}/>`,
   chicken: () => `<path d="M12 28C12 18 30 16 34 24C38 22 42 24 41 28L36 30C36 38 28 42 22 42C15 42 12 36 12 28z" fill="#fff" ${ln}/><path d="M33 12C33 8 38 8 38 12C41 10 42 15 38 16C36 18 32 17 33 12z" fill="#ff5a4d"/><circle cx="36" cy="20" r="1.6" fill="#3a2a40"/><path d="M40 22L46 24L40 26z" fill="#ffb03c"/><path d="M8 20C6 24 8 28 13 29" fill="none" stroke="#e8dcc8" stroke-width="4" stroke-linecap="round"/><path d="M20 42V46M27 42V46" stroke="#ffb03c" stroke-width="2.5" stroke-linecap="round"/>`,
   cow: () => `<rect x="6" y="18" width="28" height="18" rx="6" fill="#fff" ${ln}/><circle cx="15" cy="25" r="5" fill="#3a2a40"/><circle cx="27" cy="30" r="4" fill="#3a2a40"/><rect x="30" y="10" width="14" height="16" rx="5" fill="#fff" ${ln}/><rect x="34" y="19" width="10" height="7" rx="3" fill="#ffb3b8"/><circle cx="38" cy="22" r="1" fill="#c0707a"/><circle cx="41" cy="22" r="1" fill="#c0707a"/><circle cx="35" cy="16" r="1.5" fill="#3a2a40"/><path d="M31 10L29 6M43 10L45 6" stroke="#e8d4a8" stroke-width="2.5" stroke-linecap="round"/><path d="M10 36V44M28 36V44" stroke="#3a2a40" stroke-width="3" stroke-linecap="round"/>`,
   egg: () => `<path d="M24 6C34 6 40 24 40 30C40 38 33 43 24 43C15 43 8 38 8 30C8 24 14 6 24 6z" fill="#fff1d6" ${ln}/><ellipse cx="18" cy="22" rx="3" ry="5" fill="#fff" opacity=".7"/>`,
@@ -2396,11 +2397,11 @@ function farmPlant(id) {
 function farmCraft(id) {
   const F = farm(), r = FARM.recipes[id]; if (!r || F.kits.length >= 1 + F.up.k || !fCan(r, F)) return;
   for (const [k, n] of Object.entries(r.need)) F.inv[k] -= n;
-  F.kits.push({ r: id, t: Date.now(), d: fDur(r.ms, F) }); fSay('craft'); farmSave(); render();
+  F.kits.push({ r: id, t: Date.now(), d: fDur(r.ms, F) }); ui.barLine = 3; ui.barN = (ui.barN | 0) + 1; fSay('craft'); farmSave(); render();
 }
 function farmCollect(i) {
   const F = farm(), k = F.kits[i]; if (!k || Date.now() - k.t < fKitMs(k)) return;
-  const r0 = fRect(`[data-a="fcollect"][data-i="${i}"]`); F.inv[k.r] = (F.inv[k.r] || 0) + 1; F.cooked++; F.kits.splice(i, 1); fSay('harvest'); farmSave(); render(); fxBurst(r0, ['#ffd86b', '#ffb067', '#fff'], 10, '+1');
+  const r0 = fRect(`[data-a="fcollect"][data-i="${i}"]`); F.inv[k.r] = (F.inv[k.r] || 0) + 1; F.cooked++; F.kits.splice(i, 1); ui.barLine = 4; ui.barN = (ui.barN | 0) + 1; fSay('harvest'); farmSave(); render(); fxBurst(r0, ['#ffd86b', '#ffb067', '#fff'], 10, '+1');
 }
 function farmSell(id) {
   const F = farm(), n = F.inv[id] || 0, it = FI(id); if (!n || !it) return;
@@ -2470,9 +2471,27 @@ const WPAL = {
   winter: { g1: '#e9f2f6', g2: '#d3e2ea', g3: '#fbfeff', path: '#dcd5ca', path2: '#c6beb2', leaf: '#5f9080', leaf2: '#3f6e60', water: '#b9deee', f: ['#fff', '#fff', '#cfe6f2'] },
 };
 const wSeason = () => { const m = new Date().getMonth() + 1; return m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter'; };
-const W = { cv: null, cx: null, raf: 0, last: 0, st: null, season: '', path: [], after: null, mark: null, px: 7 * WT, py: 6 * WT, dir: 'down', step: 0, moving: false, trail: [], dx: 6 * WT, dy: 6 * WT, dface: 1, tipT: 0, tick: 0 };
-const wCh = (x, y) => (WMAP[y] || '')[x] || 'T';
-const wWalk = (x, y) => x >= 0 && y >= 0 && x < WCOLS && y < WROWS && '.pD*'.includes(wCh(x, y));
+const W = { cv: null, cx: null, raf: 0, last: 0, st: null, season: '', path: [], after: null, mark: null, px: 7 * WT, py: 6 * WT, dir: 'down', step: 0, moving: false, trail: [], dx: 6 * WT, dy: 6 * WT, dface: 1, tipT: 0, tick: 0, scene: 'out' };
+const I = { v: [null, null, null], st: null, tod: '' };
+const ITAV = [
+  'WWWWWWWWWWWWWWW',
+  'WWWWWWWWWWWWWWW',
+  'WFF....SSS....W',
+  'W.............W',
+  'WKKcccccccccKKW',
+  'W.............W',
+  'W.............W',
+  'W.TT.......TT.W',
+  'W.............W',
+  'W.....TT......W',
+  'W.............W',
+  'WWWWWWWDWWWWWWW',
+];
+const IBAR = [5, 3];
+const wMapNow = () => W.scene === 'tavern' ? ITAV : WMAP;
+const wRowsNow = () => wMapNow().length;
+const wCh = (x, y) => (wMapNow()[y] || '')[x] || 'T';
+const wWalk = (x, y) => x >= 0 && y >= 0 && x < WCOLS && y < wRowsNow() && '.pD*'.includes(wCh(x, y));
 function mul32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const wR = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
 function wTree(c, P, season, x, y, rnd) {
@@ -2635,7 +2654,8 @@ function wGo(goalFn, after, mark) {
 function wArrive() { const a = W.after; W.after = null; if (a) a(); }
 function wPlotAt(x, y) { for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) if (x >= WPLOTX[q] && x < WPLOTX[q] + 2 && y >= WPLOTY[r] && y < WPLOTY[r] + 2) return r * 4 + q; return -1; }
 function wTap(tx, ty) {
-  if (tx < 0 || ty < 0 || tx >= WCOLS || ty >= WROWS) return;
+  if (tx < 0 || ty < 0 || tx >= WCOLS || ty >= wRowsNow()) return;
+  if (W.scene === 'tavern') { iTap(tx, ty); return; }
   const vi = wVilAt(tx, ty);
   if (vi >= 0) { const vx = Math.round(W.vil[vi].x / WT), vy = Math.round(W.vil[vi].y / WT); wGo((x, y) => wWalk(x, y) && Math.abs(x - vx) + Math.abs(y - vy) === 1, () => wTalk(vi), [vx, vy]); return; }
   const pi = wPlotAt(tx, ty);
@@ -2644,7 +2664,7 @@ function wTap(tx, ty) {
   for (const k in WDOOR) if (WDOOR[k][0] === tx && WDOOR[k][1] === ty) { wGoDoor(k); return; }
   if (wWalk(tx, ty)) wGo((x, y) => x === tx && y === ty, null, [tx, ty]);
 }
-function wGoDoor(k) { const [dx, dy] = WDOOR[k]; wGo((x, y) => x === dx && y === dy, () => { ui.wsheet = k; render(); }, [dx, dy]); }
+function wGoDoor(k) { const [dx, dy] = WDOOR[k]; wGo((x, y) => x === dx && y === dy, () => { if (k === 'kitchen') { enterTavern(); return; } ui.wsheet = k; render(); }, [dx, dy]); }
 function wPlotRect(i) { const r = W.cv.getBoundingClientRect(), x = WPLOTX[i % 4], y = WPLOTY[Math.floor(i / 4)]; return { left: r.left + x / WCOLS * r.width, top: r.top + y / WROWS * r.height, width: 2 / WCOLS * r.width, height: 2 / WROWS * r.height }; }
 function wPlotAct(i) {
   const F = farm(), p = F.plots[i];
@@ -2668,7 +2688,7 @@ function wInit() {
   const labs = W.labs = document.createElement('div'); labs.className = 'wlabs';
   labs.innerHTML = wLabsHTML();
   const tip = W.tip = document.createElement('div'); tip.className = 'wtip'; tip.hidden = true;
-  cv.addEventListener('click', e => { if (ui.view !== 'world' || ui.wsheet) return; const r = cv.getBoundingClientRect(); wTap(Math.floor((e.clientX - r.left) / r.width * WCOLS), Math.floor((e.clientY - r.top) / r.height * WROWS)); });
+  cv.addEventListener('click', e => { if (ui.view !== 'world' || ui.wsheet) return; const r = cv.getBoundingClientRect(); wTap(Math.floor((e.clientX - r.left) / r.width * WCOLS), Math.floor((e.clientY - r.top) / r.height * wRowsNow())); });
   window.addEventListener('keydown', e => {
     if (ui.view !== 'world' || ui.wsheet || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
     const m = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] }[e.key]; if (!m || W.path.length) return;
@@ -2685,11 +2705,11 @@ function wLoop(ts) {
   if (ui.view !== 'world' || !W.cv || !W.cv.isConnected) { W.raf = 0; return; }
   W.raf = requestAnimationFrame(wLoop);
   if (ts - W.last < 32) return; const dt = Math.min(.08, (ts - (W.last || ts)) / 1000); W.last = ts;
-  try { wUpdate(dt, ts / 1000); wvDraw(ts / 1000); } catch (e) { if (!W.err) { W.err = 1; console.error('world: ' + e.message + ' @ ' + (e.stack || '').split('\n')[1]); } }
+  try { wUpdate(dt, ts / 1000); wvDraw(ts / 1000); if (W.scene === 'tavern' && !W.path.length && wTile()[1] >= 11) exitTavern(); } catch (e) { if (!W.err) { W.err = 1; console.error('world: ' + e.message + ' @ ' + (e.stack || '').split('\n')[1]); } }
 }
 function wUpdate(dt, t) {
   W.tick += dt; if (W.tick > 4) { W.tick = 0; farmSync(); }
-  wVilUpdate(dt); wAniUpdate(dt);
+  if (W.scene === 'tavern') iVilUpdate(dt); else { wVilUpdate(dt); wAniUpdate(dt); }
   W.moving = false;
   if (W.path.length) {
     const [tx, ty] = W.path[0], gx = tx * WT, gy = ty * WT, dx = gx - W.px, dy = gy - W.py, d = Math.hypot(dx, dy), sp = 58 * dt;
@@ -2710,6 +2730,8 @@ const FVIL = [
   { k: 'turtle', n: 'かめさん', ro: 'kame-san', spot: [9, 14], lines: [['ゆっくりでいいよ', 'yukkuri de ii yo', 'Take your time.'], ['のんびりしようね', 'nonbiri shiyou ne', "Let's relax."], ['池はきれいだね', 'ike wa kirei da ne', 'The pond is pretty.'], ['今日は何を植えたの？', 'kyou wa nani o ueta no?', 'What did you plant today?'], ['お茶はいかが？', 'ocha wa ikaga?', 'How about some tea?'], ['いい一日だったね', 'ii ichinichi datta ne', 'It was a good day.']] },
 ];
 const FSEASONLINE = { spring: ['桜がきれいだね', 'sakura ga kirei da ne', 'The cherry blossoms are pretty.'], summer: ['暑いね', 'atsui ne', "It's hot."], autumn: ['秋になったね', 'aki ni natta ne', "It's autumn now."], winter: ['雪だ！寒いね', 'yuki da! samui ne', "Snow! It's cold."] };
+const VIN = [[17, 22], [12, 14], [19, 23]];
+const vIn = i => { const h = new Date().getHours(); return h >= VIN[i][0] && h < VIN[i][1]; };
 const vPool = i => FVIL[i].lines.concat([FSEASONLINE[wSeason()]], (festNow() || { lines: [] }).lines);
 function wAnimal(c, kind, x, y, face, mov, step) {
   c.save(); c.translate(Math.round(x) + (face < 0 ? 14 : 0), Math.round(y) - (mov && step ? 1 : 0)); c.scale(face, 1);
@@ -2745,14 +2767,14 @@ function wAniEnts(c, F, t, now) {
   }]);
 }
 function wVilUpdate(dt) {
-  W.vil.forEach(v => {
-    v.mov = false; if (v.talk) return;
+  W.vil.forEach((v, vi) => {
+    if (vIn(vi)) return; v.mov = false; if (v.talk) return;
     if (v.path.length) { const [tx, ty] = v.path[0], gx = tx * WT, gy = ty * WT, dx = gx - v.x, dy = gy - v.y, d = Math.hypot(dx, dy), sp = 24 * dt; v.mov = true; if (Math.abs(dx) > .5) v.face = dx > 0 ? 1 : -1; if (d <= sp) { v.x = gx; v.y = gy; v.path.shift(); } else { v.x += dx / d * sp; v.y += dy / d * sp; } }
     else { v.wait -= dt; if (v.wait <= 0) { v.wait = 3 + Math.random() * 6; const cx = Math.round(v.x / WT), cy = Math.round(v.y / WT), cand = []; for (let y = Math.max(1, cy - 5); y < Math.min(WROWS - 1, cy + 6); y++) for (let x = 1; x < WCOLS - 1; x++) if (wWalk(x, y) && wCh(x, y) !== 'D' && Math.hypot(x - cx, y - cy) <= 6) cand.push([x, y]); const g = cand[Math.floor(Math.random() * cand.length)]; if (g) { const p = wBFS(cx, cy, (x, y) => x === g[0] && y === g[1]); if (p) v.path = p; } } }
   });
 }
-function wVilAt(tx, ty) { let best = -1, bd = 9; W.vil.forEach((v, i) => { const d = Math.max(Math.abs(Math.round(v.x / WT) - tx), Math.abs(Math.round(v.y / WT) - ty)); if (d <= 1 && d < bd) { bd = d; best = i; } }); return best; }
-function wTalk(i) { const v = W.vil[i]; v.path = []; v.talk = true; v.face = W.px > v.x ? 1 : -1; ui.wtalk = i; ui.cnote = ''; if (chatAvail(i)) chatStart(i); else ui.chat = null; ui.wline = Math.floor(Math.random() * vPool(i).length); ui.wn = (ui.wn | 0) + 1; ui.wsheet = 'talk'; render(); }
+function wVilAt(tx, ty) { let best = -1, bd = 9; W.vil.forEach((v, i) => { if (vIn(i)) return; const d = Math.max(Math.abs(Math.round(v.x / WT) - tx), Math.abs(Math.round(v.y / WT) - ty)); if (d <= 1 && d < bd) { bd = d; best = i; } }); return best; }
+function wTalk(i) { const v = (W.scene === 'tavern' ? I.v : W.vil)[i]; if (!v) return; v.path = []; v.talk = true; v.face = W.px > v.x ? 1 : -1; ui.wtalk = i; ui.cnote = ''; if (chatAvail(i)) chatStart(i); else ui.chat = null; ui.wline = Math.floor(Math.random() * vPool(i).length); ui.wn = (ui.wn | 0) + 1; ui.wsheet = 'talk'; render(); }
 const vHearts = i => { const F = farm(); return Math.min(5, Math.floor(((F.fr[i] | 0) + (F.hp[i] | 0)) / 3)); };
 const todayStr = () => new Date().toDateString();
 function vcDue(i) { const d = new Date(); d.setHours(0, 0, 0, 0); const r = mul32(d.getDate() * 31 + d.getMonth() * 367 + i * 101 + 7)(); return d.getTime() + (8 + i * 3 + r * 2.5) * 3600e3; }
@@ -2827,6 +2849,105 @@ function wTalkHTML() {
     <div class="panel"><span class="label">Request</span><div class="order"><svg viewBox="0 0 48 48" class="cust" aria-hidden="true">${GA[V.k]()}</svg><div><b lang="ja"><span class="nw">${it.jp}を</span> <span class="nw">${FCOUNT[o.q] || o.q + 'こ'}</span> <span class="nw">ください</span></b>${ordRo(it, o)}<br><small>“${o.q} ${esc(it.n.toLowerCase())}, please” · You have ${have}/${o.q}</small></div><button class="btn ${ok ? 'primary' : ''}" data-a="fdeliver" data-i="${i}" ${ok ? '' : 'disabled'}>${coinSvg}${o.r}</button></div></div>`;
 }
 
+
+/* ---------- Tavern interior ---------- */
+const BARL = [
+  ['いらっしゃい！何を作る？', 'irasshai! nani o tsukuru?', 'Welcome! What shall we cook?'],
+  ['おなかがすいたね。', 'onaka ga suita ne.', 'We are getting hungry.'],
+  ['いい食材だね！', 'ii shokuzai da ne!', 'Fine ingredients!'],
+  ['まかせて！', 'makasete!', 'Leave it to me!'],
+  ['できたてだよ。', 'dekitate da yo.', 'Fresh out of the pot.'],
+];
+function barPanel() {
+  const l = vl(BARL[(ui.barLine | 0) % BARL.length]);
+  return `<div class="panel"><div class="vrow"><span class="vface" aria-hidden="true"><svg viewBox="0 0 48 48">${GA.bear()}</svg></span>${bubble(l, 'bar' + (ui.barN | 0), 'bear', 'くまマスター')}</div><p class="note vhint"><b lang="ja">くまマスター</b> runs the kitchen. Choose what to cook below.</p></div>`;
+}
+function wSetScene(sc) {
+  W.scene = sc; W.cv.height = (sc === 'tavern' ? ITAV.length : WROWS) * WT; W.cx = W.cv.getContext('2d'); W.cx.imageSmoothingEnabled = false;
+  if (W.labs) W.labs.hidden = sc !== 'out'; if (W.tip) W.tip.hidden = true; W.path = []; W.after = null; W.mark = null; W.trail = [];
+}
+function enterTavern() {
+  wSetScene('tavern'); W.px = 7 * WT; W.py = 10 * WT; W.dir = 'up'; W.dx = 6 * WT; W.dy = 10 * WT; W.dface = 1; I.v = [null, null, null]; I.tod = ''; ui.wsheet = null;
+  W.moving = false; render();
+}
+function exitTavern() {
+  wSetScene('out'); W.px = 10 * WT; W.py = 6 * WT; W.dir = 'down'; W.dx = 9 * WT; W.dy = 6 * WT; ui.wsheet = null; render();
+}
+function iVilUpdate(dt) {
+  for (let i = 0; i < 3; i++) {
+    if (vIn(i) && !I.v[i]) I.v[i] = { k: FVIL[i].k, x: 7 * WT, y: 10 * WT, path: [], wait: 1 + Math.random() * 3, face: 1, mov: false, talk: false };
+    if (!vIn(i) && I.v[i] && !I.v[i].talk) I.v[i] = null;
+    const v = I.v[i]; if (!v) continue; v.mov = false; if (v.talk) continue;
+    if (v.path.length) { const [tx, ty] = v.path[0], gx = tx * WT, gy = ty * WT, dx = gx - v.x, dy = gy - v.y, d = Math.hypot(dx, dy), sp = 22 * dt; v.mov = true; if (Math.abs(dx) > .5) v.face = dx > 0 ? 1 : -1; if (d <= sp) { v.x = gx; v.y = gy; v.path.shift(); } else { v.x += dx / d * sp; v.y += dy / d * sp; } }
+    else { v.wait -= dt; if (v.wait <= 0) { v.wait = 3 + Math.random() * 6; const cand = []; for (let y = 5; y <= 10; y++) for (let x = 1; x < 14; x++) if (wWalk(x, y)) cand.push([x, y]); const g = cand[Math.floor(Math.random() * cand.length)]; const cx = Math.round(v.x / WT), cy = Math.round(v.y / WT); if (g) { const p = wBFS(cx, cy, (x, y) => x === g[0] && y === g[1]); if (p) v.path = p; } } }
+  }
+}
+function iTap(tx, ty) {
+  for (let i = 0; i < 3; i++) { const v = I.v[i]; if (!v) continue; const vx = Math.round(v.x / WT), vy = Math.round(v.y / WT); if (Math.abs(vx - tx) <= 1 && Math.abs(vy - ty) <= 1) { wGo((x, y) => wWalk(x, y) && Math.abs(x - vx) + Math.abs(y - vy) === 1, () => wTalk(i), [vx, vy]); return; } }
+  if ((ty >= 2 && ty <= 4 && tx >= 3 && tx <= 11) || (tx === 5 && ty === 3)) { const gx = Math.min(11, Math.max(3, tx)); wGo((x, y) => x === gx && y === 5, () => { ui.barLine = Math.floor(Math.random() * 3); ui.barN = (ui.barN | 0) + 1; ui.wsheet = 'kitchen'; render(); }, [gx, 5]); return; }
+  if (ty === 11) { wGo((x, y) => x === 7 && y === 11, null, [7, 11]); return; }
+  if (wWalk(tx, ty)) wGo((x, y) => x === tx && y === ty, null, [tx, ty]);
+}
+function iBuild(tod) {
+  const cv = document.createElement('canvas'); cv.width = WCOLS * WT; cv.height = ITAV.length * WT; const c = cv.getContext('2d'), rnd = mul32(77), H = ITAV.length * WT;
+  for (let y = 0; y < ITAV.length; y++) { wR(c, 0, y * WT, 240, 16, y % 2 ? '#b98a5a' : '#c0905e'); wR(c, 0, y * WT + 15, 240, 1, '#8f6640'); for (let x = (y % 2 ? 20 : 0); x < 240; x += 40) wR(c, x, y * WT, 1, 15, '#a67a4e'); for (let i = 0; i < 6; i++) wR(c, Math.floor(rnd() * 236), y * WT + 2 + Math.floor(rnd() * 11), 3, 1, '#a67a4e'); }
+  wR(c, 0, 0, 240, 32, '#8a6a52'); for (let x = 0; x < 240; x += 16) wR(c, x, 4, 1, 28, '#78583f'); wR(c, 0, 0, 240, 4, '#4a3550'); wR(c, 0, 24, 240, 8, '#6b4a35'); wR(c, 0, 23, 240, 1, '#4a3550'); wR(c, 0, 31, 240, 1, '#3a2a30');
+  wR(c, 0, 32, 16, H - 32, '#7a5a42'); wR(c, 224, 32, 16, H - 32, '#7a5a42'); for (let y = 32; y < H; y += 16) { wR(c, 0, y, 16, 1, '#5e3a25'); wR(c, 224, y, 16, 1, '#5e3a25'); } wR(c, 15, 32, 1, H - 32, '#3a2a30'); wR(c, 224, 32, 1, H - 32, '#3a2a30');
+  wR(c, 0, 176, 240, 16, '#6b4a35'); for (let x = 0; x < 240; x += 16) wR(c, x, 176, 1, 16, '#5e3a25'); wR(c, 0, 176, 240, 2, '#3a2a30');
+  // window
+  const sky = { day: '#bfe3ff', dawn: '#ffd0c0', dusk: '#f0a58a', night: '#2a3070' }[tod]; wR(c, 64, 5, 18, 18, '#5e3a25'); wR(c, 66, 7, 14, 14, sky); wR(c, 72, 7, 2, 14, '#5e3a25'); wR(c, 66, 13, 14, 2, '#5e3a25'); if (tod === 'night') { wR(c, 68, 9, 1, 1, '#fff'); wR(c, 77, 17, 1, 1, '#fff'); }
+  // shelf with bottles
+  wR(c, 100, 22, 92, 2, '#5e3a25'); ['#6fae6f', '#c95a62', '#8cc9ee', '#e8b83a', '#b46ad2', '#6fae6f', '#c95a62', '#8cc9ee'].forEach((col, i) => { const x = 103 + i * 11; wR(c, x, 14 + (i % 3), 4, 8 - (i % 3), col); wR(c, x + 1, 12 + (i % 3), 2, 3, col); wR(c, x + 1, 15 + (i % 3), 1, 3, 'rgba(255,255,255,.5)'); });
+  // banner
+  wR(c, 204, 4, 14, 1, '#3a2a30'); wR(c, 205, 5, 12, 18, '#a53f4f'); wR(c, 205, 23, 4, 3, '#a53f4f'); wR(c, 213, 23, 4, 3, '#a53f4f'); wR(c, 209, 9, 4, 6, '#e8b83a'); wR(c, 208, 11, 6, 2, '#e8b83a'); wR(c, 210, 8, 2, 1, '#e8b83a');
+  // fireplace
+  wR(c, 14, 12, 36, 4, '#6b4a35'); wR(c, 16, 16, 32, 32, '#8f8f9c'); for (let y = 16; y < 48; y += 8) wR(c, 16, y, 32, 1, '#757586'); for (let y = 0; y < 4; y++) for (let x = (y % 2 ? 4 : 0); x < 32; x += 8) wR(c, 16 + x, 16 + y * 8, 1, 8, '#757586'); wR(c, 20, 22, 24, 26, '#2a1f26'); wR(c, 24, 44, 16, 3, '#6b4328'); wR(c, 26, 42, 12, 3, '#7b5233');
+  // stoves
+  for (let s = 0; s < 3; s++) { const X = (7 + s) * 16; wR(c, X + 6, 20, 4, 12, '#3a3a48'); wR(c, X + 1, 33, 14, 15, '#4a4a58'); wR(c, X + 1, 33, 14, 2, '#6a6a7a'); wR(c, X + 3, 38, 10, 7, '#2e2e3a'); wR(c, X + 4, 39, 8, 1, '#5a5a6a'); wR(c, X + 7, 36, 2, 1, '#c9b46a'); }
+  // rug, tables, barrels, counter
+  wR(c, 72, 88, 96, 28, '#a53f4f'); wR(c, 72, 88, 96, 2, '#e8b83a'); wR(c, 72, 114, 96, 2, '#e8b83a'); wR(c, 72, 88, 2, 28, '#e8b83a'); wR(c, 166, 88, 2, 28, '#e8b83a'); for (let x = 84; x < 160; x += 14) { wR(c, x, 100, 6, 4, '#e8b83a'); wR(c, x + 2, 98, 2, 8, '#e8b83a'); }
+  for (const [tx, ty] of [[2, 7], [11, 7], [6, 9]]) { const X = tx * WT, Y = ty * WT; wR(c, X + 3, Y + 15, 28, 2, 'rgba(60,40,70,.25)'); wR(c, X + 2, Y + 3, 28, 12, '#c99a6a'); wR(c, X + 2, Y + 3, 28, 2, '#e0b682'); wR(c, X + 2, Y + 12, 28, 3, '#8a5a3a'); wR(c, X + 4, Y + 15, 3, 3, '#6b4328'); wR(c, X + 25, Y + 15, 3, 3, '#6b4328'); wR(c, X + 8, Y + 1, 4, 5, '#fff1d6'); wR(c, X + 12, Y + 2, 1, 3, '#fff1d6'); wR(c, X + 20, Y + 1, 4, 5, '#fff1d6'); wR(c, X + 14, Y + 5, 3, 3, '#ffe58a'); wR(c, X + 15, Y + 4, 1, 1, '#ff9a3c'); wR(c, X + 5, Y + 17, 8, 5, '#a56f48'); wR(c, X + 19, Y + 17, 8, 5, '#a56f48'); }
+  for (const bx of [1, 2, 12, 13]) { const X = bx * WT, Y = 4 * WT; wR(c, X + 1, Y + 1, 14, 15, '#8a5a3a'); wR(c, X + 2, Y, 12, 1, '#a56f48'); wR(c, X + 1, Y + 4, 14, 1, '#4a4a58'); wR(c, X + 1, Y + 11, 14, 1, '#4a4a58'); wR(c, X + 3, Y + 1, 1, 14, '#6b4328'); wR(c, X + 12, Y + 1, 1, 14, '#6b4328'); wR(c, X + 6, Y + 6, 4, 4, '#6b4328'); }
+  wR(c, 48, 62, 144, 2, 'rgba(60,40,70,.25)'); wR(c, 46, 64, 148, 6, '#d4a06a'); wR(c, 46, 64, 148, 1, '#ecc590'); wR(c, 48, 70, 144, 10, '#8a5a3a'); for (let x = 48; x < 192; x += 16) wR(c, x, 70, 1, 10, '#6b4328'); wR(c, 48, 79, 144, 1, '#5e3a25');
+  [[58, 61, '#fff1d6'], [100, 61, '#fff1d6'], [160, 61, '#fff1d6']].forEach(([x, y, col]) => { wR(c, x, y, 5, 5, col); wR(c, x + 5, y + 1, 1, 3, col); wR(c, x, y, 5, 1, '#ffe58a'); });
+  // door
+  wR(c, 108, 160, 24, 12, '#7a4a35'); wR(c, 109, 161, 22, 10, '#8a5a3a'); wR(c, 111, 174, 18, 18, '#3a2a30'); wR(c, 113, 176, 14, 16, tod === 'night' ? '#3a4a8a' : '#fff2b0'); wR(c, 119, 176, 2, 16, '#3a2a30'); wR(c, 111, 172, 18, 3, '#5e3a25');
+  return cv;
+}
+function wBear(c, x, y, t) {
+  const b = Math.round(Math.sin(t * 2.2)), w = Math.sin(t * 3) > 0 ? 1 : 0;
+  wR(c, x + 3, y + 1 + b, 3, 3, '#8a5a3a'); wR(c, x + 10, y + 1 + b, 3, 3, '#8a5a3a'); wR(c, x + 4, y + 2 + b, 1, 1, '#ffb3b8'); wR(c, x + 11, y + 2 + b, 1, 1, '#ffb3b8');
+  wR(c, x + 3, y + 3 + b, 10, 8, '#9c6b45'); wR(c, x + 6, y + 7 + b, 4, 3, '#e8c9a0'); wR(c, x + 7, y + 7 + b, 2, 1, '#3a2a30'); wR(c, x + 5, y + 6 + b, 1, 2, '#3a2a30'); wR(c, x + 10, y + 6 + b, 1, 2, '#3a2a30');
+  wR(c, x + 4, y - 1 + b, 8, 3, '#fff'); wR(c, x + 5, y - 2 + b, 6, 1, '#fff');
+  wR(c, x + 2, y + 11, 12, 5, '#8a5a3a'); wR(c, x + 4, y + 11, 8, 5, '#f5efe0'); wR(c, x + 7, y + 12, 2, 2, '#e0d6c0'); wR(c, x + 12 + w, y + 12, 3, 2, '#9c6b45'); wR(c, x + 14 + w, y + 12, 2, 2, '#fff');
+}
+function iDraw(t) {
+  const c = W.cx, F = farm(), now = Date.now(), tod = todOf();
+  if (!I.st || I.tod !== tod) { I.st = iBuild(tod); I.tod = tod; }
+  c.drawImage(I.st, 0, 0);
+  // fire
+  c.fillStyle = 'rgba(255,170,80,.1)'; c.fillRect(0, 32, 110, 100); c.fillStyle = 'rgba(255,170,80,.08)'; c.fillRect(0, 32, 70, 70);
+  for (let k = 0; k < 5; k++) { const h = 9 + Math.round(4 * Math.sin(t * 9 + k * 2)) + (k === 2 ? 3 : 0), x = 22 + k * 4 + (k === 2 ? 0 : 0); wR(c, x, 44 - h, 5, h, '#ff7a2e'); wR(c, x + 1, 44 - h + 3, 3, h - 3, '#ffd86b'); }
+  // stoves
+  const spots = 1 + F.up.k;
+  for (let s = 0; s < 3; s++) {
+    const X = (7 + s) * 16, kit = F.kits[s];
+    if (s >= spots) { c.fillStyle = 'rgba(20,10,30,.45)'; c.fillRect(X + 1, 33, 14, 15); continue; }
+    if (kit) {
+      const ready = now - kit.t >= fKitMs(kit);
+      wR(c, X + 3, 27, 10, 7, '#c9c9d6'); wR(c, X + 2, 26, 12, 2, '#e6e6f0'); wR(c, X + 3, 29, 10, 2, ready ? '#ffd86b' : '#d9894a');
+      if (!ready) { wR(c, X + 4, 41 - Math.round(Math.sin(t * 12 + s)), 8, 3, '#ff9a3c'); wR(c, X + 6, 42, 4, 2, '#ffd86b'); for (let i = 0; i < 3; i++) { const q = (t * .6 + i / 3) % 1; wR(c, X + 5 + i * 3 + Math.round(Math.sin(t * 3 + i) * 1), 25 - q * 14, 2, 2, `rgba(255,255,255,${.7 * (1 - q)})`); } }
+      else { const b = Math.sin(t * 6 + s) * 1.5; wR(c, X + 3, 4 + b, 10, 11, '#fff'); wR(c, X + 7, 6 + b, 2, 5, '#ff7a9a'); wR(c, X + 7, 12 + b, 2, 2, '#ff7a9a'); }
+    } else wR(c, X + 5, 43, 6, 2, '#ff9a3c');
+  }
+  const ents = [[IBAR[1] * WT, () => wBear(c, IBAR[0] * WT, IBAR[1] * WT, t)]];
+  I.v.forEach((v, i) => { if (v) ents.push([v.y, () => { wAnimal(c, v.k, v.x, v.y + 2, v.face, v.mov, Math.floor(t * 6 + i) % 2); if (!v.talk && chatAvail(i)) { const b = Math.sin(t * 5 + i) * 1.5; wR(c, v.x + 3, v.y - 11 + b, 9, 10, '#ffe58a'); wR(c, v.x + 4, v.y - 12 + b, 7, 12, '#ffe58a'); wR(c, v.x + 7, v.y - 10 + b, 2, 5, '#8a5a00'); wR(c, v.x + 7, v.y - 4 + b, 2, 2, '#8a5a00'); wR(c, v.x + 6, v.y - 1 + b, 3, 1, '#ffe58a'); } }]); });
+  ents.push([W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]);
+  ents.sort((a, b) => a[0] - b[0]).forEach(e => e[1]());
+  if (W.mark) { const a = (performance.now() - W.mark.t) / 700; if (a > 1) W.mark = null; else { const r = 3 + a * 9; c.strokeStyle = `rgba(255,255,255,${1 - a})`; c.lineWidth = 1; c.strokeRect(W.mark.x * WT + 8 - r, W.mark.y * WT + 8 - r, r * 2, r * 2); } }
+  c.fillStyle = 'rgba(255,170,90,.07)'; c.fillRect(0, 0, 240, ITAV.length * WT);
+}
+
 function wLant(c, y, cols, t) { wR(c, 14, y - 2, 212, 1, '#6b4a5e'); for (let x = 16, i = 0; x < 226; x += 22, i++) { const sw = Math.round(Math.sin(t * 1.6 + x)); wR(c, x + sw, y, 5, 6, cols[i % cols.length]); wR(c, x + sw + 1, y - 1, 3, 1, '#c9a24a'); wR(c, x + sw + 1, y + 6, 3, 1, '#c9a24a'); } }
 function wFest(c, id, t, tod, over) {
   const night = tod === 'night' || tod === 'dusk';
@@ -2860,6 +2981,7 @@ function wFest(c, id, t, tod, over) {
   }
 }
 function wvDraw(t) {
+  if (W.scene === 'tavern') { iDraw(t); return; }
   const season = wSeason(), c = W.cx, F = farm(), now = Date.now();
   if (W.season !== season || !W.st) { W.st = wBuildStatic(season); W.season = season; }
   c.drawImage(W.st, 0, 0);
@@ -2889,7 +3011,7 @@ function wvDraw(t) {
   // tap marker
   if (W.mark) { const a = (performance.now() - W.mark.t) / 700; if (a > 1) W.mark = null; else { const r = 3 + a * 9; c.strokeStyle = `rgba(255,255,255,${1 - a})`; c.lineWidth = 1; c.strokeRect(W.mark.x * WT + 8 - r, W.mark.y * WT + 8 - r, r * 2, r * 2); } }
   // entities y-sorted
-  const ents = [...wAniEnts(c, F, t, now), ...W.vil.map((v, i) => [v.y, () => { wAnimal(c, v.k, v.x, v.y + 2, v.face, v.mov, Math.floor(t * 6 + i) % 2); const o = F.orders[i], ch = !v.talk && chatAvail(i); if (ch) { const b = Math.sin(t * 5 + i) * 1.5; wR(c, v.x + 3, v.y - 11 + b, 9, 10, '#ffe58a'); wR(c, v.x + 4, v.y - 12 + b, 7, 12, '#ffe58a'); wR(c, v.x + 7, v.y - 10 + b, 2, 5, '#8a5a00'); wR(c, v.x + 7, v.y - 4 + b, 2, 2, '#8a5a00'); wR(c, v.x + 6, v.y - 1 + b, 3, 1, '#ffe58a'); } else if (o && (F.inv[o.i] || 0) >= o.q && !v.talk) { const b = Math.sin(t * 6 + i) * 1; wR(c, v.x + 4, v.y - 9 + b, 7, 8, '#fff'); wR(c, v.x + 3, v.y - 8 + b, 9, 6, '#fff'); wR(c, v.x + 7, v.y - 8 + b, 1, 4, '#ff7a9a'); wR(c, v.x + 7, v.y - 3 + b, 1, 1, '#ff7a9a'); } }]), [W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]].sort((a, b) => a[0] - b[0]);
+  const ents = [...wAniEnts(c, F, t, now), ...W.vil.map((v, i) => [v.y, () => { if (vIn(i)) return; wAnimal(c, v.k, v.x, v.y + 2, v.face, v.mov, Math.floor(t * 6 + i) % 2); const o = F.orders[i], ch = !v.talk && chatAvail(i); if (ch) { const b = Math.sin(t * 5 + i) * 1.5; wR(c, v.x + 3, v.y - 11 + b, 9, 10, '#ffe58a'); wR(c, v.x + 4, v.y - 12 + b, 7, 12, '#ffe58a'); wR(c, v.x + 7, v.y - 10 + b, 2, 5, '#8a5a00'); wR(c, v.x + 7, v.y - 4 + b, 2, 2, '#8a5a00'); wR(c, v.x + 6, v.y - 1 + b, 3, 1, '#ffe58a'); } else if (o && (F.inv[o.i] || 0) >= o.q && !v.talk) { const b = Math.sin(t * 6 + i) * 1; wR(c, v.x + 4, v.y - 9 + b, 7, 8, '#fff'); wR(c, v.x + 3, v.y - 8 + b, 9, 6, '#fff'); wR(c, v.x + 7, v.y - 8 + b, 1, 4, '#ff7a9a'); wR(c, v.x + 7, v.y - 3 + b, 1, 1, '#ff7a9a'); } }]), [W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]].sort((a, b) => a[0] - b[0]);
   ents.forEach(e => e[1]());
   // weather and ambient
   const wx = weatherNow(), n = wx === 'rain' ? 46 : wx === 'snow' ? 38 : wx === 'petals' ? 20 : season === 'winter' ? 14 : season === 'autumn' ? 10 : season === 'spring' ? 8 : 0, kind = wx === 'clear' || wx === 'auto' ? (season === 'winter' ? 'snow' : season === 'autumn' ? 'leaf' : season === 'spring' ? 'petals' : '') : wx;
@@ -2914,7 +3036,7 @@ function wSheetHTML() {
   let body = '';
   if (k === 'house') body = farmPane('orders') + farmPane('shop');
   else if (k === 'market') body = farmPane('basket');
-  else if (k === 'kitchen') body = farmPane('basket') + farmPane('kitchen');
+  else if (k === 'kitchen') body = barPanel() + farmPane('basket') + farmPane('kitchen');
   else if (k === 'talk') body = wTalkHTML();
   else if (k === 'barn') body = barnPane() + farmPane('basket');
   else if (k === 'bag') body = bagPane() + farmPane('basket');
@@ -2929,12 +3051,13 @@ function worldView() {
   if (fest && F.fg !== dk) { F.fg = dk; S.g.bonus = (S.g.bonus || 0) + 4; gSave(); farmSave(); U.greet = fest.greet; U.gk = (U.gk | 0) + 1; }
   const nf = fest ? null : festNext();
   const festHTML = fest ? `<div class="festbar"><span class="fico">🎉</span><div><b lang="ja">${fest.jp}</b>${fro(fest.jp, fest.ro)} · ${fest.n}<br><small>Special dishes and extra rewards. A little festival gift each day.</small></div></div>` : nf ? `<p class="note festnext">Next festival: <b lang="ja">${nf[0].jp}</b>${fro(nf[0].jp, nf[0].ro)} in ${nf[1]} day${nf[1] === 1 ? '' : 's'}</p>` : '';
+  const inn = FVIL.filter((v, i) => vIn(i)).map(v => v.n), innHTML = inn.length && W.scene !== 'tavern' ? `<p class="note festnext">At the tavern now: ${inn.join('、')}</p>` : '';
   const gl = U.greet || (U.greet = bl('garden', 'chat'));
   const awayHTML = ui.away ? `<div class="panel"><span class="label">While you were away</span><p>${Object.entries(ui.away).map(([id, n]) => `+${n} ${esc(FI(id).n.toLowerCase())}`).join(', ')}</p><button class="btn" data-a="fawayx">OK</button></div>` : '';
   return `${header()}
   <div class="gtop"><div class="bauer-say"><button class="bchat" data-a="bchat" aria-label="Talk to Bauer"><img class="mascot lg" src="bauer-sweet.jpg" alt="Bauer" onerror="this.style.display='none'"></button>${bubble(gl, 'g' + (U.gk | 0))}</div><div class="gcoins" role="status" aria-label="${c} coins">${coinSvg}<b>${c}</b></div></div>
   <div class="gctl"><button class="btn" data-a="tab" data-v="garden">🌼 Classic garden</button><button class="btn" data-a="wbag">🎒 Bag <b>${wBasket()}</b></button><button class="btn" data-a="gweather">${({ auto: '⛅ Auto', clear: '☀ Clear', rain: '☔ Rain', petals: '🌸 Petals', snow: '❄ Snow' })[ui.weather || 'auto']}</button><span class="note wnote">Tap the map to walk. Tap a plot or building.</span></div>
-  ${festHTML}${awayHTML}<div id="whost" class="whost"></div>${wSheetHTML()}`;
+  ${festHTML}${innHTML}${awayHTML}<div id="whost" class="whost"></div>${wSheetHTML()}`;
 }
 
 
@@ -3264,7 +3387,7 @@ document.addEventListener('click', e => {
   if (a === 'ben') { Bau.en = !Bau.en; Bau.save(); render(); return; }
   if (a === 'gput') { const i = S.g.p.findIndex(q => q[3] === ui.g.sel); if (i >= 0) { S.g.spent = Math.max(0, S.g.spent - GALL[S.g.p[i][0]].p); S.g.p.splice(i, 1); ui.g.sel = null; gSave(); render(); } return; }
   if (a === 'mock') { startMock(); return; }
-  if (a === 'wclose') { ui.chat = null; ui.cnote = ''; ui.wsheet = null; ui.farmSel = null; ui.wtalk = null; if (W.vil) W.vil.forEach(v => { v.talk = false; }); render(); return; }
+  if (a === 'wclose') { ui.chat = null; ui.cnote = ''; ui.wsheet = null; ui.farmSel = null; ui.wtalk = null; if (W.vil) W.vil.forEach(v => { v.talk = false; }); I.v.forEach(v => { if (v) v.talk = false; }); render(); return; }
   if (a === 'wmore') { ui.wline = ((ui.wline | 0) + 1) % vPool(ui.wtalk | 0).length; ui.wn = (ui.wn | 0) + 1; render(); return; }
   if (a === 'wsave') { const ln = vPool(ui.wtalk | 0)[(ui.wline | 0) % vPool(ui.wtalk | 0).length]; if (!S.own.some(x => !x.x && x.w === ln[0])) { S.own.push({ id: 'o:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), w: ln[0], r: ln[0], rIn: '', ro: ln[1], m: ln[2], n: 'Villager phrase', u: Date.now() }); rebuildOwn(); markDirty(); } render(); return; }
   if (a === 'gweather') { ui.weather = WEATHERS[(WEATHERS.indexOf(ui.weather || 'auto') + 1) % WEATHERS.length]; render(); return; }
