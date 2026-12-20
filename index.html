@@ -334,6 +334,11 @@ html.show-en .bubble .en, .bubble.sen .en { display: block; }
 .bagi svg { width: 38px; height: 38px; }
 .bagi b { display: block; font-size: 1.1rem; }
 .bagi small { display: block; font-size: .66rem; line-height: 1.25; opacity: .85; }
+.hbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.hbar > span { flex: 1; min-width: 160px; font-size: .9rem; }
+.swatch { display: block; width: 44px; height: 28px; border-radius: 8px; border: 2px solid rgba(0,0,0,.15); }
+.frow:has(.ficon) { grid-template-columns: 60px 1fr auto; }
+.frow .ficon { width: 60px; height: 52px; object-fit: contain; image-rendering: pixelated; }
 .wstar { color: #e8a317; font-weight: 700; }
 .bagi { position: relative; }
 .bagi .wstar { position: absolute; top: 2px; right: 6px; }
@@ -1120,7 +1125,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v34${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v37${window.FBAuth ? ' · web' : ''}</p>`;
 }
 const HF = { s: '', cv: null };
 function homeFarmCard() {
@@ -2201,6 +2206,9 @@ function farm() {
   F.up = Object.assign({ p: 0, s: 0, k: 0, h: 0, c: 0, n: 0, m: 0, b: 0 }, F.up || {});
   if (!F.st || typeof F.st !== 'object') F.st = {};
   if (!F.out || typeof F.out !== 'object') F.out = {};
+  F.hm = Object.assign({ own: {}, pl: [], wall: {}, wd: 0, ex: 0, fl: 0, wl: 0, sty: {}, v: 0 }, F.hm && typeof F.hm === 'object' ? F.hm : {});
+  if (!Array.isArray(F.hm.pl)) F.hm.pl = []; if (!F.hm.own || typeof F.hm.own !== 'object') F.hm.own = {}; if (!F.hm.sty || typeof F.hm.sty !== 'object') F.hm.sty = {}; if (!F.hm.wall || typeof F.hm.wall !== 'object') F.hm.wall = {};
+  if (!F.hm.wd) { F.hm.wd = 1; if (!Object.keys(F.hm.wall).length) { F.hm.wall.b1 = 'w_banner'; F.hm.wall.b3 = 'w_window'; F.hm.own.w_banner = (F.hm.own.w_banner | 0) + 1; F.hm.own.w_window = (F.hm.own.w_window | 0) + 1; F.hm.v++; } }
   if (!Array.isArray(F.vc)) F.vc = [{}, {}, {}];
   if (!Array.isArray(F.hp)) F.hp = [0, 0, 0];
   if (!Array.isArray(F.an)) F.an = [];
@@ -2506,7 +2514,7 @@ const ITAV = [
   'WWWWWWWDWWWWWWW',
 ];
 const IBAR = [5, 3];
-const IHOUSE = [
+const IHOUSE0 = [
   'WWWWWWWWWWWWWWW',
   'WWWWWWWWWWWWWWW',
   'WBB....SS...HHW',
@@ -2519,6 +2527,7 @@ const IHOUSE = [
   'W.............W',
   'WWWWWWWDWWWWWWW',
 ];
+let IHOUSE = IHOUSE0.slice();
 const IBARN = [
   'WWWWWWWWWWWWWWW',
   'WWWWWWWWWWWWWWW',
@@ -2535,7 +2544,7 @@ const IBARN = [
 const wMapNow = () => W.scene === 'tavern' ? ITAV : W.scene === 'house' ? IHOUSE : W.scene === 'barn' ? IBARN : WMAP;
 const wRowsNow = () => wMapNow().length;
 const wCh = (x, y) => (wMapNow()[y] || '')[x] || 'T';
-const wWalk = (x, y) => x >= 0 && y >= 0 && x < WCOLS && y < wRowsNow() && '.pD*'.includes(wCh(x, y));
+const wWalk = (x, y) => x >= 0 && y >= 0 && x < WCOLS && y < wRowsNow() && '.pD*'.includes(wCh(x, y)) && !(W.scene === 'house' && hBlk(x, y));
 function mul32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const wR = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
 function wTree(c, P, season, x, y, rnd) {
@@ -2733,7 +2742,7 @@ function wInit() {
   const labs = W.labs = document.createElement('div'); labs.className = 'wlabs';
   labs.innerHTML = wLabsHTML();
   const tip = W.tip = document.createElement('div'); tip.className = 'wtip'; tip.hidden = true;
-  cv.addEventListener('click', e => { if (ui.view !== 'world' || ui.wsheet) return; const r = cv.getBoundingClientRect(); wTap(Math.floor((e.clientX - r.left) / r.width * WCOLS), Math.floor((e.clientY - r.top) / r.height * wRowsNow())); });
+  cv.addEventListener('click', e => { if (ui.view !== 'world' || ui.wsheet) return; const r = cv.getBoundingClientRect(); W.tapX = (e.clientX - r.left) / r.width * WCOLS * WT; W.tapY = (e.clientY - r.top) / r.height * wRowsNow() * WT; wTap(Math.floor((e.clientX - r.left) / r.width * WCOLS), Math.floor((e.clientY - r.top) / r.height * wRowsNow())); });
   window.addEventListener('keydown', e => {
     if (ui.view !== 'world' || ui.wsheet || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
     const m = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] }[e.key]; if (!m || W.path.length) return;
@@ -2916,7 +2925,7 @@ function enterTavern() {
   W.moving = false; render();
 }
 function exitInterior() {
-  const sp = { house: [2, 6, 3, 6], tavern: [10, 6, 9, 6], barn: [2, 20, 3, 20] }[W.scene]; wSetScene('out'); W.px = sp[0] * WT; W.py = sp[1] * WT; W.dir = 'down'; W.dx = sp[2] * WT; W.dy = sp[3] * WT; ui.wsheet = null; render();
+  const sp = { house: [2, 6, 3, 6], tavern: [10, 6, 9, 6], barn: [2, 20, 3, 20] }[W.scene]; wSetScene('out'); W.px = sp[0] * WT; W.py = sp[1] * WT; W.dir = 'down'; W.dx = sp[2] * WT; W.dy = sp[3] * WT; ui.wsheet = null; I.hedit = null; render();
 }
 function iVilUpdate(dt) {
   for (let i = 0; i < 3; i++) {
@@ -3007,30 +3016,189 @@ function wFire(c, cx, by, sc, t) {
   wR(c, cx - 11 * sc, by, 22 * sc, 3, '#ff6a2e'); wR(c, cx - 8 * sc, by + 1, 16 * sc, 2, '#ffd86b');
   for (let i = 0; i < 3; i++) { const q = (t * .8 + i / 3) % 1; wR(c, Math.round(cx - 6 + i * 6 + Math.sin(t * 5 + i * 2) * 3), Math.round(by - 14 * sc - q * 14), 1, 1, `rgba(255,214,120,${1 - q})`); }
 }
+/* ---------- farmhouse furniture ---------- */
+const FURN = {
+  rug_blue: { n: 'Blue rug', jp: 'じゅうたん', ro: 'jūtan', w: 3, h: 2, p: 30, rug: 1 },
+  rug_green: { n: 'Green rug', jp: 'じゅうたん', ro: 'jūtan', w: 2, h: 2, p: 25, rug: 1 },
+  rug_fur: { n: 'Fur rug', jp: 'けがわ', ro: 'kegawa', w: 2, h: 2, p: 45, rug: 1 },
+  stool: { n: 'Stool', jp: 'こしかけ', ro: 'koshikake', w: 1, h: 1, p: 12 },
+  plant: { n: 'Potted plant', jp: 'うえき', ro: 'ueki', w: 1, h: 1, p: 15 },
+  barrel: { n: 'Barrel', jp: 'たる', ro: 'taru', w: 1, h: 1, p: 18 },
+  candle: { n: 'Candle stand', jp: 'ろうそく', ro: 'rōsoku', w: 1, h: 1, p: 20 },
+  dogbed: { n: 'Dog bed', jp: 'ベッド', ro: 'beddo', w: 1, h: 1, p: 25 },
+  lamp: { n: 'Floor lamp', jp: 'ランプ', ro: 'ranpu', w: 1, h: 1, p: 35 },
+  tree: { n: 'Potted tree', jp: '木', ro: 'き', w: 1, h: 1, p: 35 },
+  bench: { n: 'Bench', jp: 'ベンチ', ro: 'benchi', w: 2, h: 1, p: 36 },
+  chair: { n: 'Armchair', jp: 'いす', ro: 'isu', w: 1, h: 1, p: 40 },
+  globe: { n: 'Globe', jp: '地球儀', ro: 'ちきゅうぎ', w: 1, h: 1, p: 50 },
+  shelf: { n: 'Bookcase', jp: '本棚', ro: 'ほんだな', w: 1, h: 1, p: 60 },
+  harp: { n: 'Harp', jp: 'ハープ', ro: 'hāpu', w: 1, h: 1, p: 70 },
+  armor: { n: 'Suit of armor', jp: '鎧', ro: 'よろい', w: 1, h: 1, p: 80 },
+  crystal: { n: 'Crystal ball', jp: '水晶玉', ro: 'すいしょうだま', w: 1, h: 1, p: 90 },
+  tank: { n: 'Fish tank', jp: '水槽', ro: 'すいそう', w: 2, h: 1, p: 120 },
+  w_banner: { n: 'Banner', jp: '旗', ro: 'はた', w: 1, h: 1, p: 15, wall: 1 },
+  w_window: { n: 'Window', jp: '窓', ro: 'まど', w: 1, h: 1, p: 25, wall: 1 },
+  w_land: { n: 'Landscape painting', jp: '絵', ro: 'え', w: 1, h: 1, p: 25, wall: 1 },
+  w_bauer: { n: 'Portrait of Bauer', jp: '犬', ro: 'いぬ', w: 1, h: 1, p: 35, wall: 1 },
+  w_shield: { n: 'Shield', jp: '盾', ro: 'たて', w: 1, h: 1, p: 40, wall: 1 },
+  w_swords: { n: 'Crossed swords', jp: '剣', ro: 'けん', w: 1, h: 1, p: 55, wall: 1 },
+  w_antlers: { n: 'Antlers', jp: '角', ro: 'つの', w: 1, h: 1, p: 30, wall: 1 },
+  w_clock: { n: 'Wall clock', jp: '時計', ro: 'とけい', w: 1, h: 1, p: 28, wall: 1 },
+  w_map: { n: 'World map', jp: '地図', ro: 'ちず', w: 1, h: 1, p: 30, wall: 1 },
+  w_tapestry: { n: 'Dragon tapestry', jp: 'ドラゴン', ro: 'doragon', w: 1, h: 1, p: 70, wall: 1 },
+  w_lantern: { n: 'Wall lantern', jp: '提灯', ro: 'ちょうちん', w: 1, h: 1, p: 20, wall: 1 },
+  w_mirror: { n: 'Mirror', jp: '鏡', ro: 'かがみ', w: 1, h: 1, p: 30, wall: 1 },
+  w_potion: { n: 'Potion shelf', jp: '薬', ro: 'くすり', w: 1, h: 1, p: 50, wall: 1 },
+  w_wreath: { n: 'Wreath', jp: 'リース', ro: 'rīsu', w: 1, h: 1, p: 22, wall: 1 },
+  w_moon: { n: 'Moon painting', jp: '月', ro: 'つき', w: 1, h: 1, p: 24, wall: 1 },
+};
+let HSLOTS = [];
+function hMkSlots(n) { const seg = 4 + n, sd = side => [...Array(seg).keys()].map(i => ({ id: side + i, cx: side === 'l' ? 9 : 232, cy: 49 + 32 * i, w: 13, h: 28 })); return [{ id: 'b0', cx: 13, cy: 14, w: 18, h: 22 }, { id: 'b1', cx: 32, cy: 14, w: 16, h: 22 }, { id: 'b2', cx: 50, cy: 14, w: 16, h: 22 }, { id: 'b3', cx: 165, cy: 14, w: 22, h: 22 }, { id: 'b4', cx: 183, cy: 14, w: 12, h: 22 }].concat(sd('l'), sd('r')); }
+function hApplyEx() { const n = Math.min(3, farm().hm.ex | 0); IHOUSE = IHOUSE0.slice(0, 9).concat(Array(n * 2).fill('W.............W'), IHOUSE0.slice(9)); HSLOTS = hMkSlots(n); I.hst = null; }
+const hSlotAt = (px, py) => HSLOTS.find(q => Math.abs(px - q.cx) <= q.w / 2 && Math.abs(py - q.cy) <= q.h / 2);
+const hPlacedCount = id => { const hm = farm().hm; return hm.pl.filter(q => q.i === id).length + Object.values(hm.wall).filter(v => v === id).length; };
+const HFLAV = { w_banner: 'A cheerful banner.', w_window: 'Nice view.', w_land: 'A peaceful landscape.', w_bauer: 'Such a good boy!', w_shield: 'Ready for adventure.', w_swords: 'For brave heroes.', w_antlers: 'A fine trophy.', w_clock: 'Tick tock.', w_map: 'Where to next?', w_tapestry: 'A mighty dragon!', w_lantern: 'A warm red glow.', w_mirror: 'Looking good!', w_potion: 'Mysterious brews.', w_wreath: 'So festive.', w_moon: 'Goodnight, moon.', chair: 'So comfy!', stool: 'A sturdy little stool.', bench: 'Room for two.', candle: 'The flame flickers.', dogbed: 'Bauer approves!', lamp: 'A warm glow.', crystal: 'It hums softly…', armor: 'Standing guard.', harp: 'A gentle tune.', tank: 'Little fish swim by.', globe: 'The whole world!', shelf: 'So many stories.', plant: 'Fresh and green.', tree: 'Growing nicely.', barrel: 'Smells of oak.' };
+const HFLOOR = [
+  { n: 'Pine', sw: '#cfa475', c: ['#cfa475', '#d6ab7c', '#a77a4e', '#b98a5a'] },
+  { n: 'Dark oak', sw: '#8a6040', c: ['#8a6040', '#946a46', '#5e4029', '#6e4c33'] },
+  { n: 'Stone', sw: '#aeb0bc', c: ['#aeb0bc', '#b8bac6', '#8a8c9a', '#9a9caa'] },
+  { n: 'Moss', sw: '#8fb58a', c: ['#8fb58a', '#98bd92', '#6f9a6b', '#7fa87a'] },
+];
+const HWALL = [
+  { n: 'Cream', sw: '#f0dfc0', c: ['#f0dfc0', '#e6d3ae', '#a98d62'] },
+  { n: 'Sky', sw: '#cfe6f5', c: ['#cfe6f5', '#c3dcee', '#8aa6bd'] },
+  { n: 'Sage', sw: '#d5e5c6', c: ['#d5e5c6', '#c9dbb8', '#8fa57c'] },
+  { n: 'Rose', sw: '#f5d9dc', c: ['#f5d9dc', '#ecc9ce', '#b88e95'] },
+];
+function furnArt(c, id, x, y, t) {
+  const K = '#3a2a30', K1 = '#a56f48', K2 = '#8a5a3a', K3 = '#6b4328', sh = w => wR(c, x + 1, y + 14, w, 2, 'rgba(60,40,70,.25)');
+  switch (id) {
+    case 'w_banner': wR(c, x, y, 12, 1, '#c9c9d6'); wR(c, x + 1, y + 1, 10, 15, '#4f6fd0'); wR(c, x + 1, y + 1, 5, 7, '#e8b83a'); wR(c, x + 6, y + 8, 5, 8, '#e8b83a'); wR(c, x + 4, y + 6, 3, 2, '#fff'); wR(c, x + 1, y + 16, 3, 2, '#4f6fd0'); wR(c, x + 8, y + 16, 3, 2, '#4f6fd0'); break;
+    case 'w_window': { const sk = { day: '#bfe3ff', dawn: '#ffd0c0', dusk: '#f0a58a', night: '#2a3070' }[I.wt || 'day']; wR(c, x, y, 12, 18, K3); wR(c, x + 2, y + 2, 8, 14, sk); wR(c, x + 5, y + 2, 2, 14, K3); wR(c, x + 2, y + 8, 8, 2, K3); wR(c, x, y, 3, 18, '#a53f4f'); wR(c, x + 9, y, 3, 18, '#a53f4f'); if (I.wt === 'night') { wR(c, x + 3, y + 4, 1, 1, '#fff'); wR(c, x + 8, y + 12, 1, 1, '#fff'); } break; }
+    case 'w_land': wR(c, x, y + 2, 12, 14, '#c99a3a'); wR(c, x + 1, y + 3, 10, 12, '#9fd8f5'); wR(c, x + 1, y + 9, 10, 6, '#6fae6f'); wR(c, x + 4, y + 6, 4, 3, '#8a8a9c'); wR(c, x + 8, y + 4, 2, 2, '#ffe58a'); break;
+    case 'w_bauer': wR(c, x, y + 2, 12, 14, K2); wR(c, x + 1, y + 3, 10, 12, '#e8d8c0'); wR(c, x + 3, y + 6, 6, 6, '#2a2a32'); wR(c, x + 2, y + 5, 2, 4, '#2a2a32'); wR(c, x + 8, y + 5, 2, 4, '#2a2a32'); wR(c, x + 4, y + 8, 1, 1, '#fff'); wR(c, x + 7, y + 8, 1, 1, '#fff'); wR(c, x + 5, y + 10, 2, 1, '#8a6a6a'); wR(c, x + 4, y + 12, 4, 1, '#4f6fd0'); break;
+    case 'w_shield': wR(c, x + 1, y + 2, 10, 8, '#b8b8c8'); wR(c, x + 2, y + 10, 8, 3, '#b8b8c8'); wR(c, x + 3, y + 13, 6, 2, '#b8b8c8'); wR(c, x + 5, y + 15, 2, 2, '#b8b8c8'); wR(c, x + 5, y + 3, 2, 11, '#c0393f'); wR(c, x + 1, y + 6, 10, 2, '#c0393f'); wR(c, x + 1, y + 2, 10, 1, '#e0e0f0'); break;
+    case 'w_swords': for (let i = 0; i < 14; i++) { const o = Math.floor(i * 9 / 13); wR(c, x + 1 + o, y + 2 + i, 2, 1, '#d8d8e8'); wR(c, x + 9 - o, y + 2 + i, 2, 1, '#d8d8e8'); } wR(c, x + 1, y + 1, 3, 2, '#c99a3a'); wR(c, x + 8, y + 1, 3, 2, '#c99a3a'); wR(c, x + 5, y + 8, 2, 2, '#c0393f'); break;
+    case 'w_antlers': wR(c, x + 3, y + 11, 6, 5, K2); wR(c, x + 3, y + 12, 6, 1, K1); wR(c, x + 3, y + 5, 1, 7, '#d8c9a0'); wR(c, x + 8, y + 5, 1, 7, '#d8c9a0'); wR(c, x + 1, y + 3, 2, 1, '#d8c9a0'); wR(c, x + 2, y + 3, 1, 3, '#d8c9a0'); wR(c, x + 9, y + 3, 2, 1, '#d8c9a0'); wR(c, x + 9, y + 3, 1, 3, '#d8c9a0'); wR(c, x + 1, y + 7, 2, 1, '#d8c9a0'); wR(c, x + 9, y + 7, 2, 1, '#d8c9a0'); wR(c, x, y + 1, 1, 3, '#d8c9a0'); wR(c, x + 11, y + 1, 1, 3, '#d8c9a0'); break;
+    case 'w_clock': { wR(c, x + 1, y + 3, 10, 10, K2); wR(c, x + 2, y + 2, 8, 12, K2); wR(c, x + 2, y + 4, 8, 8, '#fff1d6'); const d = new Date(), cx = x + 6, cy = y + 8, ma = d.getMinutes() / 60 * 6.283, ha = (d.getHours() % 12 + d.getMinutes() / 60) / 12 * 6.283; c.fillStyle = K; for (let r = 0; r <= 3; r++) c.fillRect(cx + Math.round(Math.sin(ma) * r), cy - Math.round(Math.cos(ma) * r), 1, 1); for (let r = 0; r <= 2; r++) c.fillRect(cx + Math.round(Math.sin(ha) * r), cy - Math.round(Math.cos(ha) * r), 1, 1); break; }
+    case 'w_map': wR(c, x, y + 2, 12, 14, '#e8d8a0'); wR(c, x, y + 1, 12, 1, K3); wR(c, x, y + 16, 12, 1, K3); wR(c, x + 2, y + 5, 4, 3, '#6fae6f'); wR(c, x + 6, y + 8, 4, 4, '#6fae6f'); wR(c, x + 3, y + 11, 3, 2, '#6fae6f'); wR(c, x + 8, y + 5, 1, 1, '#c0393f'); wR(c, x + 7, y + 4, 3, 1, '#c0393f'); break;
+    case 'w_tapestry': wR(c, x, y, 12, 1, '#c99a3a'); wR(c, x + 1, y + 1, 10, 16, '#7a2f4a'); wR(c, x + 2, y + 2, 8, 14, '#8a3f5a'); wR(c, x + 2, y + 5, 3, 2, '#6fae6f'); wR(c, x + 4, y + 6, 5, 2, '#6fae6f'); wR(c, x + 8, y + 7, 2, 5, '#6fae6f'); wR(c, x + 5, y + 10, 4, 2, '#6fae6f'); wR(c, x + 3, y + 5, 1, 1, '#ffe58a'); wR(c, x + 6, y + 3, 3, 3, '#6fae6f'); wR(c, x + 1, y + 17, 1, 1, '#c99a3a'); wR(c, x + 10, y + 17, 1, 1, '#c99a3a'); break;
+    case 'w_lantern': wR(c, x + 5, y + 1, 2, 3, K3); wR(c, x + 2, y + 4, 8, 10, '#e85a3a'); wR(c, x + 4, y + 6, 4, 6, '#ffd86b'); wR(c, x + 2, y + 8, 8, 1, '#a53f4f'); wR(c, x + 2, y + 4, 8, 1, '#c99a3a'); wR(c, x + 2, y + 13, 8, 1, '#c99a3a'); wR(c, x + 5, y + 14, 2, 3, '#e8b83a'); break;
+    case 'w_mirror': wR(c, x + 1, y + 1, 10, 16, '#c99a3a'); wR(c, x + 2, y + 2, 8, 14, '#bfe3ff'); wR(c, x + 3, y + 3, 1, 5, '#fff'); wR(c, x + 4, y + 9, 1, 1, '#fff'); break;
+    case 'w_potion': wR(c, x, y + 8, 12, 2, K1); wR(c, x, y + 16, 12, 2, K1); wR(c, x + 1, y + 3, 3, 5, '#6fae6f'); wR(c, x + 2, y + 2, 1, 1, K1); wR(c, x + 5, y + 2, 3, 6, '#b46ad2'); wR(c, x + 6, y + 1, 1, 1, K1); wR(c, x + 9, y + 4, 2, 4, '#e85a7a'); wR(c, x + 2, y + 11, 3, 5, '#4f9fd0'); wR(c, x + 7, y + 10, 3, 6, '#ffd86b'); break;
+    case 'w_wreath': wR(c, x + 3, y + 4, 6, 2, '#3f8a4f'); wR(c, x + 3, y + 12, 6, 2, '#3f8a4f'); wR(c, x + 1, y + 6, 2, 6, '#3f8a4f'); wR(c, x + 9, y + 6, 2, 6, '#3f8a4f'); wR(c, x + 2, y + 5, 1, 1, '#5fae6f'); wR(c, x + 9, y + 5, 1, 1, '#5fae6f'); wR(c, x + 3, y + 5, 1, 1, '#c0393f'); wR(c, x + 8, y + 12, 1, 1, '#c0393f'); wR(c, x + 1, y + 9, 1, 1, '#c0393f'); wR(c, x + 4, y + 13, 4, 2, '#c0393f'); break;
+    case 'w_moon': wR(c, x, y + 2, 12, 14, K2); wR(c, x + 1, y + 3, 10, 12, '#2a3070'); wR(c, x + 3, y + 5, 5, 5, '#ffe58a'); wR(c, x + 5, y + 5, 3, 4, '#2a3070'); wR(c, x + 9, y + 4, 1, 1, '#fff'); wR(c, x + 8, y + 11, 1, 1, '#fff'); wR(c, x + 3, y + 12, 1, 1, '#fff'); break;
+    case 'rug_blue': { const g = '#e8b83a'; wR(c, x, y, 48, 32, '#2f4f8f'); wR(c, x + 2, y + 2, 44, 28, '#4f6fd0'); wR(c, x + 4, y + 4, 40, 1, g); wR(c, x + 4, y + 27, 40, 1, g); wR(c, x + 4, y + 4, 1, 24, g); wR(c, x + 43, y + 4, 1, 24, g); for (let i = 0; i < 3; i++) { const cx = x + 9 + i * 12; wR(c, cx + 2, y + 12, 2, 8, g); wR(c, cx, y + 15, 6, 2, g); } break; }
+    case 'rug_green': wR(c, x, y, 32, 32, '#2f6f45'); wR(c, x + 2, y + 2, 28, 28, '#4f9f62'); wR(c, x + 6, y + 6, 20, 20, '#f5efe0'); wR(c, x + 8, y + 8, 16, 16, '#4f9f62'); wR(c, x + 13, y + 13, 6, 6, '#e8b83a'); break;
+    case 'rug_fur': wR(c, x + 2, y, 28, 32, '#f3ead8'); wR(c, x, y + 4, 32, 24, '#f3ead8'); wR(c, x + 4, y + 4, 24, 24, '#e6dbc2'); wR(c, x + 8, y + 9, 3, 3, '#b8a890'); wR(c, x + 19, y + 14, 4, 3, '#b8a890'); wR(c, x + 11, y + 20, 3, 2, '#b8a890'); break;
+    case 'stool': sh(12); wR(c, x + 3, y + 6, 10, 3, K1); wR(c, x + 3, y + 6, 10, 1, '#c58f62'); wR(c, x + 4, y + 9, 2, 5, K2); wR(c, x + 10, y + 9, 2, 5, K2); break;
+    case 'plant': sh(10); wR(c, x + 4, y + 10, 8, 6, '#c0393f'); wR(c, x + 3, y + 9, 10, 2, '#d95a5f'); wR(c, x + 7, y + 3, 2, 7, '#3f8a4f'); wR(c, x + 3, y + 5, 5, 3, '#5fae6f'); wR(c, x + 8, y + 4, 5, 3, '#5fae6f'); wR(c, x + 5, y + 1, 6, 3, '#6fc07f'); break;
+    case 'tree': sh(12); wR(c, x + 4, y + 11, 8, 5, K2); wR(c, x + 7, y + 2, 2, 10, K3); wR(c, x + 2, y - 9, 12, 6, '#3f8a4f'); wR(c, x + 1, y - 4, 14, 7, '#4f9f5f'); wR(c, x + 4, y - 12, 8, 4, '#5fae6f'); wR(c, x + 5, y - 7, 2, 2, '#e85a7a'); wR(c, x + 10, y - 2, 2, 2, '#e85a7a'); break;
+    case 'barrel': sh(12); wR(c, x + 3, y + 3, 10, 12, K2); wR(c, x + 4, y + 2, 8, 2, K1); wR(c, x + 3, y + 5, 10, 1, '#4a4a58'); wR(c, x + 3, y + 11, 10, 1, '#4a4a58'); wR(c, x + 5, y + 3, 1, 12, K1); break;
+    case 'candle': { sh(8); wR(c, x + 7, y + 7, 2, 7, '#8a6a3a'); wR(c, x + 4, y + 13, 8, 2, '#8a6a3a'); wR(c, x + 5, y + 5, 6, 2, '#c99a3a'); wR(c, x + 6, y + 1, 4, 5, '#fff1d6'); const f = Math.sin(t * 9 + x) > 0 ? 0 : 1; wR(c, x + 7, y - 2 + f, 2, 3, '#ffb84a'); wR(c, x + 7, y - 1 + f, 2, 1, '#fff2a0'); break; }
+    case 'dogbed': wR(c, x + 1, y + 14, 14, 2, 'rgba(60,40,70,.25)'); wR(c, x + 1, y + 8, 14, 7, '#7a5a9a'); wR(c, x + 3, y + 7, 10, 4, '#a98bc8'); wR(c, x + 4, y + 9, 8, 3, '#c8b2e0'); wR(c, x + 6, y + 10, 4, 1, '#fff'); wR(c, x + 5, y + 9, 1, 3, '#fff'); wR(c, x + 10, y + 9, 1, 3, '#fff'); break;
+    case 'lamp': sh(8); wR(c, x + 7, y - 4, 2, 17, K3); wR(c, x + 4, y + 13, 8, 2, K3); wR(c, x + 3, y - 9, 10, 6, '#ffe58a'); wR(c, x + 4, y - 10, 8, 1, '#fff2b0'); wR(c, x + 3, y - 4, 10, 1, '#c9a24a'); break;
+    case 'chair': sh(14); wR(c, x + 2, y + 1, 12, 9, '#a53f4f'); wR(c, x + 3, y + 2, 10, 6, '#c0545f'); wR(c, x + 1, y + 6, 3, 8, '#8a2f3f'); wR(c, x + 12, y + 6, 3, 8, '#8a2f3f'); wR(c, x + 4, y + 9, 8, 5, '#d9636f'); wR(c, x + 2, y + 14, 2, 2, K3); wR(c, x + 12, y + 14, 2, 2, K3); break;
+    case 'bench': wR(c, x + 1, y + 14, 30, 2, 'rgba(60,40,70,.25)'); wR(c, x + 1, y + 5, 30, 4, K1); wR(c, x + 1, y + 5, 30, 1, '#c58f62'); wR(c, x + 1, y + 9, 30, 2, K2); wR(c, x + 3, y + 11, 3, 4, K3); wR(c, x + 26, y + 11, 3, 4, K3); break;
+    case 'shelf': { sh(14); wR(c, x + 1, y - 11, 14, 26, K3); wR(c, x + 2, y - 10, 12, 24, K); const cols = ['#c95a62', '#4f6fd0', '#6fae6f', '#e8b83a', '#b46ad2']; for (let r = 0; r < 3; r++) { const sy = y - 10 + r * 8; for (let i = 0; i < 5; i++) { const h = 4 + ((i * 3 + r) % 3); wR(c, x + 3 + i * 2, sy + 7 - h, 2, h, cols[(i + r * 2) % 5]); } wR(c, x + 2, sy + 7, 12, 1, K1); } wR(c, x + 2, y + 14 - 1, 12, 1, K1); break; }
+    case 'globe': sh(10); wR(c, x + 7, y + 9, 2, 5, K3); wR(c, x + 4, y + 13, 8, 2, K3); wR(c, x + 4, y + 2, 8, 8, '#4f9fd0'); wR(c, x + 5, y + 1, 6, 10, '#4f9fd0'); wR(c, x + 6, y + 4, 3, 3, '#6fae6f'); wR(c, x + 9, y + 6, 2, 2, '#6fae6f'); wR(c, x + 3, y + 2, 1, 8, '#e8b83a'); wR(c, x + 12, y + 2, 1, 8, '#e8b83a'); break;
+    case 'harp': sh(12); wR(c, x + 2, y + 13, 12, 2, '#c99a3a'); wR(c, x + 3, y - 8, 2, 22, '#c99a3a'); wR(c, x + 3, y - 9, 10, 2, '#c99a3a'); wR(c, x + 11, y - 7, 2, 20, '#c99a3a'); wR(c, x + 6, y - 5, 1, 18, '#fff'); wR(c, x + 8, y - 3, 1, 16, '#fff'); wR(c, x + 10, y - 1, 1, 14, '#fff'); break;
+    case 'armor': sh(12); wR(c, x + 3, y + 14, 10, 2, K3); wR(c, x + 7, y - 13, 2, 3, '#c0393f'); wR(c, x + 5, y - 10, 6, 6, '#b8b8c8'); wR(c, x + 6, y - 8, 4, 1, K); wR(c, x + 4, y - 4, 8, 10, '#9a9aac'); wR(c, x + 2, y - 3, 2, 8, '#b8b8c8'); wR(c, x + 12, y - 3, 2, 8, '#b8b8c8'); wR(c, x + 5, y + 6, 2, 8, '#8a8a9c'); wR(c, x + 9, y + 6, 2, 8, '#8a8a9c'); wR(c, x + 14, y - 6, 1, 14, '#e0e0f0'); wR(c, x + 13, y + 3, 3, 1, '#c99a3a'); break;
+    case 'crystal': { sh(12); c.fillStyle = `rgba(200,160,255,${.2 + .15 * Math.sin(t * 3)})`; c.fillRect(x + 1, y - 4, 14, 12); wR(c, x + 3, y + 8, 10, 7, '#4a2f6a'); wR(c, x + 3, y + 8, 10, 1, '#6a4a8a'); wR(c, x + 6, y + 6, 4, 2, '#c99a3a'); wR(c, x + 4, y - 1, 8, 7, '#b7e0ff'); wR(c, x + 5, y - 2, 6, 9, '#b7e0ff'); wR(c, x + 6, y, 1, 2, '#fff'); break; }
+    case 'tank': { wR(c, x, y + 12, 32, 4, K3); wR(c, x + 1, y, 30, 12, K); wR(c, x + 2, y + 1, 28, 10, '#9fd8f5'); wR(c, x + 2, y + 4, 28, 7, '#6fb8e8'); wR(c, x + 2, y + 9, 28, 2, '#e8d8a0'); wR(c, x + 5, y + 6, 1, 4, '#3f8a4f'); wR(c, x + 24, y + 5, 1, 5, '#3f8a4f'); const fx = x + 4 + Math.floor((t * 5) % 22); wR(c, fx, y + 5 + Math.round(Math.sin(t * 2)), 3, 2, '#ff9a4a'); wR(c, fx - 1, y + 5 + Math.round(Math.sin(t * 2)), 1, 2, '#ffcf8a'); break; }
+  }
+}
+const _fi = {};
+function furnIcon(id) { if (_fi[id]) return _fi[id]; const d = FURN[id], cv = document.createElement('canvas'); cv.width = d.wall ? 16 : d.w * 16 + 4; cv.height = d.wall ? 22 : d.h * 16 + 18; const c = cv.getContext('2d'); furnArt(c, id, d.wall ? 2 : 2, d.wall ? 2 : 16, .3); return (_fi[id] = cv.toDataURL()); }
+const hItemCover = (p, tx, ty) => { const d = FURN[p.i]; return d && tx >= p.x && tx < p.x + d.w && ty >= p.y && ty < p.y + d.h; };
+function hBlkSet(pl) { const s = new Set(); pl.forEach(p => { const d = FURN[p.i]; if (!d || d.rug) return; for (let a = 0; a < d.w; a++) for (let b = 0; b < d.h; b++) s.add((p.x + a) + ',' + (p.y + b)); }); return s; }
+function hBlk(x, y) { const hm = farm().hm, k = hm.v + ':' + hm.pl.length; if (!I.hbs || I.hbp !== hm.pl || I.hbk !== k) { I.hbs = hBlkSet(hm.pl); I.hbp = hm.pl; I.hbk = k; } return I.hbs.has(x + ',' + y); }
+function hReachOK(pl) {
+  const bl = hBlkSet(pl), seen = new Set(['7,' + (IHOUSE.length - 2)]), q = [[7, IHOUSE.length - 2]];
+  while (q.length) { const [x, y] = q.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (seen.has(k) || nx < 0 || ny < 0 || nx >= 15 || ny >= IHOUSE.length) continue; if (!'.pD*'.includes(IHOUSE[ny][nx]) || bl.has(k)) continue; seen.add(k); q.push([nx, ny]); } }
+  return [[5, 2], [7, 3], [8, 3], [12, 3], [1, 4], [2, 4], [3, 6], [4, 6], [10, 6], [11, 6]].every(([x, y]) => seen.has(x + ',' + y));
+}
+function hPlace(id, x0, y) {
+  if (FURN[id].wall) return 'That one hangs on a wall hook.';
+  const d = FURN[id], hm = farm().hm, x = Math.min(x0, 14 - d.w), [px, py] = wTile(), dgx = Math.round(W.dx / WT), dgy = Math.round(W.dy / WT);
+  for (let a = 0; a < d.w; a++) for (let b = 0; b < d.h; b++) {
+    const tx = x + a, ty = y + b;
+    if (ty < 2 || ty > IHOUSE.length - 3 || tx < 1 || tx > 13 || IHOUSE[ty][tx] !== '.') return 'Not there, that spot is taken by the room.';
+    if (hm.pl.some(p => !!FURN[p.i].rug === !!d.rug && hItemCover(p, tx, ty))) return 'Something is already there.';
+    if (!d.rug && ((tx === px && ty === py) || (tx === dgx && ty === dgy))) return tx === px && ty === py ? 'You are standing there!' : 'Bauer is standing there!';
+  }
+  const pl = hm.pl.concat([{ i: id, x, y }]);
+  if (!hReachOK(pl)) return 'That would block the way to something.';
+  hm.pl.push({ i: id, x, y }); hm.v++; farmSave(); return '';
+}
+function hWallEdit(sl) {
+  const hm = farm().hm, E = I.hedit, cur = hm.wall[sl.id];
+  if (E.sel) {
+    if (!FURN[E.sel].wall) { gToast('ごめん', 'That one goes on the floor.'); return; }
+    hm.wall[sl.id] = E.sel;
+    if (cur) E.sel = cur; else if ((hm.own[E.sel] | 0) - hPlacedCount(E.sel) <= 0) E.sel = null;
+  } else if (cur) { E.sel = cur; delete hm.wall[sl.id]; }
+  else { gToast('かべ', 'An empty hook. Pick something from the shop.'); return; }
+  hm.v++; farmSave(); render();
+}
+function hEditTap(tx, ty) {
+  const hm = farm().hm, E = I.hedit;
+  if (!E.sel) {
+    let idx = -1; hm.pl.forEach((p, i) => { if (hItemCover(p, tx, ty) && (idx < 0 || FURN[hm.pl[idx].i].rug)) idx = i; });
+    if (idx >= 0) { E.sel = hm.pl[idx].i; hm.pl.splice(idx, 1); hm.v++; farmSave(); render(); }
+    else gToast('かぐ', 'Pick a piece with Shop, or tap furniture to lift it');
+    return;
+  }
+  const err = hPlace(E.sel, tx, ty);
+  if (err) { gToast('ごめん', err); return; }
+  const left = (hm.own[E.sel] | 0) - hPlacedCount(E.sel); if (left <= 0) E.sel = null;
+  render();
+}
+function hBarHTML() {
+  const E = I.hedit;
+  if (!E) return `<div class="hbar"><button class="btn primary" data-a="hdeco">🛋 Furniture shop</button><button class="btn" data-a="hedit">✋ Arrange</button></div>`;
+  const d = E.sel && FURN[E.sel];
+  return `<div class="hbar edit"><span>${d ? `Holding <b>${esc(d.n)}</b>. ${d.wall ? 'Tap an outlined hook on the wall to hang it.' : 'Tap an empty floor tile to put it down.'}` : 'Tap a piece of furniture to pick it up.'}</span>${d ? '<button class="btn" data-a="hstore">Put away</button>' : ''}<button class="btn" data-a="hdeco">Shop</button><button class="btn primary" data-a="hdone">Done</button></div>`;
+}
+function furnPane() {
+  const F = farm(), hm = F.hm, c = coinsNow(), placed = id => hPlacedCount(id);
+  const row = (id, btn, sub) => { const d = FURN[id]; return `<div class="frow"><img class="ficon" src="${furnIcon(id)}" alt=""><span>${fName(d)}<br><small>${sub}</small></span>${btn}</div>`; };
+  const ownIds = Object.keys(FURN).filter(id => (hm.own[id] | 0) > 0);
+  const mine = ownIds.length ? `<span class="label">Your furniture</span>` + ownIds.map(id => { const un = hm.own[id] - placed(id); return row(id, un > 0 ? `<button class="btn primary" data-a="hsel" data-id="${id}">Place</button>` : '', `Owned ${hm.own[id]} · in the room ${placed(id)}`); }).join('') : '';
+  const shopRow = id => row(id, `<button class="btn" data-a="hbuy" data-id="${id}" ${c < FURN[id].p ? 'disabled' : ''}>${coinSvg} ${FURN[id].p}</button>`, FURN[id].wall ? 'Wall decoration' : FURN[id].rug ? 'Rug · you can walk on it' : 'Furniture');
+  const byP = f => Object.keys(FURN).filter(f).sort((a, b) => FURN[a].p - FURN[b].p).map(shopRow).join('');
+  const shop = `<span class="label">Furniture shop</span>` + byP(id => !FURN[id].wall) + `<span class="label">Wall decorations</span>` + byP(id => FURN[id].wall);
+  const st = (k, list, label, cost) => `<span class="label">${label}</span>` + list.map((s, i) => { const on = hm[k] === i, own = i === 0 || hm.sty[k + i]; return `<div class="frow"><span class="swatch" style="background:${s.sw}"></span><span><b>${s.n}</b></span>${on ? '<small>In use</small>' : `<button class="btn" data-a="hsty" data-k="${k}" data-v="${i}" ${!own && c < cost ? 'disabled' : ''}>${own ? 'Use' : coinSvg + ' ' + cost}</button>`}</div>`; }).join('');
+  const ex = hm.ex | 0, EXC = [120, 250, 400];
+  const size = `<div class="panel"><span class="label">Room size</span><div class="frow"><span class="swatch" style="background:#d9c3a0"></span><span><b>${ex ? 'Extension ' + ex + ' of 3' : 'Cozy room'}</b><br><small>${ex < 3 ? 'Add a wing: 2 more rows of floor and a new wall segment on each side' : 'Fully expanded'}</small></span>${ex < 3 ? `<button class="btn" data-a="hex" ${c < EXC[ex] ? 'disabled' : ''}>${coinSvg} ${EXC[ex]}</button>` : '<small>Max</small>'}</div></div>`;
+  return `${size}<div class="panel">${mine}${shop}</div><div class="panel">${st('fl', HFLOOR, 'Floor', 30)}${st('wl', HWALL, 'Walls', 25)}</div><p class="note">Buy a piece, tap Place, then tap an empty floor tile (or a white hook outline for wall decorations). In Arrange mode, tap a piece to pick it up again; tapping a decorated hook swaps it.</p>`;
+}
+
 const hEnter = () => { };
 function enterHouse() {
-  wSetScene('house'); W.px = 7 * WT; W.py = 9 * WT; W.dir = 'up'; W.dx = 6 * WT; W.dy = 9 * WT; W.dface = 1; I.hst = null; ui.wsheet = null; W.moving = false; render();
+  hApplyEx(); wSetScene('house'); W.px = 7 * WT; W.py = (IHOUSE.length - 2) * WT; W.dir = 'up'; W.dx = 6 * WT; W.dy = (IHOUSE.length - 2) * WT; W.dface = 1; I.hst = null; I.hedit = null; ui.wsheet = null; W.moving = false; render();
 }
 function hTap(tx, ty) {
   const go = (goal, after, mark) => wGo(goal, after, mark);
+  if (I.hedit) { const sl = hSlotAt(W.tapX, W.tapY); if (sl) hWallEdit(sl); else hEditTap(tx, ty); return; }
+  { const sl = hSlotAt(W.tapX, W.tapY), id = sl && farm().hm.wall[sl.id]; if (id && FURN[id]) { gToast(FURN[id].jp, HFLAV[id] || FURN[id].n); return; } }
+  { const q = farm().hm.pl.find(q => !FURN[q.i].rug && hItemCover(q, tx, ty)); if (q) { const d = FURN[q.i]; go((x, y) => wWalk(x, y) && Math.abs(x - tx) + Math.abs(y - ty) === 1, () => gToast(d.jp, HFLAV[q.i] || d.n), [tx, ty]); return; } }
   if (ty <= 2 && tx >= 4 && tx <= 6) { go((x, y) => x === 5 && y === 2, () => { ui.wsheet = 'board'; render(); }, [5, 2]); return; }
   if (ty <= 2 && tx >= 7 && tx <= 8) { const gx = tx; go((x, y) => x === gx && y === 3, () => { ui.wsheet = 'books'; render(); }, [gx, 3]); return; }
   if (ty === 5 && tx >= 10 && tx <= 11) { const gx = tx; go((x, y) => x === gx && y === 6, () => { ui.wsheet = 'chest'; render(); }, [gx, 6]); return; }
   if (ty <= 2 && tx >= 12 && tx <= 13) { go((x, y) => x === 12 && y === 3, () => gToast('あたたかい', 'Warm and cozy'), [12, 3]); return; }
   if (tx >= 1 && tx <= 2 && ty >= 2 && ty <= 3) { const gx = tx; go((x, y) => x === gx && y === 4, () => { W.zzz = performance.now(); gToast('おやすみ', 'Sweet dreams'); }, [gx, 4]); return; }
   if (ty === 5 && tx >= 3 && tx <= 4) { const gx = tx; go((x, y) => x === gx && y === 6, () => gToast('いただきます', 'Time to eat'), [gx, 6]); return; }
-  if (ty === 10) { go((x, y) => x === 7 && y === 10, null, [7, 10]); return; }
+  if (ty === IHOUSE.length - 1) { go((x, y) => x === 7 && y === IHOUSE.length - 1, null, [7, IHOUSE.length - 1]); return; }
   if (wWalk(tx, ty)) go((x, y) => x === tx && y === ty, null, [tx, ty]);
 }
 function hBuild(tod) {
-  const cv = document.createElement('canvas'); cv.width = WCOLS * WT; cv.height = IHOUSE.length * WT; const c = cv.getContext('2d'), rnd = mul32(55), H = IHOUSE.length * WT, T = '#5e3a25';
-  for (let y = 0; y < IHOUSE.length; y++) { wR(c, 0, y * WT, 240, 16, y % 2 ? '#cfa475' : '#d6ab7c'); wR(c, 0, y * WT + 15, 240, 1, '#a77a4e'); for (let x = (y % 2 ? 24 : 0); x < 240; x += 48) wR(c, x, y * WT, 1, 15, '#b98a5a'); for (let i = 0; i < 6; i++) wR(c, Math.floor(rnd() * 236), y * WT + 2 + Math.floor(rnd() * 11), 3, 1, '#b98a5a'); }
-  wR(c, 0, 0, 240, 32, '#f0dfc0'); wR(c, 0, 0, 240, 4, T); wR(c, 0, 24, 240, 8, '#8a5a3a'); wR(c, 0, 23, 240, 1, T); wR(c, 0, 31, 240, 1, '#3a2a30'); for (const x of [0, 60, 116, 150, 228]) wR(c, x, 4, 3, 20, T);
-  wR(c, 0, 32, 16, H - 32, '#e6d3ae'); wR(c, 224, 32, 16, H - 32, '#e6d3ae'); for (let y = 32; y < H; y += 32) { wR(c, 0, y, 16, 3, T); wR(c, 224, y, 16, 3, T); } wR(c, 15, 32, 1, H - 32, '#a98d62'); wR(c, 224, 32, 1, H - 32, '#a98d62'); wR(c, 0, 32, 2, H - 32, T); wR(c, 238, 32, 2, H - 32, T);
-  wR(c, 0, 160, 240, 16, '#8a5a3a'); for (let x = 0; x < 240; x += 32) wR(c, x, 160, 3, 16, T); wR(c, 0, 160, 240, 2, '#3a2a30');
+  const cv = document.createElement('canvas'); cv.width = WCOLS * WT; cv.height = IHOUSE.length * WT; const c = cv.getContext('2d'), rnd = mul32(55), H = IHOUSE.length * WT, T = '#5e3a25', FL = (HFLOOR[farm().hm.fl] || HFLOOR[0]).c, WL = (HWALL[farm().hm.wl] || HWALL[0]).c;
+  for (let y = 0; y < IHOUSE.length; y++) { wR(c, 0, y * WT, 240, 16, y % 2 ? FL[0] : FL[1]); wR(c, 0, y * WT + 15, 240, 1, FL[2]); for (let x = (y % 2 ? 24 : 0); x < 240; x += 48) wR(c, x, y * WT, 1, 15, FL[3]); for (let i = 0; i < 6; i++) wR(c, Math.floor(rnd() * 236), y * WT + 2 + Math.floor(rnd() * 11), 3, 1, FL[3]); }
+  wR(c, 0, 0, 240, 32, WL[0]); wR(c, 0, 0, 240, 4, T); wR(c, 0, 24, 240, 8, '#8a5a3a'); wR(c, 0, 23, 240, 1, T); wR(c, 0, 31, 240, 1, '#3a2a30'); for (const x of [0, 60, 116, 150, 228]) wR(c, x, 4, 3, 20, T);
+  wR(c, 0, 32, 16, H - 32, WL[1]); wR(c, 224, 32, 16, H - 32, WL[1]); for (let y = 32; y < H; y += 32) { wR(c, 0, y, 16, 3, T); wR(c, 224, y, 16, 3, T); } wR(c, 15, 32, 1, H - 32, WL[2]); wR(c, 224, 32, 1, H - 32, WL[2]); wR(c, 0, 32, 2, H - 32, T); wR(c, 238, 32, 2, H - 32, T);
+  wR(c, 0, H - 16, 240, 16, '#8a5a3a'); for (let x = 0; x < 240; x += 32) wR(c, x, H - 16, 3, 16, T); wR(c, 0, H - 16, 240, 2, '#3a2a30');
   const sky = { day: '#bfe3ff', dawn: '#ffd0c0', dusk: '#f0a58a', night: '#2a3070' }[tod];
-  wR(c, 154, 5, 22, 19, T); wR(c, 156, 7, 18, 15, sky); wR(c, 164, 7, 2, 15, T); wR(c, 156, 13, 18, 2, T); wR(c, 154, 5, 5, 19, '#a53f4f'); wR(c, 171, 5, 5, 19, '#a53f4f'); if (tod === 'night') { wR(c, 160, 9, 1, 1, '#fff'); wR(c, 169, 18, 1, 1, '#fff'); }
-  wR(c, 24, 6, 16, 17, T); wR(c, 25, 7, 14, 15, '#4f6fd0'); wR(c, 25, 7, 7, 7, '#e8b83a'); wR(c, 32, 14, 7, 8, '#e8b83a'); wR(c, 30, 12, 4, 3, '#fff'); wR(c, 22, 3, 2, 3, '#c9c9d6'); wR(c, 40, 3, 2, 3, '#c9c9d6');
   wR(c, 62, 3, 52, 22, T); wR(c, 64, 5, 48, 18, '#c99a6a'); [[68, 7, '#fff'], [80, 9, '#ffe58a'], [92, 7, '#fff'], [102, 10, '#ffc4d6']].forEach(([x, y, col]) => { wR(c, x, y, 8, 10, col); wR(c, x + 3, y, 2, 2, '#c0393f'); wR(c, x + 1, y + 4, 6, 1, '#b8a890'); wR(c, x + 1, y + 7, 5, 1, '#b8a890'); });
   wR(c, 112, 16, 32, 32, T); [[18, 31], [33, 46]].forEach(([sy, by]) => { wR(c, 114, sy, 28, 13, '#3a2a30'); let x = 115; while (x < 140) { const w = 2 + Math.floor(rnd() * 3), h = 8 + Math.floor(rnd() * 4); wR(c, x, by - h, w, h, ['#c95a62', '#4f6fd0', '#6fae6f', '#e8b83a', '#b46ad2'][Math.floor(rnd() * 5)]); x += w + 1; } });
   wR(c, 190, 12, 36, 4, '#6b4a35'); wR(c, 192, 16, 32, 32, '#8f8f9c'); for (let y = 0; y < 4; y++) { wR(c, 192, 16 + y * 8, 32, 1, '#757586'); for (let x = (y % 2 ? 4 : 0); x < 32; x += 8) wR(c, 192 + x, 16 + y * 8, 1, 8, '#757586'); } wR(c, 196, 22, 24, 26, '#2a1f26'); wR(c, 200, 44, 16, 3, '#6b4328'); wR(c, 202, 42, 12, 3, '#7b5233');
@@ -3038,20 +3206,25 @@ function hBuild(tod) {
   wR(c, 64, 116, 112, 28, '#2f4f8f'); wR(c, 64, 116, 112, 2, '#e8b83a'); wR(c, 64, 142, 112, 2, '#e8b83a'); wR(c, 64, 116, 2, 28, '#e8b83a'); wR(c, 174, 116, 2, 28, '#e8b83a'); for (let x = 78; x < 164; x += 14) { wR(c, x, 128, 6, 4, '#e8b83a'); wR(c, x + 2, 126, 2, 8, '#e8b83a'); }
   { const X = 48, Y = 80; wR(c, X + 3, Y + 15, 28, 2, 'rgba(60,40,70,.25)'); wR(c, X + 2, Y + 3, 28, 12, '#c99a6a'); wR(c, X + 2, Y + 3, 28, 2, '#e0b682'); wR(c, X + 2, Y + 12, 28, 3, '#8a5a3a'); wR(c, X + 4, Y + 15, 3, 3, '#6b4328'); wR(c, X + 25, Y + 15, 3, 3, '#6b4328'); wR(c, X + 8, Y + 1, 4, 5, '#fff1d6'); wR(c, X + 12, Y + 2, 1, 3, '#fff1d6'); wR(c, X + 20, Y + 1, 4, 5, '#fff1d6'); wR(c, X + 14, Y + 5, 3, 3, '#ffe58a'); wR(c, X + 5, Y + 17, 8, 5, '#a56f48'); wR(c, X + 19, Y + 17, 8, 5, '#a56f48'); }
   { const X = 160, Y = 80; wR(c, X, Y + 15, 32, 2, 'rgba(60,40,70,.25)'); wR(c, X, Y + 6, 32, 10, '#8a5a3a'); wR(c, X, Y + 1, 32, 6, '#a56f48'); wR(c, X + 2, Y, 28, 1, '#a56f48'); wR(c, X + 5, Y, 3, 16, '#4a4a58'); wR(c, X + 24, Y, 3, 16, '#4a4a58'); wR(c, X + 13, Y + 5, 6, 6, '#e8b83a'); wR(c, X + 15, Y + 7, 2, 3, '#3a2a30'); wR(c, X, Y + 7, 32, 1, '#6b4328'); }
-  wR(c, 108, 148, 24, 12, '#7a4a35'); wR(c, 109, 149, 22, 10, '#8a5a3a'); wR(c, 111, 158, 18, 18, '#3a2a30'); wR(c, 113, 160, 14, 16, tod === 'night' ? '#3a4a8a' : '#fff2b0'); wR(c, 119, 160, 2, 16, '#3a2a30'); wR(c, 111, 156, 18, 3, T);
+  wR(c, 108, H - 28, 24, 12, '#7a4a35'); wR(c, 109, H - 27, 22, 10, '#8a5a3a'); wR(c, 111, H - 18, 18, 18, '#3a2a30'); wR(c, 113, H - 16, 14, 16, tod === 'night' ? '#3a4a8a' : '#fff2b0'); wR(c, 119, H - 16, 2, 16, '#3a2a30'); wR(c, 111, H - 20, 18, 3, T);
   return cv;
 }
 function hDraw(t) {
   const c = W.cx, F = farm(), tod = todOf();
-  if (!I.hst || I.htod !== tod) { I.hst = hBuild(tod); I.htod = tod; }
+  const sk = tod + farm().hm.fl + farm().hm.wl; if (!I.hst || I.htod !== sk) { I.hst = hBuild(tod); I.htod = sk; }
   c.drawImage(I.hst, 0, 0);
+  const hm = F.hm; I.wt = tod; HSLOTS.forEach(sl => { const id = hm.wall[sl.id]; if (id && FURN[id]) furnArt(c, id, Math.round(sl.cx - 6), Math.round(sl.cy - 9), t); }); hm.pl.forEach(q => { if (FURN[q.i] && FURN[q.i].rug) furnArt(c, q.i, q.x * WT, q.y * WT, t); });
   c.fillStyle = 'rgba(255,170,80,.08)'; c.fillRect(140, 32, 100, 90);
   wFire(c, 208, 44, 1, t);
   if (F.orders.some(o => (F.inv[o.i] || 0) >= o.q)) { const b = Math.sin(t * 6) * 1.5; wR(c, 100, 8 + b, 10, 9, '#fff'); wR(c, 99, 9 + b, 12, 7, '#fff'); wR(c, 104, 9 + b, 2, 5, '#ff7a9a'); wR(c, 104, 15 + b, 2, 2, '#ff7a9a'); }
   if (Math.sin(t * 2.4) > .92) { wR(c, 176, 84, 1, 3, '#fffbd0'); wR(c, 175, 85, 3, 1, '#fffbd0'); }
   if (W.zzz && performance.now() - W.zzz < 3200) for (let k = 0; k < 3; k++) { const q = ((performance.now() - W.zzz) / 1000 * .7 + k / 3) % 1, x = 34 + k * 6, y = 30 - q * 20, sz = 3 + k; c.globalAlpha = 1 - q; wR(c, x, y, sz, 1, '#fff'); wR(c, x + Math.floor(sz / 2), y + 1, 1, sz - 2, '#fff'); wR(c, x, y + sz - 1, sz, 1, '#fff'); c.globalAlpha = 1; }
   const ents = [[W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]];
+  hm.pl.forEach(q => { const d = FURN[q.i]; if (d && !d.rug) ents.push([(q.y + d.h - 1) * WT, () => furnArt(c, q.i, q.x * WT, q.y * WT, t)]); });
   ents.sort((a, b) => a[0] - b[0]).forEach(e => e[1]());
+  { const glow = (cx, cy, r) => { const a = tod === 'night' || tod === 'dusk' ? .12 : .05; c.fillStyle = `rgba(255,214,120,${a})`; c.fillRect(cx - r, cy - r, r * 2, r * 2); c.fillRect(cx - r / 2, cy - r / 2, r, r); }; HSLOTS.forEach(sl => { if (hm.wall[sl.id] === 'w_lantern') glow(sl.cx, sl.cy, 15); }); hm.pl.forEach(q => { if (q.i === 'candle') glow(q.x * WT + 8, q.y * WT + 4, 14); else if (q.i === 'lamp') glow(q.x * WT + 8, q.y * WT - 5, 18); }); }
+  if (I.hedit) HSLOTS.forEach(sl => { c.strokeStyle = hm.wall[sl.id] ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.8)'; c.lineWidth = 1; c.strokeRect(sl.cx - sl.w / 2 + .5, sl.cy - sl.h / 2 + .5, sl.w - 1, sl.h - 1); });
+  if (I.hedit) for (let ty = 2; ty <= IHOUSE.length - 3; ty++) for (let tx = 1; tx <= 13; tx++) if (IHOUSE[ty][tx] === '.') wR(c, tx * WT + 7, ty * WT + 7, 2, 2, 'rgba(255,255,255,.6)');
   if (W.mark) { const a = (performance.now() - W.mark.t) / 700; if (a > 1) W.mark = null; else { const r = 3 + a * 9; c.strokeStyle = `rgba(255,255,255,${1 - a})`; c.lineWidth = 1; c.strokeRect(W.mark.x * WT + 8 - r, W.mark.y * WT + 8 - r, r * 2, r * 2); } }
   c.fillStyle = 'rgba(255,170,90,.06)'; c.fillRect(0, 0, 240, IHOUSE.length * WT);
 }
@@ -3234,7 +3407,7 @@ const wBasket = () => { const F = farm(); return Object.values(F.inv).reduce((a,
 function wSheetHTML() {
   const k = ui.wsheet; if (!k) return '';
   const F = farm(), c = coinsNow();
-  const title = { house: ['いえ', 'ie', 'Farmhouse'], market: ['いちば', 'ichiba', 'Market'], kitchen: ['酒場', 'さかば', 'Tavern'], seed: ['たね', 'tane', 'Choose a seed'], barn: ['なや', 'naya', 'Barn'], bag: ['もちもの', 'mochimono', 'Bag'], board: ['掲示板', 'けいじばん', 'Order board'], feed: ['えさ', 'esa', 'Feed bin'], chest: ['たからばこ', 'takarabako', 'Upgrade chest'], books: ['ほん', 'hon', 'Bookshelf'], talk: [FVIL[ui.wtalk | 0].n, FVIL[ui.wtalk | 0].ro, 'Chat'] }[k];
+  const title = { house: ['いえ', 'ie', 'Farmhouse'], market: ['いちば', 'ichiba', 'Market'], kitchen: ['酒場', 'さかば', 'Tavern'], seed: ['たね', 'tane', 'Choose a seed'], barn: ['なや', 'naya', 'Barn'], bag: ['もちもの', 'mochimono', 'Bag'], board: ['掲示板', 'けいじばん', 'Order board'], feed: ['えさ', 'esa', 'Feed bin'], furn: ['家具', 'かぐ', 'Furniture shop'], chest: ['たからばこ', 'takarabako', 'Upgrade chest'], books: ['ほん', 'hon', 'Bookshelf'], talk: [FVIL[ui.wtalk | 0].n, FVIL[ui.wtalk | 0].ro, 'Chat'] }[k];
   let body = '';
   if (k === 'house') body = farmPane('orders') + farmPane('shop');
   else if (k === 'market') body = farmPane('basket');
@@ -3245,6 +3418,7 @@ function wSheetHTML() {
   else if (k === 'board') body = farmPane('orders');
   else if (k === 'feed') body = feedPane() + farmPane('basket');
   else if (k === 'chest') body = farmPane('ups');
+  else if (k === 'furn') body = furnPane();
   else if (k === 'books') body = farmPane('words');
   else if (k === 'seed') { body = `<div class="panel"><span class="label">Plot ${ui.farmSel + 1}</span>${fCrops().map(([id, cr]) => `<button class="frow" data-a="fplant" data-c="${id}" ${c < cr.seed ? 'aria-disabled="true"' : ''}>${fArt(id)}<span>${fName(cr)}<br><small><b>Have ${F.inv[id] || 0}</b> · ${fLeft(fDur(cr.ms, F, cr))} · gives ${cr.y} · sells ${fSell(cr)} each${fInSeason(cr) ? ' · ☀ in season' : ''}</small></span><span class="gcoinchip">${coinSvg}${cr.seed}</span></button>`).join('')}</div>`; }
   return `<div class="wscrim" data-a="wclose"></div><div class="wsheet" role="dialog" aria-label="${title[2]}"><div class="wsh-head"><b>${title[2]} <span lang="ja">${title[0]}</span>${fro(title[0], title[1])}</b><button class="btn" data-a="wclose">Close</button></div><div class="wsh-body">${body}</div></div>`;
@@ -3263,7 +3437,7 @@ function worldView() {
   return `${header()}
   <div class="gtop"><div class="bauer-say"><button class="bchat" data-a="bchat" aria-label="Talk to Bauer"><img class="mascot lg" src="bauer-sweet.jpg" alt="Bauer" onerror="this.style.display='none'"></button>${bubble(gl, 'g' + (U.gk | 0))}</div><div class="gcoins" role="status" aria-label="${c} coins">${coinSvg}<b>${c}</b></div></div>
   <div class="gctl"><button class="btn" data-a="tab" data-v="garden">🌼 Classic garden</button><button class="btn" data-a="wbag">🎒 Bag <b>${wBasket()}</b></button><button class="btn" data-a="gweather">${({ auto: '⛅ Auto', clear: '☀ Clear', rain: '☔ Rain', petals: '🌸 Petals', snow: '❄ Snow' })[ui.weather || 'auto']}</button><span class="note wnote">Tap the map to walk. Tap a plot or building.</span></div>
-  ${festHTML}${innHTML}${awayHTML}<div id="whost" class="whost"></div>${wSheetHTML()}`;
+  ${festHTML}${innHTML}${awayHTML}<div id="whost" class="whost"></div>${W.scene === 'house' ? hBarHTML() : ''}${wSheetHTML()}`;
 }
 
 
@@ -3586,6 +3760,14 @@ document.addEventListener('click', e => {
   if (a === 'ftip') { try { localStorage.setItem(FTK, farmTipOn() ? '0' : '1'); } catch (e) { /* ignore */ } ui.farmTip = null; render(); return; }
   if (a === 'fromaji') { try { localStorage.setItem(FRK, farmRoOn() ? '0' : '1'); } catch (e) { /* ignore */ } render(); return; }
   if (a === 'fdep') { barnDeposit(el.dataset.id, +el.dataset.n); return; }
+  if (a === 'hdeco') { ui.wsheet = 'furn'; render(); return; }
+  if (a === 'hedit') { I.hedit = { sel: null }; render(); return; }
+  if (a === 'hdone') { I.hedit = null; render(); return; }
+  if (a === 'hstore') { if (I.hedit) I.hedit.sel = null; render(); return; }
+  if (a === 'hsel') { const id = el.dataset.id; if (FURN[id]) { I.hedit = { sel: id }; ui.wsheet = null; render(); } return; }
+  if (a === 'hbuy') { const id = el.dataset.id, d = FURN[id], hm = farm().hm; if (d && fSpend(d.p)) { hm.own[id] = (hm.own[id] | 0) + 1; hm.v++; farmSave(); gToast(d.jp, 'Bought: ' + d.n.toLowerCase()); } render(); return; }
+  if (a === 'hex') { const hm = farm().hm, ex = hm.ex | 0; if (ex < 3 && fSpend([120, 250, 400][ex])) { hm.ex = ex + 1; hm.v++; farmSave(); const lowY = W.py >= 8.5 * WT, lowD = W.dy >= 8.5 * WT; hApplyEx(); W.cv.height = IHOUSE.length * WT; W.cx = W.cv.getContext('2d'); W.cx.imageSmoothingEnabled = false; if (lowY) W.py += 32; if (lowD) W.dy += 32; W.path = []; W.after = null; gToast('ひろい', 'The room grew!'); } render(); return; }
+  if (a === 'hsty') { const k = el.dataset.k, v = +el.dataset.v, hm = farm().hm, list = k === 'fl' ? HFLOOR : HWALL, key = k + v; if (!list[v]) return; if (v > 0 && !hm.sty[key]) { if (!fSpend(k === 'fl' ? 30 : 25)) { render(); return; } hm.sty[key] = 1; } hm[k] = v; hm.v++; farmSave(); render(); return; }
   if (a === 'wbag') { ui.wsheet = 'bag'; render(); return; }
   if (a === 'chpick') { chatPick(+el.dataset.q); return; }
   if (a === 'chnext') { chatNext(); return; }
