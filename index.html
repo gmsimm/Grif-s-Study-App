@@ -596,17 +596,22 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 .hwchip .big { font-size: 1.9rem; line-height: 1.3; }
 .hwchip .t1 { font-size: .74rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .hwchip .t2 { font-size: .68rem; color: var(--muted); }
-/* Computer-sized layout: phones and narrow windows keep the original layout */
-@media (min-width: 900px) {
-  html { font-size: 112.5%; }
-  .shell, .tabs-in, .actionbar-in, .sheet-in { max-width: 46rem; }
-  body { padding-block: 28px 120px; }
-  .whost { max-width: clamp(520px, calc((100vh - 170px) * var(--wr, .68)), 800px); }
-  .fthumb { aspect-ratio: 16 / 7; object-position: 50% 30%; }
-  .wsheet { max-width: min(800px, 92vw); bottom: 92px; max-height: 58vh; }
-  .tab { font-size: .72rem; padding: 6px 0; }
+/* Computer-sized layout: two columns on wide screens. Phones and narrow windows keep the original layout */
+.wdefault { display: none; }
+@media (min-width: 1000px) {
+  body[data-view="world"] .shell, body[data-view="home"] .shell, body[data-view="browse"] .shell { max-width: 68rem; }
+  body[data-view="world"] .tabs-in, body[data-view="home"] .tabs-in, body[data-view="browse"] .tabs-in { max-width: 68rem; }
+  .wgrid { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; gap: 24px; align-items: start; }
+  .wside { position: sticky; top: 14px; max-height: calc(100vh - 120px); overflow-y: auto; border-radius: 24px; }
+  .wside .wscrim { display: none; }
+  .wside .wsheet { position: static; max-width: none; max-height: none; margin: 0; box-shadow: var(--shadow); }
+  .wside .wsh-body { max-height: none; overflow: visible; }
+  .wdefault { display: block; }
+  .whost { max-width: clamp(480px, calc((100vh - 180px) * var(--wr, .68)), 800px); }
+  .hgrid { display: grid; grid-template-columns: 23rem minmax(0, 1fr); gap: 24px; align-items: start; }
+  .bgrid { display: grid; grid-template-columns: 22rem minmax(0, 1fr); gap: 24px; align-items: start; }
+  .bside { position: sticky; top: 14px; }
 }
-@media (min-width: 1400px) { html { font-size: 118.75%; } }
 </style>
 
 <div class="shell" id="root"><div class="msg">Loading your cards…</div></div>
@@ -1136,7 +1141,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v39${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v40${window.FBAuth ? ' · web' : ''}</p>`;
 }
 const HF = { s: '', cv: null };
 function homeFarmCard() {
@@ -2088,7 +2093,7 @@ function homeView() {
       <div class="deck-sub">${d.known} known · ${d.total} total</div></button>`;
   };
   const decks = DGROUPS.map(([g, jp, ro]) => `<div class="dgroup"><h3>${g} <small lang="ja">${jp} <span class="ro">${ro}</span></small></h3><div class="decks cmp">${DECKS.filter(d => d.grp === g).map(deckCard).join('')}</div>${g === 'Everyday' ? '<button class="btn block" data-a="tab" data-v="mine" style="margin-top:10px">Add or edit my own cards</button>' : ''}</div>`).join('');
-  return `${header()}
+  return `${header()}<div class="hgrid"><div class="hside">
   <div class="bauer-say hb"><img class="mascot lg" src="bauer-sweet.jpg" alt="Bauer" onerror="this.style.display='none'">${bubble(ui.welcome || (ui.welcome = pickWelcome()), 'welcome')}</div>
   <button class="hero" data-a="tab" data-v="stickers"><svg class="hero-art" viewBox="0 0 48 48" aria-hidden="true">${goal ? ART[goal.s.id]() : ART.crown()}</svg>
     <span><span class="label">Coins</span><span class="pts">${coinSvg}${coinsNow()}</span><span class="meta">${have} of ${STICKERS.length} stickers collected</span></span>
@@ -2096,10 +2101,12 @@ function homeView() {
   ${homeFarmCard()}
   ${cta}
   ${trickyBtn()}
+  </div><div class="hmain">
   <div class="sect"><h2 class="label">Decks</h2><span class="meta">Tap a deck to study it</span></div>${decks}
   <div class="panel" style="margin-top:16px"><span class="label">Recent study</span><div class="bars">${bars.join('')}</div><div class="bar-labels">${labels.join('')}</div>
     <p class="note" style="margin-top:8px">Rest days are totally fine. Your cards will be here when you’re ready.</p>
     <button class="btn block" data-a="tab" data-v="progress" style="margin-top:12px">See all my progress</button></div>
+  </div></div>
   <p class="credit">Words and kanji from JMdict and KANJIDIC2 (EDRDG). JLPT levels from Jonathan Waller’s lists, packaged by jkindrix/japanese-language-data (CC BY-SA 4.0); levels are community estimates, not official. Example sentences from the Tatoeba Project (CC BY 2.0 FR).</p>
   <p class="credit" style="margin-top:8px">This webpage was made using Claude as a learning exercise for HTML and web hosting. I do not claim to be a web developer nor very smart. Mr. Fisk is an excellent developer and plenty of inspiration was taken from his works.</p>`;
 }
@@ -2720,6 +2727,7 @@ function wGo(goalFn, after, mark) {
 }
 function wArrive() { const a = W.after; W.after = null; if (a) a(); }
 function wPlotAt(x, y) { for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) if (x >= WPLOTX[q] && x < WPLOTX[q] + 2 && y >= WPLOTY[r] && y < WPLOTY[r] + 2) return r * 4 + q; return -1; }
+const wWide = () => window.matchMedia('(min-width: 1000px)').matches;
 function wTap(tx, ty) {
   if (tx < 0 || ty < 0 || tx >= WCOLS || ty >= wRowsNow()) return;
   if (W.scene !== 'out') { if (W.scene === 'tavern') iTap(tx, ty); else if (W.scene === 'house') hTap(tx, ty); else bTap(tx, ty); return; }
@@ -2755,9 +2763,9 @@ function wInit() {
   const labs = W.labs = document.createElement('div'); labs.className = 'wlabs';
   labs.innerHTML = wLabsHTML();
   const tip = W.tip = document.createElement('div'); tip.className = 'wtip'; tip.hidden = true;
-  cv.addEventListener('click', e => { if (ui.view !== 'world' || ui.wsheet) return; const r = cv.getBoundingClientRect(); W.tapX = (e.clientX - r.left) / r.width * WCOLS * WT; W.tapY = (e.clientY - r.top) / r.height * wRowsNow() * WT; wTap(Math.floor((e.clientX - r.left) / r.width * WCOLS), Math.floor((e.clientY - r.top) / r.height * wRowsNow())); });
+  cv.addEventListener('click', e => { if (ui.view !== 'world' || (ui.wsheet && !wWide())) return; const r = cv.getBoundingClientRect(); W.tapX = (e.clientX - r.left) / r.width * WCOLS * WT; W.tapY = (e.clientY - r.top) / r.height * wRowsNow() * WT; wTap(Math.floor((e.clientX - r.left) / r.width * WCOLS), Math.floor((e.clientY - r.top) / r.height * wRowsNow())); });
   window.addEventListener('keydown', e => {
-    if (ui.view !== 'world' || ui.wsheet || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
+    if (ui.view !== 'world' || (ui.wsheet && !wWide()) || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
     const m = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] }[e.key]; if (!m || W.path.length) return;
     const [x, y] = wTile(), nx = x + m[0], ny = y + m[1]; if (wWalk(nx, ny)) { W.path = [[nx, ny]]; W.after = null; e.preventDefault(); }
   });
@@ -3463,10 +3471,10 @@ function worldView() {
   const inn = FVIL.filter((v, i) => vIn(i)).map(v => v.n), innHTML = inn.length && W.scene === 'out' ? `<p class="note festnext">At the tavern now: ${inn.join('、')}</p>` : '';
   const gl = U.greet || (U.greet = bl('garden', 'chat'));
   const awayHTML = ui.away ? `<div class="panel"><span class="label">While you were away</span><p>${Object.entries(ui.away).map(([id, n]) => `+${n} ${esc(FI(id).n.toLowerCase())}`).join(', ')}</p><button class="btn" data-a="fawayx">OK</button></div>` : '';
-  return `${header()}
+  return `${header()}<div class="wgrid"><div class="wmain">
   <div class="gtop"><div class="bauer-say"><button class="bchat" data-a="bchat" aria-label="Talk to Bauer"><img class="mascot lg" src="bauer-sweet.jpg" alt="Bauer" onerror="this.style.display='none'"></button>${bubble(gl, 'g' + (U.gk | 0))}</div><div class="gcoins" role="status" aria-label="${c} coins">${coinSvg}<b>${c}</b></div></div>
   <div class="gctl"><button class="btn" data-a="tab" data-v="garden">🌼 Classic garden</button><button class="btn" data-a="wbag">🎒 Bag <b>${wBasket()}</b></button><button class="btn" data-a="gweather">${({ auto: '⛅ Auto', clear: '☀ Clear', rain: '☔ Rain', petals: '🌸 Petals', snow: '❄ Snow' })[ui.weather || 'auto']}</button><span class="note wnote">Tap the map to walk. Tap a plot or building.</span></div>
-  ${festHTML}${innHTML}${awayHTML}<div id="whost" class="whost"></div>${W.scene === 'house' ? hBarHTML() : ''}${wSheetHTML()}`;
+  ${festHTML}${innHTML}${awayHTML}<div id="whost" class="whost"></div>${W.scene === 'house' ? hBarHTML() : ''}</div><aside class="wside">${wSheetHTML()}${ui.wsheet ? '' : `<div class="wdefault">${farmPane('orders')}${farmPane('basket')}</div>`}</aside></div>`;
 }
 
 
@@ -3667,10 +3675,10 @@ function quizResult() {
 }
 function browseView() {
   const b = ui.browse, pill = (label, key, val) => `<button class="pill" data-a="filter" data-f="${key}" data-v="${val}" aria-pressed="${b[key] === val}">${label}</button>`;
-  return `${header()}<div class="filters">${pill('All', 'kind', 'all')}${pill('Kanji', 'kind', 'k')}${pill('Words', 'kind', 'v')}${pill('Grammar', 'kind', 'g')}${pill('Phrases', 'kind', 'p')}</div>
+  return `${header()}<div class="bgrid"><div class="bside"><div class="filters">${pill('All', 'kind', 'all')}${pill('Kanji', 'kind', 'k')}${pill('Words', 'kind', 'v')}${pill('Grammar', 'kind', 'g')}${pill('Phrases', 'kind', 'p')}</div>
     <div class="filters">${pill('All', 'lv', 0)}${pill('N5', 'lv', 5)}${pill('N4', 'lv', 4)}${pill('N3', 'lv', 3)}</div>
     <div class="filters">${pill('Any status', 'status', 'all')}${pill('New', 'status', 'new')}${pill('Learning', 'status', 'learning')}${pill('Known', 'status', 'known')}</div>
-    <div class="srow"><input class="search" id="q" type="search" placeholder="Search kanji, kana, romaji or English" value="${esc(b.q)}" autocomplete="off"><button class="btn drawbtn" data-a="hwopen" aria-label="Draw a kanji to find it">✍ Draw</button></div><div id="list"></div>`;
+    <div class="srow"><input class="search" id="q" type="search" placeholder="Search kanji, kana, romaji or English" value="${esc(b.q)}" autocomplete="off"><button class="btn drawbtn" data-a="hwopen" aria-label="Draw a kanji to find it">✍ Draw</button></div></div><div id="list"></div></div>`;
 }
 function browseList() {
   const b = ui.browse, q = b.q.trim().toLowerCase();
@@ -3745,7 +3753,7 @@ function settingsView() {
 const NOTABS = ['study', 'done', 'empty', 'quizrun', 'wrun', 'qresult', 'readrun', 'cjrun', 'bdrun'];
 function render() {
   document.documentElement.classList.toggle('hide-ro', !S.settings.romaji);
-  const root = $('#root'), tabs = $('#tabs'), v = ui.view;
+  const root = $('#root'), tabs = $('#tabs'), v = ui.view; document.body.dataset.view = v;
   const views = { home: homeView, study: studyView, done: doneView, empty: emptyView, quiz: quizSetup, quizrun: quizRun, wrun: writeRun, progress: progressView, mine: mineView, farm: farmView, world: worldView, qresult: quizResult, readrun: readRun, cjrun: cjRun, bdrun: bdRun, browse: browseView, stickers: stickersView, garden: gardenView, settings: settingsView };
   coinMig();
   root.innerHTML = views[v]();
@@ -3790,10 +3798,10 @@ document.addEventListener('click', e => {
   if (a === 'fromaji') { try { localStorage.setItem(FRK, farmRoOn() ? '0' : '1'); } catch (e) { /* ignore */ } render(); return; }
   if (a === 'fdep') { barnDeposit(el.dataset.id, +el.dataset.n); return; }
   if (a === 'hdeco') { ui.wsheet = 'furn'; render(); return; }
-  if (a === 'hedit') { I.hedit = { sel: null }; render(); return; }
+  if (a === 'hedit') { I.hedit = { sel: null }; if (!wWide()) ui.wsheet = null; render(); return; }
   if (a === 'hdone') { const E = I.hedit; if (E && E.sel && FURN[E.sel] && FURN[E.sel].fx) { const f = E.from; E.sel = E.sel; const id = E.sel; I.hedit = { sel: null }; if (!(f && !hPlace(id, f.x, f.y))) hEnsureFx(); } I.hedit = null; render(); return; }
   if (a === 'hstore') { if (I.hedit && !(I.hedit.sel && FURN[I.hedit.sel].fx)) I.hedit.sel = null; render(); return; }
-  if (a === 'hsel') { const id = el.dataset.id; if (FURN[id]) { I.hedit = { sel: id }; ui.wsheet = null; render(); } return; }
+  if (a === 'hsel') { const id = el.dataset.id; if (FURN[id]) { I.hedit = { sel: id }; if (!wWide()) ui.wsheet = null; render(); } return; }
   if (a === 'hbuy') { const id = el.dataset.id, d = FURN[id], hm = farm().hm; if (d && fSpend(d.p)) { hm.own[id] = (hm.own[id] | 0) + 1; hm.v++; farmSave(); gToast(d.jp, 'Bought: ' + d.n.toLowerCase()); } render(); return; }
   if (a === 'hex') { const hm = farm().hm, ex = hm.ex | 0; if (ex < 3 && fSpend([120, 250, 400][ex])) { hm.ex = ex + 1; hm.v++; farmSave(); const lowY = W.py >= 8.5 * WT, lowD = W.dy >= 8.5 * WT; hApplyEx(); W.cv.height = IHOUSE.length * WT; if (W.cv.closest('.whost')) W.cv.closest('.whost').style.setProperty('--wr', (WCOLS / IHOUSE.length).toFixed(3)); W.cx = W.cv.getContext('2d'); W.cx.imageSmoothingEnabled = false; if (lowY) W.py += 32; if (lowD) W.dy += 32; W.path = []; W.after = null; gToast('ひろい', 'The room grew!'); } render(); return; }
   if (a === 'hsty') { const k = el.dataset.k, v = +el.dataset.v, hm = farm().hm, list = k === 'fl' ? HFLOOR : HWALL, key = k + v; if (!list[v]) return; if (v > 0 && !hm.sty[key]) { if (!fSpend(k === 'fl' ? 30 : 25)) { render(); return; } hm.sty[key] = 1; } hm[k] = v; hm.v++; farmSave(); render(); return; }
