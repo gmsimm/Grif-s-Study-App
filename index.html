@@ -596,6 +596,17 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 .hwchip .big { font-size: 1.9rem; line-height: 1.3; }
 .hwchip .t1 { font-size: .74rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .hwchip .t2 { font-size: .68rem; color: var(--muted); }
+/* Computer-sized layout: phones and narrow windows keep the original layout */
+@media (min-width: 900px) {
+  html { font-size: 112.5%; }
+  .shell, .tabs-in, .actionbar-in, .sheet-in { max-width: 46rem; }
+  body { padding-block: 28px 120px; }
+  .whost { max-width: clamp(520px, calc((100vh - 170px) * var(--wr, .68)), 800px); }
+  .fthumb { aspect-ratio: 16 / 7; object-position: 50% 30%; }
+  .wsheet { max-width: min(800px, 92vw); bottom: 92px; max-height: 58vh; }
+  .tab { font-size: .72rem; padding: 6px 0; }
+}
+@media (min-width: 1400px) { html { font-size: 118.75%; } }
 </style>
 
 <div class="shell" id="root"><div class="msg">Loading your cards…</div></div>
@@ -1125,7 +1136,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v37${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v39${window.FBAuth ? ' · web' : ''}</p>`;
 }
 const HF = { s: '', cv: null };
 function homeFarmCard() {
@@ -2206,9 +2217,11 @@ function farm() {
   F.up = Object.assign({ p: 0, s: 0, k: 0, h: 0, c: 0, n: 0, m: 0, b: 0 }, F.up || {});
   if (!F.st || typeof F.st !== 'object') F.st = {};
   if (!F.out || typeof F.out !== 'object') F.out = {};
-  F.hm = Object.assign({ own: {}, pl: [], wall: {}, wd: 0, ex: 0, fl: 0, wl: 0, sty: {}, v: 0 }, F.hm && typeof F.hm === 'object' ? F.hm : {});
+  F.hm = Object.assign({ own: {}, pl: [], wall: {}, wd: 0, fx: 0, ex: 0, fl: 0, wl: 0, sty: {}, v: 0 }, F.hm && typeof F.hm === 'object' ? F.hm : {});
   if (!Array.isArray(F.hm.pl)) F.hm.pl = []; if (!F.hm.own || typeof F.hm.own !== 'object') F.hm.own = {}; if (!F.hm.sty || typeof F.hm.sty !== 'object') F.hm.sty = {}; if (!F.hm.wall || typeof F.hm.wall !== 'object') F.hm.wall = {};
   if (!F.hm.wd) { F.hm.wd = 1; if (!Object.keys(F.hm.wall).length) { F.hm.wall.b1 = 'w_banner'; F.hm.wall.b3 = 'w_window'; F.hm.own.w_banner = (F.hm.own.w_banner | 0) + 1; F.hm.own.w_window = (F.hm.own.w_window | 0) + 1; F.hm.v++; } }
+  if (!F.hm.fx) { F.hm.fx = 1; const cov = (q, a, b, d2) => { const d1 = FURN[q.i]; return a < q.x + d1.w && a + d2.w > q.x && b < q.y + d1.h && b + d2.h > q.y; };
+    Object.keys(HDEF).forEach(id => { F.hm.own[id] = (F.hm.own[id] | 0) || 1; const d2 = FURN[id], [a, b] = HDEF[id]; if (!F.hm.pl.some(q => !!FURN[q.i].rug === !!d2.rug && cov(q, a, b, d2))) F.hm.pl.push({ i: id, x: a, y: b }); }); F.hm.v++; }
   if (!Array.isArray(F.vc)) F.vc = [{}, {}, {}];
   if (!Array.isArray(F.hp)) F.hp = [0, 0, 0];
   if (!Array.isArray(F.an)) F.an = [];
@@ -2517,10 +2530,10 @@ const IBAR = [5, 3];
 const IHOUSE0 = [
   'WWWWWWWWWWWWWWW',
   'WWWWWWWWWWWWWWW',
-  'WBB....SS...HHW',
-  'WBB...........W',
   'W.............W',
-  'W..TT.....CC..W',
+  'W.............W',
+  'W.............W',
+  'W.............W',
   'W.............W',
   'W.............W',
   'W.............W',
@@ -2917,7 +2930,7 @@ function barPanel() {
   return `<div class="panel"><div class="vrow"><span class="vface" aria-hidden="true"><svg viewBox="0 0 48 48">${GA.bear()}</svg></span>${bubble(l, 'bar' + (ui.barN | 0), 'bear', 'くまマスター')}</div><p class="note vhint"><b lang="ja">くまマスター</b> runs the kitchen. Choose what to cook below.</p></div>`;
 }
 function wSetScene(sc) {
-  W.scene = sc; W.cv.height = (sc === 'tavern' ? ITAV.length : sc === 'house' ? IHOUSE.length : sc === 'barn' ? IBARN.length : WROWS) * WT; W.cx = W.cv.getContext('2d'); W.cx.imageSmoothingEnabled = false;
+  W.scene = sc; if (W.cv.closest('.whost')) W.cv.closest('.whost').style.setProperty('--wr', (WCOLS / ((sc === 'tavern' ? ITAV.length : sc === 'house' ? IHOUSE.length : sc === 'barn' ? IBARN.length : WROWS))).toFixed(3)); W.cv.height = (sc === 'tavern' ? ITAV.length : sc === 'house' ? IHOUSE.length : sc === 'barn' ? IBARN.length : WROWS) * WT; W.cx = W.cv.getContext('2d'); W.cx.imageSmoothingEnabled = false;
   if (W.labs) W.labs.hidden = sc !== 'out'; if (W.tip) W.tip.hidden = true; W.path = []; W.after = null; W.mark = null; W.trail = [];
 }
 function enterTavern() {
@@ -3018,6 +3031,13 @@ function wFire(c, cx, by, sc, t) {
 }
 /* ---------- farmhouse furniture ---------- */
 const FURN = {
+  bed: { n: 'Bed', jp: 'ベッド', ro: 'beddo', w: 2, h: 2, fx: 1 },
+  table: { n: 'Table', jp: 'テーブル', ro: 'tēburu', w: 2, h: 1, fx: 1 },
+  chest: { n: 'Storage chest', jp: '宝箱', ro: 'たからばこ', w: 2, h: 1, fx: 1, act: 1 },
+  bookshelf: { n: 'Study shelf', jp: '本棚', ro: 'ほんだな', w: 2, h: 1, fx: 1, act: 1, up: 1 },
+  board: { n: 'Notice board', jp: '掲示板', ro: 'けいじばん', w: 3, h: 1, fx: 1, act: 1, up: 1 },
+  fireplace: { n: 'Fireplace', jp: '暖炉', ro: 'だんろ', w: 2, h: 1, fx: 1, up: 1 },
+  rug_royal: { n: 'Royal rug', jp: 'じゅうたん', ro: 'jūtan', w: 7, h: 2, fx: 1, rug: 1 },
   rug_blue: { n: 'Blue rug', jp: 'じゅうたん', ro: 'jūtan', w: 3, h: 2, p: 30, rug: 1 },
   rug_green: { n: 'Green rug', jp: 'じゅうたん', ro: 'jūtan', w: 2, h: 2, p: 25, rug: 1 },
   rug_fur: { n: 'Fur rug', jp: 'けがわ', ro: 'kegawa', w: 2, h: 2, p: 45, rug: 1 },
@@ -3026,14 +3046,14 @@ const FURN = {
   barrel: { n: 'Barrel', jp: 'たる', ro: 'taru', w: 1, h: 1, p: 18 },
   candle: { n: 'Candle stand', jp: 'ろうそく', ro: 'rōsoku', w: 1, h: 1, p: 20 },
   dogbed: { n: 'Dog bed', jp: 'ベッド', ro: 'beddo', w: 1, h: 1, p: 25 },
-  lamp: { n: 'Floor lamp', jp: 'ランプ', ro: 'ranpu', w: 1, h: 1, p: 35 },
-  tree: { n: 'Potted tree', jp: '木', ro: 'き', w: 1, h: 1, p: 35 },
+  lamp: { n: 'Floor lamp', jp: 'ランプ', ro: 'ranpu', w: 1, h: 1, p: 35, up: 1 },
+  tree: { n: 'Potted tree', jp: '木', ro: 'き', w: 1, h: 1, p: 35, up: 1 },
   bench: { n: 'Bench', jp: 'ベンチ', ro: 'benchi', w: 2, h: 1, p: 36 },
   chair: { n: 'Armchair', jp: 'いす', ro: 'isu', w: 1, h: 1, p: 40 },
   globe: { n: 'Globe', jp: '地球儀', ro: 'ちきゅうぎ', w: 1, h: 1, p: 50 },
-  shelf: { n: 'Bookcase', jp: '本棚', ro: 'ほんだな', w: 1, h: 1, p: 60 },
-  harp: { n: 'Harp', jp: 'ハープ', ro: 'hāpu', w: 1, h: 1, p: 70 },
-  armor: { n: 'Suit of armor', jp: '鎧', ro: 'よろい', w: 1, h: 1, p: 80 },
+  shelf: { n: 'Bookcase', jp: '本棚', ro: 'ほんだな', w: 1, h: 1, p: 60, up: 1 },
+  harp: { n: 'Harp', jp: 'ハープ', ro: 'hāpu', w: 1, h: 1, p: 70, up: 1 },
+  armor: { n: 'Suit of armor', jp: '鎧', ro: 'よろい', w: 1, h: 1, p: 80, up: 1 },
   crystal: { n: 'Crystal ball', jp: '水晶玉', ro: 'すいしょうだま', w: 1, h: 1, p: 90 },
   tank: { n: 'Fish tank', jp: '水槽', ro: 'すいそう', w: 2, h: 1, p: 120 },
   w_banner: { n: 'Banner', jp: '旗', ro: 'はた', w: 1, h: 1, p: 15, wall: 1 },
@@ -3053,7 +3073,7 @@ const FURN = {
   w_moon: { n: 'Moon painting', jp: '月', ro: 'つき', w: 1, h: 1, p: 24, wall: 1 },
 };
 let HSLOTS = [];
-function hMkSlots(n) { const seg = 4 + n, sd = side => [...Array(seg).keys()].map(i => ({ id: side + i, cx: side === 'l' ? 9 : 232, cy: 49 + 32 * i, w: 13, h: 28 })); return [{ id: 'b0', cx: 13, cy: 14, w: 18, h: 22 }, { id: 'b1', cx: 32, cy: 14, w: 16, h: 22 }, { id: 'b2', cx: 50, cy: 14, w: 16, h: 22 }, { id: 'b3', cx: 165, cy: 14, w: 22, h: 22 }, { id: 'b4', cx: 183, cy: 14, w: 12, h: 22 }].concat(sd('l'), sd('r')); }
+function hMkSlots(n) { const seg = 4 + n, sd = side => [...Array(seg).keys()].map(i => ({ id: side + i, cx: side === 'l' ? 9 : 232, cy: 49 + 32 * i, w: 13, h: 28 })); return [{ id: 'b0', cx: 13, cy: 14, w: 18, h: 22 }, { id: 'b1', cx: 32, cy: 14, w: 16, h: 22 }, { id: 'b2', cx: 50, cy: 14, w: 16, h: 22 }, { id: 'b3', cx: 165, cy: 14, w: 22, h: 22 }, { id: 'b4', cx: 183, cy: 14, w: 12, h: 22 }].concat([72, 90, 108, 127, 143, 201, 219].map((cx, i) => ({ id: 'b' + (5 + i), cx, cy: 14, w: cx === 143 ? 14 : 16, h: 22 })), sd('l'), sd('r')); }
 function hApplyEx() { const n = Math.min(3, farm().hm.ex | 0); IHOUSE = IHOUSE0.slice(0, 9).concat(Array(n * 2).fill('W.............W'), IHOUSE0.slice(9)); HSLOTS = hMkSlots(n); I.hst = null; }
 const hSlotAt = (px, py) => HSLOTS.find(q => Math.abs(px - q.cx) <= q.w / 2 && Math.abs(py - q.cy) <= q.h / 2);
 const hPlacedCount = id => { const hm = farm().hm; return hm.pl.filter(q => q.i === id).length + Object.values(hm.wall).filter(v => v === id).length; };
@@ -3071,8 +3091,15 @@ const HWALL = [
   { n: 'Rose', sw: '#f5d9dc', c: ['#f5d9dc', '#ecc9ce', '#b88e95'] },
 ];
 function furnArt(c, id, x, y, t) {
-  const K = '#3a2a30', K1 = '#a56f48', K2 = '#8a5a3a', K3 = '#6b4328', sh = w => wR(c, x + 1, y + 14, w, 2, 'rgba(60,40,70,.25)');
+  const T = '#5e3a25', K = '#3a2a30', K1 = '#a56f48', K2 = '#8a5a3a', K3 = '#6b4328', sh = w => wR(c, x + 1, y + 14, w, 2, 'rgba(60,40,70,.25)');
   switch (id) {
+    case 'bed': { c.save(); c.translate(x - 16, y - 32); wR(c, 14, 62, 36, 3, 'rgba(60,40,70,.25)'); wR(c, 16, 30, 32, 34, '#6b4328'); wR(c, 16, 30, 32, 4, '#8a5a3a'); wR(c, 18, 34, 28, 28, '#f5efe0'); wR(c, 20, 36, 24, 8, '#fff'); wR(c, 20, 42, 24, 2, '#e6d9c2'); wR(c, 18, 46, 28, 16, '#4f6fd0'); wR(c, 18, 46, 28, 2, '#e8b83a'); for (let x = 22; x < 44; x += 8) wR(c, x, 52, 4, 4, '#e8b83a'); wR(c, 16, 62, 32, 3, T); c.restore(); break; }
+    case 'table': { c.save(); c.translate(x - 48, y - 80); { const X = 48, Y = 80; wR(c, X + 3, Y + 15, 28, 2, 'rgba(60,40,70,.25)'); wR(c, X + 2, Y + 3, 28, 12, '#c99a6a'); wR(c, X + 2, Y + 3, 28, 2, '#e0b682'); wR(c, X + 2, Y + 12, 28, 3, '#8a5a3a'); wR(c, X + 4, Y + 15, 3, 3, '#6b4328'); wR(c, X + 25, Y + 15, 3, 3, '#6b4328'); wR(c, X + 8, Y + 1, 4, 5, '#fff1d6'); wR(c, X + 12, Y + 2, 1, 3, '#fff1d6'); wR(c, X + 20, Y + 1, 4, 5, '#fff1d6'); wR(c, X + 14, Y + 5, 3, 3, '#ffe58a'); wR(c, X + 5, Y + 17, 8, 5, '#a56f48'); wR(c, X + 19, Y + 17, 8, 5, '#a56f48'); } c.restore(); break; }
+    case 'chest': { c.save(); c.translate(x - 160, y - 80); { const X = 160, Y = 80; wR(c, X, Y + 15, 32, 2, 'rgba(60,40,70,.25)'); wR(c, X, Y + 6, 32, 10, '#8a5a3a'); wR(c, X, Y + 1, 32, 6, '#a56f48'); wR(c, X + 2, Y, 28, 1, '#a56f48'); wR(c, X + 5, Y, 3, 16, '#4a4a58'); wR(c, X + 24, Y, 3, 16, '#4a4a58'); wR(c, X + 13, Y + 5, 6, 6, '#e8b83a'); wR(c, X + 15, Y + 7, 2, 3, '#3a2a30'); wR(c, X, Y + 7, 32, 1, '#6b4328'); } c.restore(); break; }
+    case 'bookshelf': { c.save(); c.translate(x - 112, y - 32); const rnd = mul32(55); wR(c, 112, 16, 32, 32, T); [[18, 31], [33, 46]].forEach(([sy, by]) => { wR(c, 114, sy, 28, 13, '#3a2a30'); let x = 115; while (x < 140) { const w = 2 + Math.floor(rnd() * 3), h = 8 + Math.floor(rnd() * 4); wR(c, x, by - h, w, h, ['#c95a62', '#4f6fd0', '#6fae6f', '#e8b83a', '#b46ad2'][Math.floor(rnd() * 5)]); x += w + 1; } }); c.restore(); break; }
+    case 'fireplace': { c.save(); c.translate(x - 192, y - 32); wR(c, 190, 12, 36, 4, '#6b4a35'); wR(c, 192, 16, 32, 32, '#8f8f9c'); for (let y = 0; y < 4; y++) { wR(c, 192, 16 + y * 8, 32, 1, '#757586'); for (let x = (y % 2 ? 4 : 0); x < 32; x += 8) wR(c, 192 + x, 16 + y * 8, 1, 8, '#757586'); } wR(c, 196, 22, 24, 26, '#2a1f26'); wR(c, 200, 44, 16, 3, '#6b4328'); wR(c, 202, 42, 12, 3, '#7b5233'); c.restore(); break; }
+    case 'rug_royal': { c.save(); c.translate(x - 64, y - 116); wR(c, 64, 116, 112, 28, '#2f4f8f'); wR(c, 64, 116, 112, 2, '#e8b83a'); wR(c, 64, 142, 112, 2, '#e8b83a'); wR(c, 64, 116, 2, 28, '#e8b83a'); wR(c, 174, 116, 2, 28, '#e8b83a'); for (let x = 78; x < 164; x += 14) { wR(c, x, 128, 6, 4, '#e8b83a'); wR(c, x + 2, 126, 2, 8, '#e8b83a'); } c.restore(); break; }
+    case 'board': { wR(c, x + 4, y + 8, 3, 8, K3); wR(c, x + 41, y + 8, 3, 8, K3); wR(c, x, y - 12, 48, 20, T); wR(c, x + 2, y - 10, 44, 16, '#c99a6a'); [[6, -8, '#fff'], [18, -6, '#ffe58a'], [30, -8, '#fff'], [38, -5, '#ffc4d6']].forEach(([a, b, col]) => { wR(c, x + a, y + b, 8, 10, col); wR(c, x + a + 3, y + b, 2, 2, '#c0393f'); wR(c, x + a + 1, y + b + 4, 6, 1, '#b8a890'); wR(c, x + a + 1, y + b + 7, 5, 1, '#b8a890'); }); break; }
     case 'w_banner': wR(c, x, y, 12, 1, '#c9c9d6'); wR(c, x + 1, y + 1, 10, 15, '#4f6fd0'); wR(c, x + 1, y + 1, 5, 7, '#e8b83a'); wR(c, x + 6, y + 8, 5, 8, '#e8b83a'); wR(c, x + 4, y + 6, 3, 2, '#fff'); wR(c, x + 1, y + 16, 3, 2, '#4f6fd0'); wR(c, x + 8, y + 16, 3, 2, '#4f6fd0'); break;
     case 'w_window': { const sk = { day: '#bfe3ff', dawn: '#ffd0c0', dusk: '#f0a58a', night: '#2a3070' }[I.wt || 'day']; wR(c, x, y, 12, 18, K3); wR(c, x + 2, y + 2, 8, 14, sk); wR(c, x + 5, y + 2, 2, 14, K3); wR(c, x + 2, y + 8, 8, 2, K3); wR(c, x, y, 3, 18, '#a53f4f'); wR(c, x + 9, y, 3, 18, '#a53f4f'); if (I.wt === 'night') { wR(c, x + 3, y + 4, 1, 1, '#fff'); wR(c, x + 8, y + 12, 1, 1, '#fff'); } break; }
     case 'w_land': wR(c, x, y + 2, 12, 14, '#c99a3a'); wR(c, x + 1, y + 3, 10, 12, '#9fd8f5'); wR(c, x + 1, y + 9, 10, 6, '#6fae6f'); wR(c, x + 4, y + 6, 4, 3, '#8a8a9c'); wR(c, x + 8, y + 4, 2, 2, '#ffe58a'); break;
@@ -3109,14 +3136,28 @@ function furnArt(c, id, x, y, t) {
   }
 }
 const _fi = {};
-function furnIcon(id) { if (_fi[id]) return _fi[id]; const d = FURN[id], cv = document.createElement('canvas'); cv.width = d.wall ? 16 : d.w * 16 + 4; cv.height = d.wall ? 22 : d.h * 16 + 18; const c = cv.getContext('2d'); furnArt(c, id, d.wall ? 2 : 2, d.wall ? 2 : 16, .3); return (_fi[id] = cv.toDataURL()); }
+function furnIcon(id) { if (_fi[id]) return _fi[id]; const d = FURN[id], cv = document.createElement('canvas'); cv.width = d.wall ? 16 : d.w * 16 + 4; cv.height = d.wall ? 22 : d.h * 16 + 24; const c = cv.getContext('2d'); furnArt(c, id, d.wall ? 2 : 2, d.wall ? 2 : 22, .3); return (_fi[id] = cv.toDataURL()); }
 const hItemCover = (p, tx, ty) => { const d = FURN[p.i]; return d && tx >= p.x && tx < p.x + d.w && ty >= p.y && ty < p.y + d.h; };
+const hItemHit = (p, tx, ty) => { const d = FURN[p.i]; return d && tx >= p.x && tx < p.x + d.w && ty >= p.y - (d.up | 0) && ty < p.y + d.h; };
+const hAdj = (p, x, y) => { const d = FURN[p.i], dx = x < p.x ? p.x - x : x >= p.x + d.w ? x - (p.x + d.w - 1) : 0, dy = y < p.y ? p.y - y : y >= p.y + d.h ? y - (p.y + d.h - 1) : 0; return dx + dy === 1; };
+const HACT = { bed: () => { W.zzz = performance.now(); gToast('おやすみ', 'Sweet dreams'); }, table: () => gToast('いただきます', 'Time to eat'), chest: () => { ui.wsheet = 'chest'; render(); }, bookshelf: () => { ui.wsheet = 'books'; render(); }, board: () => { ui.wsheet = 'board'; render(); }, fireplace: () => gToast('あたたかい', 'Warm and cozy') };
+const HDEF = { bed: [1, 2], table: [3, 5], chest: [10, 5], bookshelf: [7, 2], fireplace: [12, 2], board: [4, 2], rug_royal: [4, 7] };
+function hEnsureFx() {
+  const hm = farm().hm;
+  Object.keys(FURN).filter(id => FURN[id].fx).forEach(id => {
+    if ((hm.own[id] | 0) < 1) hm.own[id] = 1;
+    if (hPlacedCount(id) >= hm.own[id] || (I.hedit && I.hedit.sel === id)) return;
+    const d = FURN[id], def = HDEF[id];
+    if (def && !hPlace(id, def[0], def[1])) return;
+    for (let y = 2; y <= IHOUSE.length - 3; y++) for (let x = 1; x <= 14 - d.w; x++) if (!hPlace(id, x, y)) return;
+  });
+}
 function hBlkSet(pl) { const s = new Set(); pl.forEach(p => { const d = FURN[p.i]; if (!d || d.rug) return; for (let a = 0; a < d.w; a++) for (let b = 0; b < d.h; b++) s.add((p.x + a) + ',' + (p.y + b)); }); return s; }
 function hBlk(x, y) { const hm = farm().hm, k = hm.v + ':' + hm.pl.length; if (!I.hbs || I.hbp !== hm.pl || I.hbk !== k) { I.hbs = hBlkSet(hm.pl); I.hbp = hm.pl; I.hbk = k; } return I.hbs.has(x + ',' + y); }
 function hReachOK(pl) {
   const bl = hBlkSet(pl), seen = new Set(['7,' + (IHOUSE.length - 2)]), q = [[7, IHOUSE.length - 2]];
   while (q.length) { const [x, y] = q.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (seen.has(k) || nx < 0 || ny < 0 || nx >= 15 || ny >= IHOUSE.length) continue; if (!'.pD*'.includes(IHOUSE[ny][nx]) || bl.has(k)) continue; seen.add(k); q.push([nx, ny]); } }
-  return [[5, 2], [7, 3], [8, 3], [12, 3], [1, 4], [2, 4], [3, 6], [4, 6], [10, 6], [11, 6]].every(([x, y]) => seen.has(x + ',' + y));
+  return pl.filter(q => FURN[q.i].act).every(q => { const d = FURN[q.i]; for (let a = 0; a < d.w; a++) if (seen.has((q.x + a) + ',' + (q.y - 1)) || seen.has((q.x + a) + ',' + (q.y + d.h))) return true; for (let b = 0; b < d.h; b++) if (seen.has((q.x - 1) + ',' + (q.y + b)) || seen.has((q.x + d.w) + ',' + (q.y + b))) return true; return false; });
 }
 function hPlace(id, x0, y) {
   if (FURN[id].wall) return 'That one hangs on a wall hook.';
@@ -3144,8 +3185,8 @@ function hWallEdit(sl) {
 function hEditTap(tx, ty) {
   const hm = farm().hm, E = I.hedit;
   if (!E.sel) {
-    let idx = -1; hm.pl.forEach((p, i) => { if (hItemCover(p, tx, ty) && (idx < 0 || FURN[hm.pl[idx].i].rug)) idx = i; });
-    if (idx >= 0) { E.sel = hm.pl[idx].i; hm.pl.splice(idx, 1); hm.v++; farmSave(); render(); }
+    let idx = -1; hm.pl.forEach((p, i) => { if (hItemHit(p, tx, ty) && (idx < 0 || FURN[hm.pl[idx].i].rug)) idx = i; });
+    if (idx >= 0) { E.sel = hm.pl[idx].i; E.from = { x: hm.pl[idx].x, y: hm.pl[idx].y }; hm.pl.splice(idx, 1); hm.v++; farmSave(); render(); }
     else gToast('かぐ', 'Pick a piece with Shop, or tap furniture to lift it');
     return;
   }
@@ -3158,7 +3199,7 @@ function hBarHTML() {
   const E = I.hedit;
   if (!E) return `<div class="hbar"><button class="btn primary" data-a="hdeco">🛋 Furniture shop</button><button class="btn" data-a="hedit">✋ Arrange</button></div>`;
   const d = E.sel && FURN[E.sel];
-  return `<div class="hbar edit"><span>${d ? `Holding <b>${esc(d.n)}</b>. ${d.wall ? 'Tap an outlined hook on the wall to hang it.' : 'Tap an empty floor tile to put it down.'}` : 'Tap a piece of furniture to pick it up.'}</span>${d ? '<button class="btn" data-a="hstore">Put away</button>' : ''}<button class="btn" data-a="hdeco">Shop</button><button class="btn primary" data-a="hdone">Done</button></div>`;
+  return `<div class="hbar edit"><span>${d ? `Holding <b>${esc(d.n)}</b>. ${d.wall ? 'Tap an outlined hook on the wall to hang it.' : 'Tap an empty floor tile to put it down.'}` : 'Tap a piece of furniture to pick it up.'}</span>${d && !d.fx ? '<button class="btn" data-a="hstore">Put away</button>' : ''}<button class="btn" data-a="hdeco">Shop</button><button class="btn primary" data-a="hdone">Done</button></div>`;
 }
 function furnPane() {
   const F = farm(), hm = F.hm, c = coinsNow(), placed = id => hPlacedCount(id);
@@ -3167,7 +3208,7 @@ function furnPane() {
   const mine = ownIds.length ? `<span class="label">Your furniture</span>` + ownIds.map(id => { const un = hm.own[id] - placed(id); return row(id, un > 0 ? `<button class="btn primary" data-a="hsel" data-id="${id}">Place</button>` : '', `Owned ${hm.own[id]} · in the room ${placed(id)}`); }).join('') : '';
   const shopRow = id => row(id, `<button class="btn" data-a="hbuy" data-id="${id}" ${c < FURN[id].p ? 'disabled' : ''}>${coinSvg} ${FURN[id].p}</button>`, FURN[id].wall ? 'Wall decoration' : FURN[id].rug ? 'Rug · you can walk on it' : 'Furniture');
   const byP = f => Object.keys(FURN).filter(f).sort((a, b) => FURN[a].p - FURN[b].p).map(shopRow).join('');
-  const shop = `<span class="label">Furniture shop</span>` + byP(id => !FURN[id].wall) + `<span class="label">Wall decorations</span>` + byP(id => FURN[id].wall);
+  const shop = `<span class="label">Furniture shop</span>` + byP(id => !FURN[id].wall && !FURN[id].fx) + `<span class="label">Wall decorations</span>` + byP(id => FURN[id].wall && !FURN[id].fx);
   const st = (k, list, label, cost) => `<span class="label">${label}</span>` + list.map((s, i) => { const on = hm[k] === i, own = i === 0 || hm.sty[k + i]; return `<div class="frow"><span class="swatch" style="background:${s.sw}"></span><span><b>${s.n}</b></span>${on ? '<small>In use</small>' : `<button class="btn" data-a="hsty" data-k="${k}" data-v="${i}" ${!own && c < cost ? 'disabled' : ''}>${own ? 'Use' : coinSvg + ' ' + cost}</button>`}</div>`; }).join('');
   const ex = hm.ex | 0, EXC = [120, 250, 400];
   const size = `<div class="panel"><span class="label">Room size</span><div class="frow"><span class="swatch" style="background:#d9c3a0"></span><span><b>${ex ? 'Extension ' + ex + ' of 3' : 'Cozy room'}</b><br><small>${ex < 3 ? 'Add a wing: 2 more rows of floor and a new wall segment on each side' : 'Fully expanded'}</small></span>${ex < 3 ? `<button class="btn" data-a="hex" ${c < EXC[ex] ? 'disabled' : ''}>${coinSvg} ${EXC[ex]}</button>` : '<small>Max</small>'}</div></div>`;
@@ -3176,19 +3217,13 @@ function furnPane() {
 
 const hEnter = () => { };
 function enterHouse() {
-  hApplyEx(); wSetScene('house'); W.px = 7 * WT; W.py = (IHOUSE.length - 2) * WT; W.dir = 'up'; W.dx = 6 * WT; W.dy = (IHOUSE.length - 2) * WT; W.dface = 1; I.hst = null; I.hedit = null; ui.wsheet = null; W.moving = false; render();
+  hApplyEx(); wSetScene('house'); I.hedit = null; W.px = 7 * WT; W.py = (IHOUSE.length - 2) * WT; W.dir = 'up'; W.dx = 6 * WT; W.dy = (IHOUSE.length - 2) * WT; W.dface = 1; I.hst = null; I.hedit = null; ui.wsheet = null; W.moving = false; hEnsureFx(); render();
 }
 function hTap(tx, ty) {
   const go = (goal, after, mark) => wGo(goal, after, mark);
-  if (I.hedit) { const sl = hSlotAt(W.tapX, W.tapY); if (sl) hWallEdit(sl); else hEditTap(tx, ty); return; }
+  if (I.hedit) { const E = I.hedit, sl = hSlotAt(W.tapX, W.tapY), held = E.sel && FURN[E.sel], onItem = farm().hm.pl.some(q => !FURN[q.i].rug && hItemHit(q, tx, ty)); if (sl && (held ? held.wall : !onItem)) hWallEdit(sl); else hEditTap(tx, ty); return; }
+  { const q = farm().hm.pl.find(q => !FURN[q.i].rug && hItemHit(q, tx, ty)); if (q) { const d = FURN[q.i]; go((x, y) => wWalk(x, y) && hAdj(q, x, y), () => { if (HACT[q.i]) HACT[q.i](); else gToast(d.jp, HFLAV[q.i] || d.n); }, [q.x, q.y]); return; } }
   { const sl = hSlotAt(W.tapX, W.tapY), id = sl && farm().hm.wall[sl.id]; if (id && FURN[id]) { gToast(FURN[id].jp, HFLAV[id] || FURN[id].n); return; } }
-  { const q = farm().hm.pl.find(q => !FURN[q.i].rug && hItemCover(q, tx, ty)); if (q) { const d = FURN[q.i]; go((x, y) => wWalk(x, y) && Math.abs(x - tx) + Math.abs(y - ty) === 1, () => gToast(d.jp, HFLAV[q.i] || d.n), [tx, ty]); return; } }
-  if (ty <= 2 && tx >= 4 && tx <= 6) { go((x, y) => x === 5 && y === 2, () => { ui.wsheet = 'board'; render(); }, [5, 2]); return; }
-  if (ty <= 2 && tx >= 7 && tx <= 8) { const gx = tx; go((x, y) => x === gx && y === 3, () => { ui.wsheet = 'books'; render(); }, [gx, 3]); return; }
-  if (ty === 5 && tx >= 10 && tx <= 11) { const gx = tx; go((x, y) => x === gx && y === 6, () => { ui.wsheet = 'chest'; render(); }, [gx, 6]); return; }
-  if (ty <= 2 && tx >= 12 && tx <= 13) { go((x, y) => x === 12 && y === 3, () => gToast('あたたかい', 'Warm and cozy'), [12, 3]); return; }
-  if (tx >= 1 && tx <= 2 && ty >= 2 && ty <= 3) { const gx = tx; go((x, y) => x === gx && y === 4, () => { W.zzz = performance.now(); gToast('おやすみ', 'Sweet dreams'); }, [gx, 4]); return; }
-  if (ty === 5 && tx >= 3 && tx <= 4) { const gx = tx; go((x, y) => x === gx && y === 6, () => gToast('いただきます', 'Time to eat'), [gx, 6]); return; }
   if (ty === IHOUSE.length - 1) { go((x, y) => x === 7 && y === IHOUSE.length - 1, null, [7, IHOUSE.length - 1]); return; }
   if (wWalk(tx, ty)) go((x, y) => x === tx && y === ty, null, [tx, ty]);
 }
@@ -3199,13 +3234,6 @@ function hBuild(tod) {
   wR(c, 0, 32, 16, H - 32, WL[1]); wR(c, 224, 32, 16, H - 32, WL[1]); for (let y = 32; y < H; y += 32) { wR(c, 0, y, 16, 3, T); wR(c, 224, y, 16, 3, T); } wR(c, 15, 32, 1, H - 32, WL[2]); wR(c, 224, 32, 1, H - 32, WL[2]); wR(c, 0, 32, 2, H - 32, T); wR(c, 238, 32, 2, H - 32, T);
   wR(c, 0, H - 16, 240, 16, '#8a5a3a'); for (let x = 0; x < 240; x += 32) wR(c, x, H - 16, 3, 16, T); wR(c, 0, H - 16, 240, 2, '#3a2a30');
   const sky = { day: '#bfe3ff', dawn: '#ffd0c0', dusk: '#f0a58a', night: '#2a3070' }[tod];
-  wR(c, 62, 3, 52, 22, T); wR(c, 64, 5, 48, 18, '#c99a6a'); [[68, 7, '#fff'], [80, 9, '#ffe58a'], [92, 7, '#fff'], [102, 10, '#ffc4d6']].forEach(([x, y, col]) => { wR(c, x, y, 8, 10, col); wR(c, x + 3, y, 2, 2, '#c0393f'); wR(c, x + 1, y + 4, 6, 1, '#b8a890'); wR(c, x + 1, y + 7, 5, 1, '#b8a890'); });
-  wR(c, 112, 16, 32, 32, T); [[18, 31], [33, 46]].forEach(([sy, by]) => { wR(c, 114, sy, 28, 13, '#3a2a30'); let x = 115; while (x < 140) { const w = 2 + Math.floor(rnd() * 3), h = 8 + Math.floor(rnd() * 4); wR(c, x, by - h, w, h, ['#c95a62', '#4f6fd0', '#6fae6f', '#e8b83a', '#b46ad2'][Math.floor(rnd() * 5)]); x += w + 1; } });
-  wR(c, 190, 12, 36, 4, '#6b4a35'); wR(c, 192, 16, 32, 32, '#8f8f9c'); for (let y = 0; y < 4; y++) { wR(c, 192, 16 + y * 8, 32, 1, '#757586'); for (let x = (y % 2 ? 4 : 0); x < 32; x += 8) wR(c, 192 + x, 16 + y * 8, 1, 8, '#757586'); } wR(c, 196, 22, 24, 26, '#2a1f26'); wR(c, 200, 44, 16, 3, '#6b4328'); wR(c, 202, 42, 12, 3, '#7b5233');
-  wR(c, 14, 62, 36, 3, 'rgba(60,40,70,.25)'); wR(c, 16, 30, 32, 34, '#6b4328'); wR(c, 16, 30, 32, 4, '#8a5a3a'); wR(c, 18, 34, 28, 28, '#f5efe0'); wR(c, 20, 36, 24, 8, '#fff'); wR(c, 20, 42, 24, 2, '#e6d9c2'); wR(c, 18, 46, 28, 16, '#4f6fd0'); wR(c, 18, 46, 28, 2, '#e8b83a'); for (let x = 22; x < 44; x += 8) wR(c, x, 52, 4, 4, '#e8b83a'); wR(c, 16, 62, 32, 3, T);
-  wR(c, 64, 116, 112, 28, '#2f4f8f'); wR(c, 64, 116, 112, 2, '#e8b83a'); wR(c, 64, 142, 112, 2, '#e8b83a'); wR(c, 64, 116, 2, 28, '#e8b83a'); wR(c, 174, 116, 2, 28, '#e8b83a'); for (let x = 78; x < 164; x += 14) { wR(c, x, 128, 6, 4, '#e8b83a'); wR(c, x + 2, 126, 2, 8, '#e8b83a'); }
-  { const X = 48, Y = 80; wR(c, X + 3, Y + 15, 28, 2, 'rgba(60,40,70,.25)'); wR(c, X + 2, Y + 3, 28, 12, '#c99a6a'); wR(c, X + 2, Y + 3, 28, 2, '#e0b682'); wR(c, X + 2, Y + 12, 28, 3, '#8a5a3a'); wR(c, X + 4, Y + 15, 3, 3, '#6b4328'); wR(c, X + 25, Y + 15, 3, 3, '#6b4328'); wR(c, X + 8, Y + 1, 4, 5, '#fff1d6'); wR(c, X + 12, Y + 2, 1, 3, '#fff1d6'); wR(c, X + 20, Y + 1, 4, 5, '#fff1d6'); wR(c, X + 14, Y + 5, 3, 3, '#ffe58a'); wR(c, X + 5, Y + 17, 8, 5, '#a56f48'); wR(c, X + 19, Y + 17, 8, 5, '#a56f48'); }
-  { const X = 160, Y = 80; wR(c, X, Y + 15, 32, 2, 'rgba(60,40,70,.25)'); wR(c, X, Y + 6, 32, 10, '#8a5a3a'); wR(c, X, Y + 1, 32, 6, '#a56f48'); wR(c, X + 2, Y, 28, 1, '#a56f48'); wR(c, X + 5, Y, 3, 16, '#4a4a58'); wR(c, X + 24, Y, 3, 16, '#4a4a58'); wR(c, X + 13, Y + 5, 6, 6, '#e8b83a'); wR(c, X + 15, Y + 7, 2, 3, '#3a2a30'); wR(c, X, Y + 7, 32, 1, '#6b4328'); }
   wR(c, 108, H - 28, 24, 12, '#7a4a35'); wR(c, 109, H - 27, 22, 10, '#8a5a3a'); wR(c, 111, H - 18, 18, 18, '#3a2a30'); wR(c, 113, H - 16, 14, 16, tod === 'night' ? '#3a4a8a' : '#fff2b0'); wR(c, 119, H - 16, 2, 16, '#3a2a30'); wR(c, 111, H - 20, 18, 3, T);
   return cv;
 }
@@ -3214,13 +3242,13 @@ function hDraw(t) {
   const sk = tod + farm().hm.fl + farm().hm.wl; if (!I.hst || I.htod !== sk) { I.hst = hBuild(tod); I.htod = sk; }
   c.drawImage(I.hst, 0, 0);
   const hm = F.hm; I.wt = tod; HSLOTS.forEach(sl => { const id = hm.wall[sl.id]; if (id && FURN[id]) furnArt(c, id, Math.round(sl.cx - 6), Math.round(sl.cy - 9), t); }); hm.pl.forEach(q => { if (FURN[q.i] && FURN[q.i].rug) furnArt(c, q.i, q.x * WT, q.y * WT, t); });
-  c.fillStyle = 'rgba(255,170,80,.08)'; c.fillRect(140, 32, 100, 90);
-  wFire(c, 208, 44, 1, t);
-  if (F.orders.some(o => (F.inv[o.i] || 0) >= o.q)) { const b = Math.sin(t * 6) * 1.5; wR(c, 100, 8 + b, 10, 9, '#fff'); wR(c, 99, 9 + b, 12, 7, '#fff'); wR(c, 104, 9 + b, 2, 5, '#ff7a9a'); wR(c, 104, 15 + b, 2, 2, '#ff7a9a'); }
-  if (Math.sin(t * 2.4) > .92) { wR(c, 176, 84, 1, 3, '#fffbd0'); wR(c, 175, 85, 3, 1, '#fffbd0'); }
-  if (W.zzz && performance.now() - W.zzz < 3200) for (let k = 0; k < 3; k++) { const q = ((performance.now() - W.zzz) / 1000 * .7 + k / 3) % 1, x = 34 + k * 6, y = 30 - q * 20, sz = 3 + k; c.globalAlpha = 1 - q; wR(c, x, y, sz, 1, '#fff'); wR(c, x + Math.floor(sz / 2), y + 1, 1, sz - 2, '#fff'); wR(c, x, y + sz - 1, sz, 1, '#fff'); c.globalAlpha = 1; }
+  hm.pl.forEach(q => { if (q.i === 'fireplace') { c.fillStyle = 'rgba(255,170,80,.08)'; c.fillRect(q.x * WT - 52, q.y * WT, 100, 90); } });
+  { const bq = hm.pl.find(q => q.i === 'board'); if (bq && F.orders.some(o => (F.inv[o.i] || 0) >= o.q)) { const b = Math.sin(t * 6) * 1.5, bx = bq.x * WT + 38, by = bq.y * WT - 24; wR(c, bx, by + b, 10, 9, '#fff'); wR(c, bx - 1, by + 1 + b, 12, 7, '#fff'); wR(c, bx + 4, by + 1 + b, 2, 5, '#ff7a9a'); wR(c, bx + 4, by + 7 + b, 2, 2, '#ff7a9a'); } }
+  { const cq = hm.pl.find(q => q.i === 'chest'); if (cq && Math.sin(t * 2.4) > .92) { wR(c, cq.x * WT + 16, cq.y * WT + 4, 1, 3, '#fffbd0'); wR(c, cq.x * WT + 15, cq.y * WT + 5, 3, 1, '#fffbd0'); } }
+  const bedq = hm.pl.find(q => q.i === 'bed');
+  if (bedq && W.zzz && performance.now() - W.zzz < 3200) for (let k = 0; k < 3; k++) { const q = ((performance.now() - W.zzz) / 1000 * .7 + k / 3) % 1, x = bedq.x * WT + 18 + k * 6, y = bedq.y * WT - 2 - q * 20, sz = 3 + k; c.globalAlpha = 1 - q; wR(c, x, y, sz, 1, '#fff'); wR(c, x + Math.floor(sz / 2), y + 1, 1, sz - 2, '#fff'); wR(c, x, y + sz - 1, sz, 1, '#fff'); c.globalAlpha = 1; }
   const ents = [[W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]];
-  hm.pl.forEach(q => { const d = FURN[q.i]; if (d && !d.rug) ents.push([(q.y + d.h - 1) * WT, () => furnArt(c, q.i, q.x * WT, q.y * WT, t)]); });
+  hm.pl.forEach(q => { const d = FURN[q.i]; if (d && !d.rug) ents.push([(q.y + d.h - 1) * WT, () => { furnArt(c, q.i, q.x * WT, q.y * WT, t); if (q.i === 'fireplace') wFire(c, q.x * WT + 16, q.y * WT + 12, 1, t); }]); });
   ents.sort((a, b) => a[0] - b[0]).forEach(e => e[1]());
   { const glow = (cx, cy, r) => { const a = tod === 'night' || tod === 'dusk' ? .12 : .05; c.fillStyle = `rgba(255,214,120,${a})`; c.fillRect(cx - r, cy - r, r * 2, r * 2); c.fillRect(cx - r / 2, cy - r / 2, r, r); }; HSLOTS.forEach(sl => { if (hm.wall[sl.id] === 'w_lantern') glow(sl.cx, sl.cy, 15); }); hm.pl.forEach(q => { if (q.i === 'candle') glow(q.x * WT + 8, q.y * WT + 4, 14); else if (q.i === 'lamp') glow(q.x * WT + 8, q.y * WT - 5, 18); }); }
   if (I.hedit) HSLOTS.forEach(sl => { c.strokeStyle = hm.wall[sl.id] ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.8)'; c.lineWidth = 1; c.strokeRect(sl.cx - sl.w / 2 + .5, sl.cy - sl.h / 2 + .5, sl.w - 1, sl.h - 1); });
@@ -3354,6 +3382,7 @@ function wFest(c, id, t, tod, over) {
   }
 }
 function wvDraw(t) {
+  { const h = W.cv.closest('.whost'), v = (WCOLS / wRowsNow()).toFixed(3); if (h && h.dataset.wr !== v) { h.dataset.wr = v; h.style.setProperty('--wr', v); } }
   if (W.scene === 'tavern') { iDraw(t); return; }
   if (W.scene === 'house') { hDraw(t); return; }
   if (W.scene === 'barn') { bDraw(t); return; }
@@ -3762,11 +3791,11 @@ document.addEventListener('click', e => {
   if (a === 'fdep') { barnDeposit(el.dataset.id, +el.dataset.n); return; }
   if (a === 'hdeco') { ui.wsheet = 'furn'; render(); return; }
   if (a === 'hedit') { I.hedit = { sel: null }; render(); return; }
-  if (a === 'hdone') { I.hedit = null; render(); return; }
-  if (a === 'hstore') { if (I.hedit) I.hedit.sel = null; render(); return; }
+  if (a === 'hdone') { const E = I.hedit; if (E && E.sel && FURN[E.sel] && FURN[E.sel].fx) { const f = E.from; E.sel = E.sel; const id = E.sel; I.hedit = { sel: null }; if (!(f && !hPlace(id, f.x, f.y))) hEnsureFx(); } I.hedit = null; render(); return; }
+  if (a === 'hstore') { if (I.hedit && !(I.hedit.sel && FURN[I.hedit.sel].fx)) I.hedit.sel = null; render(); return; }
   if (a === 'hsel') { const id = el.dataset.id; if (FURN[id]) { I.hedit = { sel: id }; ui.wsheet = null; render(); } return; }
   if (a === 'hbuy') { const id = el.dataset.id, d = FURN[id], hm = farm().hm; if (d && fSpend(d.p)) { hm.own[id] = (hm.own[id] | 0) + 1; hm.v++; farmSave(); gToast(d.jp, 'Bought: ' + d.n.toLowerCase()); } render(); return; }
-  if (a === 'hex') { const hm = farm().hm, ex = hm.ex | 0; if (ex < 3 && fSpend([120, 250, 400][ex])) { hm.ex = ex + 1; hm.v++; farmSave(); const lowY = W.py >= 8.5 * WT, lowD = W.dy >= 8.5 * WT; hApplyEx(); W.cv.height = IHOUSE.length * WT; W.cx = W.cv.getContext('2d'); W.cx.imageSmoothingEnabled = false; if (lowY) W.py += 32; if (lowD) W.dy += 32; W.path = []; W.after = null; gToast('ひろい', 'The room grew!'); } render(); return; }
+  if (a === 'hex') { const hm = farm().hm, ex = hm.ex | 0; if (ex < 3 && fSpend([120, 250, 400][ex])) { hm.ex = ex + 1; hm.v++; farmSave(); const lowY = W.py >= 8.5 * WT, lowD = W.dy >= 8.5 * WT; hApplyEx(); W.cv.height = IHOUSE.length * WT; if (W.cv.closest('.whost')) W.cv.closest('.whost').style.setProperty('--wr', (WCOLS / IHOUSE.length).toFixed(3)); W.cx = W.cv.getContext('2d'); W.cx.imageSmoothingEnabled = false; if (lowY) W.py += 32; if (lowD) W.dy += 32; W.path = []; W.after = null; gToast('ひろい', 'The room grew!'); } render(); return; }
   if (a === 'hsty') { const k = el.dataset.k, v = +el.dataset.v, hm = farm().hm, list = k === 'fl' ? HFLOOR : HWALL, key = k + v; if (!list[v]) return; if (v > 0 && !hm.sty[key]) { if (!fSpend(k === 'fl' ? 30 : 25)) { render(); return; } hm.sty[key] = 1; } hm[k] = v; hm.v++; farmSave(); render(); return; }
   if (a === 'wbag') { ui.wsheet = 'bag'; render(); return; }
   if (a === 'chpick') { chatPick(+el.dataset.q); return; }
