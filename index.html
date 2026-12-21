@@ -623,6 +623,13 @@ button.frow[aria-disabled="true"] { opacity: .5; }
   .bgrid { display: grid; grid-template-columns: 22rem minmax(0, 1fr); gap: 24px; align-items: start; }
   .bside { position: sticky; top: 14px; }
 }
+.fpond { height: 64px; border-radius: 18px; background: linear-gradient(#9ed3f0, #6fb6e4); position: relative; overflow: hidden; }
+.fpond .fb { position: absolute; left: 50%; top: 22px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: linear-gradient(#fff 50%, #ff5a6a 50%); display: none; box-shadow: 0 0 0 6px rgba(255,255,255,.25); }
+.fpond.on .fb { display: block; animation: fbob 2s ease-in-out infinite; }
+.fpond.bite .fb { animation: fbite .25s ease-in-out infinite; }
+@keyframes fbob { 50% { transform: translateY(3px); } }
+@keyframes fbite { 50% { transform: translateY(12px); } }
+.fcard { margin: 8px 0; }
 </style>
 
 <div class="shell" id="root"><div class="msg">Loading your cards…</div></div>
@@ -1152,7 +1159,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v41${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v43${window.FBAuth ? ' · web' : ''}</p>`;
 }
 const HF = { s: '', cv: null };
 function homeFarmCard() {
@@ -1167,7 +1174,7 @@ function homeFarmCard() {
       for (let k = 0; k < 4; k++) wCrop(c, p.c, stg === 3 ? 2 : stg, X + (k % 2) * 16, Y + Math.floor(k / 2) * 16, 0, i + k, stg === 3);
     }
     url = cv.toDataURL();
-    const bits = [], pr = F.plots.filter(p => p && now - p.t >= (p.d || FARM.crops[p.c].ms)).length, ar = (F.out.egg | 0) + (F.out.milk | 0), kr = F.kits.filter(k => now - k.t >= fKitMs(k)).length, or = F.orders.filter(o => (F.inv[o.i] || 0) >= o.q).length;
+    const bits = [], pr = F.plots.filter(p => p && now - p.t >= (p.d || FARM.crops[p.c].ms)).length, ar = fOutN(F), kr = F.kits.filter(k => now - k.t >= fKitMs(k)).length, or = F.orders.filter(o => (F.inv[o.i] || 0) >= o.q).length;
     const cr2 = [0, 1, 2].filter(chatAvail).length; if (cr2) bits.push(cr2 + (cr2 === 1 ? ' villager wants' : ' villagers want') + ' to chat'); if (pr) bits.push(pr + ' ready to pick'); if (ar) bits.push(ar + ' waiting in the barn'); if (kr) bits.push('dish ready'); if (or) bits.push(or + (or === 1 ? ' order' : ' orders') + ' to fill');
     st = bits.length ? bits.join(' · ') : 'Everything is growing';
   } catch (e) { /* thumbnail is optional */ }
@@ -2252,6 +2259,8 @@ const FARM = {
 FARM.goods = {
   egg: { n: 'Egg', jp: 'たまご', ro: 'tamago', sell: 4 },
   milk: { n: 'Milk', jp: 'ミルク', ro: 'miruku', sell: 7 },
+  wool: { n: 'Wool', jp: 'ウール', ro: 'uuru', sell: 14 },
+  truffle: { n: 'Truffle', jp: 'トリュフ', ro: 'toryufu', sell: 22 },
 };
 Object.assign(FARM.recipes, {
   tamagoyaki: { n: 'Rolled omelet', jp: 'たまごやき', ro: 'tamagoyaki', need: { egg: 2 }, ms: 600e3, sell: 12 },
@@ -2261,7 +2270,10 @@ Object.assign(FARM.recipes, {
 const ANI = {
   chicken: { n: 'Chicken', jp: 'にわとり', ro: 'niwatori', feed: { rice: 1 }, out: 'egg', ms: 1800e3 },
   cow: { n: 'Cow', jp: 'うし', ro: 'ushi', feed: { carrot: 2 }, out: 'milk', ms: 3600e3 },
+  sheep: { n: 'Sheep', jp: 'ひつじ', ro: 'hitsuji', feed: { rice: 2 }, out: 'wool', ms: 7200e3 },
+  pig: { n: 'Pig', jp: 'ぶた', ro: 'buta', feed: { carrot: 3 }, out: 'truffle', ms: 10800e3 },
 };
+const fOutN = F => Object.values(F.out || {}).reduce((a, b) => a + (b | 0), 0);
 const FOUT = 40, fCap = F => 20 + 20 * F.up.b;
 const FUP = {
   p: { n: 'More plots', jp: 'はたけ', ro: 'hatake', max: 4, cost: [30, 60, 100, 160], d: l => `${4 + l} → ${5 + l} plots` },
@@ -2271,6 +2283,8 @@ const FUP = {
   n: { n: 'More chickens', jp: 'にわとり', ro: 'niwatori', max: 2, cost: [40, 90], d: l => `${1 + l} → ${2 + l} chickens` },
   m: { n: 'Adopt a cow', jp: 'うし', ro: 'ushi', max: 2, cost: [150, 300], d: l => l ? `${l} → ${l + 1} cows` : 'A cow makes milk for new dishes' },
   b: { n: 'Bigger feed bin', jp: 'えさ', ro: 'esa', max: 2, cost: [60, 140], d: l => `Holds ${20 + 20 * l} → ${40 + 20 * l} of each feed` },
+  w: { n: 'Adopt a sheep', jp: 'ひつじ', ro: 'hitsuji', max: 2, cost: [200, 350], d: l => l ? `${l} → ${l + 1} sheep` : 'A sheep grows wool from rice' },
+  g: { n: 'Adopt a pig', jp: 'ぶた', ro: 'buta', max: 1, cost: [300], d: () => 'A pig digs up truffles for carrots' },
   c: { n: 'Chef Squirrel', jp: 'りす', ro: 'risu', max: 1, cost: [150], d: () => 'Squirrel collects dishes and keeps cooking the same recipe' },
 };
 const FGOALS = [
@@ -2288,7 +2302,7 @@ function farm() {
   if (!Array.isArray(F.plots)) F.plots = [null, null, null, null];
   if (!F.inv) F.inv = {};
   if (!Array.isArray(F.kits)) { F.kits = F.kit ? [F.kit] : []; delete F.kit; }
-  F.up = Object.assign({ p: 0, s: 0, k: 0, h: 0, c: 0, n: 0, m: 0, b: 0 }, F.up || {});
+  F.up = Object.assign({ p: 0, s: 0, k: 0, h: 0, c: 0, n: 0, m: 0, b: 0, w: 0, g: 0 }, F.up || {});
   if (!F.st || typeof F.st !== 'object') F.st = {};
   if (!F.out || typeof F.out !== 'object') F.out = {};
   F.hm = Object.assign({ own: {}, pl: [], wall: {}, wd: 0, fx: 0, ex: 0, fl: 0, wl: 0, sty: {}, v: 0 }, F.hm && typeof F.hm === 'object' ? F.hm : {});
@@ -2299,10 +2313,13 @@ function farm() {
   if (!Array.isArray(F.vc)) F.vc = [{}, {}, {}];
   if (!Array.isArray(F.hp)) F.hp = [0, 0, 0];
   if (!Array.isArray(F.an)) F.an = [];
-  if (F.an.length !== 1 + F.up.n + F.up.m) { const ck = F.an.filter(a => a && a.k === 'chicken'), cw = F.an.filter(a => a && a.k === 'cow'); while (ck.length < 1 + F.up.n) ck.push({ k: 'chicken', f: 0 }); while (cw.length < F.up.m) cw.push({ k: 'cow', f: 0 }); F.an = [...ck.slice(0, 1 + F.up.n), ...cw.slice(0, F.up.m)]; }
+  { const WANT = [['chicken', 1 + F.up.n], ['cow', F.up.m], ['sheep', F.up.w | 0], ['pig', F.up.g | 0]]; if (F.an.length !== WANT.reduce((n, x) => n + x[1], 0)) F.an = WANT.flatMap(([k, n]) => { const have = F.an.filter(a => a && a.k === k); while (have.length < n) have.push({ k, f: 0 }); return have.slice(0, n); }); }
   while (F.plots.length < 4 + F.up.p) F.plots.push(null);
   if (!Array.isArray(F.orders)) F.orders = [];
   if (!F.cl) F.cl = {};
+  if (!F.fc || typeof F.fc !== 'object') F.fc = {};
+  if (!F.cv) { F.cv = 1; for (const id of Object.keys(FARM.crops)) if ((F.inv[id] | 0) > 40) F.inv[id] = 40; }
+  if (F.tv === undefined) F.tv = null; F.tn = F.tn | 0;
   if (!Array.isArray(F.fr)) F.fr = [0, 0, 0];
   while (F.orders.length > 3) F.orders.pop();
   F.orders.forEach((o, i) => { o.w = i; });
@@ -2318,7 +2335,7 @@ const fKitMs = k => k.d || FARM.recipes[k.r].ms;
 const fCan = (r, F) => Object.entries(r.need).every(([k, n]) => (F.inv[k] || 0) >= n);
 const fLeft = ms => { const t = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}:${String(s).padStart(2, '0')}`; };
 function newOrder(F, w) {
-  const ids = [...fCrops().map(x => x[0]), ...fRecipes().map(x => x[0]), ...fRecipes().filter(x => x[1].fe).map(x => x[0]), 'egg', ...(F.up.m ? ['milk'] : [])], id = ids[Math.floor(Math.random() * ids.length)];
+  const ids = [...fCrops().map(x => x[0]), ...fRecipes().map(x => x[0]), ...fRecipes().filter(x => x[1].fe).map(x => x[0]), 'egg', ...(F.up.m ? ['milk'] : []), ...(F.up.w ? ['wool'] : []), ...(F.up.g ? ['truffle'] : []), ...Object.keys(F.fc || {}).filter(k => F.fc[k] > 0)], id = ids[Math.floor(Math.random() * ids.length)];
   const dish = !!FARM.recipes[id], q = dish ? 1 + Math.floor(Math.random() * 2) : 2 + Math.floor(Math.random() * 3), it = FI(id);
   return { w: w | 0, i: id, q, r: Math.round(fSell(it) * q * 1.3 * (it.fe ? 1.4 : 1)) + 1, s: Date.now() + Math.random() };
 }
@@ -2329,10 +2346,10 @@ function farmSync() {
   F.plots.forEach((p, i) => {
     if (!p) return; const cr = FARM.crops[p.c], d = p.d || cr.ms, ready = now - p.t >= d;
     if (!ready || !F.up.h) return;
-    const c = Math.min(Math.floor((now - p.t) / d), Math.ceil(FAWAY / d));
+    const full = Math.floor((now - p.t) / d), c = Math.min(full, Math.min(Math.ceil(FAWAY / d), 10));
     add(p.c, c * cr.y); F.harv += c * cr.y; changed = true;
     let k = 0; while (k < c && fSpend(cr.seed)) k++;
-    if (k === c) F.plots[i] = { c: p.c, t: p.t + c * d, d: fDur(cr.ms, F, cr) }; else F.plots[i] = null;
+    if (k === c) F.plots[i] = { c: p.c, t: p.t + full * d, d: fDur(cr.ms, F, cr) }; else F.plots[i] = null;
   });
   F.an.forEach(a => {
     const d = ANI[a.k], dur = fDur(d.ms, F); let g = 0;
@@ -2352,6 +2369,7 @@ function farmSync() {
     return cur;
   }).filter(k => k);
   while (F.orders.length < 3) { F.orders.push(newOrder(F, F.orders.length)); changed = true; }
+  if (tvTick(F)) changed = true;
   if (changed) farmSave();
   return Object.keys(gain).length ? gain : null;
 }
@@ -2462,7 +2480,7 @@ function farmPane(tab) {
   }
   if (tab === 'shop' || tab === 'ups' || tab === 'words') {
     const ups = Object.entries(FUP).map(([k, u]) => { const l = F.up[k], maxed = l >= u.max, cost = u.cost[l];
-      return `<div class="frow"><span class="goalico">${k === 'h' ? '🐶' : k === 'c' ? '🐿' : k === 'b' ? '🌾' : k === 'n' ? '🐔' : k === 'm' ? '🐄' : k === 'p' ? '🌱' : k === 's' ? '✨' : '🍳'}</span><span><b>${u.n}</b> <small lang="ja">${u.jp}${fro(u.jp, u.ro)}</small><br><small>${maxed ? 'Maxed out' : u.d(l)}</small></span>${maxed ? '' : `<button class="btn" data-a="fup" data-k="${k}" ${c < cost ? 'disabled' : ''}>${coinSvg}${cost}</button>`}</div>`; }).join('');
+      return `<div class="frow"><span class="goalico">${k === 'h' ? '🐶' : k === 'c' ? '🐿' : k === 'b' ? '🌾' : k === 'n' ? '🐔' : k === 'm' ? '🐄' : k === 'w' ? '🐑' : k === 'g' ? '🐖' : k === 'p' ? '🌱' : k === 's' ? '✨' : '🍳'}</span><span><b>${u.n}</b> <small lang="ja">${u.jp}${fro(u.jp, u.ro)}</small><br><small>${maxed ? 'Maxed out' : u.d(l)}</small></span>${maxed ? '' : `<button class="btn" data-a="fup" data-k="${k}" ${c < cost ? 'disabled' : ''}>${coinSvg}${cost}</button>`}</div>`; }).join('');
     const known = new Set(S.own.filter(o => !o.x).map(o => o.w)), all = [...Object.values(FARM.crops), ...Object.values(FARM.recipes), ...Object.values(FARM.goods)], newW = all.filter(i => !known.has(i.jp)).length;
     const upP = `<div class="panel"><span class="label">Upgrades</span>${ups}</div>`;
     const wdP = `<div class="panel"><span class="label">Farm words</span><p class="note">Every crop and dish is a Japanese word. Add them to <b>My cards</b> to study them.</p><button class="btn" data-a="fwords" ${newW ? '' : 'disabled'}>${newW ? 'Add ' + newW + ' words to My cards' : 'All farm words added'}</button></div>`;
@@ -2482,7 +2500,7 @@ function aniCollect(i) {
 function bagPane() {
   const F = farm(), have = id => F.inv[id] | 0, rec = new Set(fRecipes().map(x => x[0]));
   const sec = (label, items) => items.length ? `<span class="label">${label}</span><div class="bag">${items.map(([id, it]) => `<div class="bagi${have(id) > 0 ? '' : ' zero'}">${fWant(it) ? '<span class="wstar">★</span>' : ''}${fArt(id)}<b>${have(id)}</b><small>${esc(it.n)}</small><small lang="ja">${it.jp}${fro(it.jp, it.ro)}</small></div>`).join('')}</div>` : '';
-  const crops = Object.entries(FARM.crops).filter(([id, it]) => have(id) > 0 || fAvail(it)), goods = Object.entries(FARM.goods).filter(([id]) => have(id) > 0 || id === 'egg' || F.up.m), dishes = Object.entries(FARM.recipes).filter(([id]) => have(id) > 0 || rec.has(id));
+  const crops = Object.entries(FARM.crops).filter(([id, it]) => have(id) > 0 || fAvail(it)), goods = Object.entries(FARM.goods).filter(([id]) => have(id) > 0 || id === 'egg' || (id === 'milk' && F.up.m) || (id === 'wool' && F.up.w) || (id === 'truffle' && F.up.g)), dishes = Object.entries(FARM.recipes).filter(([id]) => have(id) > 0 || rec.has(id));
   return `<div class="panel">${sec('Crops', crops)}${sec('Barn goods', goods)}${sec('Dishes', dishes)}<p class="note">Faded means you have none yet.</p></div>`;
 }
 function barnPane() {
@@ -2493,7 +2511,7 @@ function barnPane() {
     const btn = ready ? `<button class="btn primary" data-a="acollect" data-i="${i}">Collect</button>` : a.f ? '' : `<button class="btn" data-a="afeed" data-i="${i}" ${fCan({ need: d.feed }, F) ? '' : 'disabled'}>Feed</button>`;
     return `<div class="frow">${fArt(a.k)}<span>${fName(d)}<br><small>${st}</small></span>${btn}</div>`;
   }).join('');
-  return `<div class="panel"><span class="label">Barn animals · ${F.an.length}</span>${rows}<p class="note">Chickens eat rice and lay eggs. Cows eat carrots and give milk. Get more animals in the farmhouse upgrades.</p></div>`;
+  return `<div class="panel"><span class="label">Barn animals · ${F.an.length}</span>${rows}<p class="note">Chickens eat rice and lay eggs. Cows eat carrots and give milk. Sheep eat 2 rice for wool. Pigs eat 3 carrots and dig up truffles. Get more animals in the farmhouse upgrades.</p></div>`;
 }
 function farmView() { return gardenView(); }
 function farmPlot(i) {
@@ -2798,6 +2816,8 @@ const wWide = () => window.matchMedia('(min-width: 1000px)').matches;
 function wTap(tx, ty) {
   if (tx < 0 || ty < 0 || tx >= WCOLS || ty >= wRowsNow()) return;
   if (W.scene !== 'out') { if (W.scene === 'tavern') iTap(tx, ty); else if (W.scene === 'house') hTap(tx, ty); else bTap(tx, ty); return; }
+  if (wCh(tx, ty) === 'W') { wGo((x, y) => wWalk(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => wCh(x + a, y + b) === 'W'), () => { ui.fish = { st: 'idle' }; ui.ftab = 'fish'; ui.wsheet = 'fish'; render(); }, [tx, ty]); return; }
+  { const F = farm(); if (tvNow(F) && tx === TVX && ty === TVY) { wGo((x, y) => wWalk(x, y) && Math.abs(x - TVX) + Math.abs(y - TVY) === 1, () => { ui.wsheet = 'merch'; render(); }, [TVX, TVY]); return; } }
   const vi = wVilAt(tx, ty);
   if (vi >= 0) { const vx = Math.round(W.vil[vi].x / WT), vy = Math.round(W.vil[vi].y / WT); wGo((x, y) => wWalk(x, y) && Math.abs(x - vx) + Math.abs(y - vy) === 1, () => wTalk(vi), [vx, vy]); return; }
   const pi = wPlotAt(tx, ty);
@@ -2880,9 +2900,117 @@ function wAnimal(c, kind, x, y, face, mov, step) {
   wR(c, 1, 11 + (mov && step ? 1 : 0), 12, 2, 'rgba(60,40,70,.25)');
   if (kind === 'hamster') { wR(c, 2, 3, 10, 8, '#e8b97a'); wR(c, 4, 7, 6, 4, '#fff1d6'); wR(c, 2, 1, 3, 3, '#e8b97a'); wR(c, 9, 1, 3, 3, '#e8b97a'); wR(c, 3, 2, 1, 1, '#ffb3b8'); wR(c, 10, 2, 1, 1, '#ffb3b8'); wR(c, 4, 5, 1, 2, '#3a2a40'); wR(c, 9, 5, 1, 2, '#3a2a40'); wR(c, 6, 7, 2, 1, '#ff9fb8'); wR(c, 3, 11, 2, 1, '#d9a064'); wR(c, 9, 11, 2, 1, '#d9a064'); wR(c, 2, 6, 2, 2, '#ffc4c4'); wR(c, 10, 6, 2, 2, '#ffc4c4'); }
   else if (kind === 'squirrel') { wR(c, 10, 1, 4, 9, '#d9a06b'); wR(c, 11, 0, 3, 3, '#f0c48a'); wR(c, 3, 3, 8, 8, '#c98b5a'); wR(c, 5, 7, 4, 4, '#fff1d6'); wR(c, 3, 1, 2, 3, '#c98b5a'); wR(c, 8, 1, 2, 3, '#c98b5a'); wR(c, 4, 5, 1, 2, '#3a2a40'); wR(c, 8, 5, 1, 2, '#3a2a40'); wR(c, 6, 7, 2, 1, '#3a2a40'); wR(c, 4, 11, 2, 1, '#a9703f'); wR(c, 8, 11, 2, 1, '#a9703f'); }
+  else if (kind === 'tanuki') { wR(c, 1, 3, 12, 8, '#b58b5e'); wR(c, 4, 6, 6, 5, '#f0dcb4'); wR(c, 2, 1, 3, 3, '#8a6a45'); wR(c, 9, 1, 3, 3, '#8a6a45'); wR(c, 3, 4, 3, 2, '#3a2a40'); wR(c, 8, 4, 3, 2, '#3a2a40'); wR(c, 4, 4, 1, 1, '#fff'); wR(c, 9, 4, 1, 1, '#fff'); wR(c, 6, 7, 2, 1, '#3a2a40'); wR(c, 3, 11, 2, 1, '#8a6a45'); wR(c, 9, 11, 2, 1, '#8a6a45'); wR(c, 11, 6, 3, 5, '#6fbf7a'); wR(c, 12, 7, 1, 3, '#a8e6cf'); }
+  else if (kind === 'fox') { wR(c, 2, 3, 9, 8, '#ffab5e'); wR(c, 4, 7, 5, 4, '#fff1d6'); wR(c, 2, 0, 3, 4, '#ff9a4d'); wR(c, 8, 0, 3, 4, '#ff9a4d'); wR(c, 3, 5, 1, 2, '#3a2a40'); wR(c, 9, 5, 1, 2, '#3a2a40'); wR(c, 6, 7, 2, 1, '#3a2a40'); wR(c, 10, 6, 4, 4, '#ff9a4d'); wR(c, 13, 6, 1, 4, '#fff1d6'); wR(c, 3, 11, 2, 1, '#d9803f'); wR(c, 8, 11, 2, 1, '#d9803f'); }
   else { wR(c, 2, 3, 10, 7, '#6fbf7a'); wR(c, 3, 2, 8, 2, '#6fbf7a'); wR(c, 4, 4, 1, 5, '#4f9a5c'); wR(c, 7, 3, 1, 6, '#4f9a5c'); wR(c, 10, 4, 1, 5, '#4f9a5c'); wR(c, 2, 8, 10, 1, '#4f9a5c'); wR(c, 11, 5, 3, 4, '#b8e0a0'); wR(c, 13, 6, 1, 1, '#3a2a40'); wR(c, 3, 10, 2, 2, '#b8e0a0'); wR(c, 9, 10, 2, 2, '#b8e0a0'); wR(c, 1, 8, 2, 1, '#b8e0a0'); }
   c.restore();
 }
+Object.assign(GA, {
+  sheep: () => `<g fill="#fffaf0" ${ln}><circle cx="16" cy="26" r="8"/><circle cx="24" cy="22" r="9"/><circle cx="30" cy="27" r="8"/><circle cx="22" cy="31" r="8"/></g><path d="M10 38V44M32 38V44" stroke="#4a3a4a" stroke-width="3" stroke-linecap="round"/><ellipse cx="38" cy="22" rx="6" ry="7" fill="#4a3a4a"/><circle cx="40" cy="20" r="1.2" fill="#fff"/><ellipse cx="33" cy="16" rx="2" ry="3" fill="#4a3a4a"/>`,
+  pig: () => `<rect x="5" y="18" width="30" height="19" rx="8" fill="#ffb3c6" ${ln}/><rect x="30" y="14" width="14" height="17" rx="6" fill="#ffb3c6" ${ln}/><rect x="37" y="21" width="9" height="7" rx="3" fill="#ff8fab"/><circle cx="40" cy="24" r="1" fill="#c0507a"/><circle cx="43" cy="24" r="1" fill="#c0507a"/><circle cx="36" cy="19" r="1.6" fill="#3a2a40"/><path d="M31 15L29 10L35 13z" fill="#ff8fab"/><path d="M5 24C1 22 2 17 5 18" fill="none" stroke="#ff8fab" stroke-width="2" stroke-linecap="round"/><path d="M12 37V44M28 37V44" stroke="#ff8fab" stroke-width="3.5" stroke-linecap="round"/>`,
+  wool: () => `<circle cx="24" cy="26" r="15" fill="#e8d4ff" ${ln}/><path d="M12 22C20 28 30 28 37 20M10 30C20 36 32 36 38 28M16 14C22 20 30 20 34 14" fill="none" stroke="#c9a8f0" stroke-width="2" stroke-linecap="round"/><path d="M36 36C42 38 44 42 42 44" fill="none" stroke="#e8d4ff" stroke-width="3" stroke-linecap="round"/>`,
+  truffle: () => `<path d="M10 30C8 20 16 12 25 13C35 13 41 21 38 31C35 41 14 42 10 30z" fill="#6b4a3a" ${ln}/><circle cx="18" cy="22" r="2" fill="#8a6652"/><circle cx="28" cy="19" r="2" fill="#8a6652"/><circle cx="30" cy="30" r="2.2" fill="#8a6652"/><circle cx="20" cy="33" r="1.8" fill="#8a6652"/>`,
+  tanuki: () => `<ellipse cx="24" cy="29" rx="14" ry="13" fill="#b58b5e" ${ln}/><ellipse cx="24" cy="33" rx="9" ry="8" fill="#f0dcb4"/><circle cx="12" cy="14" r="5" fill="#8a6a45" ${ln}/><circle cx="36" cy="14" r="5" fill="#8a6a45" ${ln}/><ellipse cx="24" cy="20" rx="13" ry="11" fill="#c9a070" ${ln}/><ellipse cx="17" cy="19" rx="4" ry="3.2" fill="#3a2a40"/><ellipse cx="31" cy="19" rx="4" ry="3.2" fill="#3a2a40"/><circle cx="17" cy="18.5" r="1.1" fill="#fff"/><circle cx="31" cy="18.5" r="1.1" fill="#fff"/><ellipse cx="24" cy="24" rx="3" ry="2" fill="#3a2a40"/><path d="M20 27Q24 30 28 27" fill="none" stroke="#3a2a40" stroke-width="1.5" stroke-linecap="round"/>`,
+  fox: () => `<path d="M8 6L18 14L12 22z" fill="#ff9a4d" ${ln}/><path d="M40 6L30 14L36 22z" fill="#ff9a4d" ${ln}/><path d="M8 20C8 14 14 12 24 12C34 12 40 14 40 20C40 32 32 42 24 42C16 42 8 32 8 20z" fill="#ffab5e" ${ln}/><path d="M24 42C16 42 12 34 14 28C18 32 22 30 24 26C26 30 30 32 34 28C36 34 32 42 24 42z" fill="#fff1d6"/><circle cx="17" cy="22" r="1.8" fill="#3a2a40"/><circle cx="31" cy="22" r="1.8" fill="#3a2a40"/><ellipse cx="24" cy="31" rx="2.4" ry="1.8" fill="#3a2a40"/>`,
+});
+const TVX = 11, TVY = 13, TVN = { tanuki: ['たぬき商人', 'たぬきしょうにん'], fox: ['きつね商人', 'きつねしょうにん'] };
+const TVSTOCK = { tanuki: ['maneki', 'tstat', 'w_fuji'], fox: ['bonsai', 'w_fan', 'w_sakura'] };
+const TVSAY = [['今日はいい天気ですね', 'kyō wa ii tenki desu ne', 'Nice weather today, isn\'t it?'], ['これは珍しいですよ', 'kore wa mezurashii desu yo', 'This one is rare, you know.'], ['どこから来ましたか', 'doko kara kimashita ka', 'Where did you come from?'], ['旅が好きです', 'tabi ga suki desu', 'I love traveling.'], ['お元気ですか', 'ogenki desu ka', 'How are you?'], ['また来ますね', 'mata kimasu ne', 'I will come again.'], ['いい買い物ですね', 'ii kaimono desu ne', 'A good purchase!'], ['山を越えて来ました', 'yama o koete kimashita', 'I came over the mountains.']];
+const tvNow = F => F && F.tv && Date.now() < F.tv.end ? F.tv : null;
+function tvTick(F) {
+  const now = Date.now();
+  if (F.tv && now >= F.tv.end) { F.tv = null; F.tn = now + 36e5 * (24 + Math.random() * 48); return true; }
+  if (F.tv) return false;
+  if (!F.tn) { F.tn = now + 36e5 * (6 + Math.random() * 18); return true; }
+  if (now >= F.tn) { if (Math.random() < .25) { F.tv = { k: Math.random() < .5 ? 'tanuki' : 'fox', end: now + 36e5 * (2 + Math.random() * 2), c: 0 }; F.tn = 0; } else F.tn = now + 36e5 * (8 + Math.random() * 16); return true; }
+  return false;
+}
+function tvDraw(c, F, t) { const v = F.tv, x = TVX * WT, y = TVY * WT; wAnimal(c, v.k, x, y + 2, -1, false, 0); const b = Math.sin(t * 5) * 1.5; wR(c, x + 3, y - 10 + b, 8, 8, '#ffd86b'); wR(c, x + 4, y - 11 + b, 6, 10, '#ffd86b'); wR(c, x + 6, y - 9 + b, 2, 5, '#b8862a'); wR(c, x + 5, y - 7 + b, 4, 1, '#b8862a'); }
+function merchHTML() {
+  const F = farm(), v = tvNow(F); if (!v) return '<div class="panel"><p class="note">The merchant has already gone on their way.</p></div>';
+  const c = coinsNow(), line = TVSAY[(ui.mline | 0) % TVSAY.length], hm = F.hm, end = new Date(v.end), hh = String(end.getHours()).padStart(2, '0') + ':' + String(end.getMinutes()).padStart(2, '0');
+  const rows = TVSTOCK[v.k].map(id => { const d = FURN[id]; return `<div class="frow"><img class="ficon" src="${furnIcon(id)}" alt=""><span>${fName(d)}<br><small>${d.wall ? 'Wall decoration' : 'Furniture'} · owned ${hm.own[id] | 0}</small></span><button class="btn" data-a="hbuy" data-id="${id}" ${c < d.p ? 'disabled' : ''}>${coinSvg} ${d.p}</button></div>`; }).join('');
+  return `<div class="panel"><div class="vrow"><span class="vface" aria-hidden="true"><svg viewBox="0 0 48 48">${GA[v.k]()}</svg></span><div class="vbub"><b lang="ja">${line[0]}</b><br><small>${line[1]}</small><br><small>${line[2]}</small></div></div><button class="btn" data-a="mchat">Chat</button>${v.c ? '' : '<small class="note"> First chat of the visit gives a small gift.</small>'}</div><div class="panel"><span class="label">Rare wares · here until ${hh}</span>${rows}<p class="note">Bought pieces appear under Your furniture in the farmhouse. They are only sold by visiting merchants.</p></div>`;
+}
+/* ---------- pond fishing ---------- */
+const FISH = {
+  koi: { n: 'Koi', jp: '鯉', ro: 'こい', sell: 8, w: 10, col: ['#fff6ea', '#fff', '#ff8a4d', 'patch'] },
+  kingyo: { n: 'Goldfish', jp: '金魚', ro: 'きんぎょ', sell: 5, w: 12, col: ['#ff9a4d', '#ffd09a', '#ffb067', 'bigtail'] },
+  funa: { n: 'Crucian carp', jp: '鮒', ro: 'ふな', sell: 6, w: 12, col: ['#a9aaa0', '#e6e4d6', '#8f9088'] },
+  masu: { n: 'Trout', jp: '鱒', ro: 'ます', sell: 12, w: 6, se: ['spring', 'summer', 'autumn'], col: ['#a8c4a0', '#f0f0e0', '#8fb090', 'stripe'] },
+  ayu: { n: 'Sweetfish', jp: '鮎', ro: 'あゆ', sell: 14, w: 5, se: ['summer', 'autumn'], col: ['#c8d8a0', '#fff1d6', '#e6c36a'] },
+  iwana: { n: 'Char', jp: '岩魚', ro: 'いわな', sell: 16, w: 4, se: ['spring', 'summer'], col: ['#8a8a70', '#ffd6a0', '#c98b5a', 'spots'] },
+  sake: { n: 'Salmon', jp: '鮭', ro: 'さけ', sell: 18, w: 4, se: ['autumn', 'winter'], col: ['#b8c4d0', '#ffd0d0', '#9aa8b8'] },
+  wakasagi: { n: 'Smelt', jp: '公魚', ro: 'わかさぎ', sell: 12, w: 6, se: ['winter'], col: ['#d8e4ec', '#fff', '#b8ccd8'] },
+  unagi: { n: 'Eel', jp: '鰻', ro: 'うなぎ', sell: 24, w: 3, night: 1, col: ['#3f4a40', '#c9c9a0', '#2a332c', 'eel'] },
+  tai: { n: 'Sea bream', jp: '鯛', ro: 'たい', sell: 30, w: 2, col: ['#ff8a8f', '#ffd0d0', '#e05a6a'] },
+};
+for (const [id, f] of Object.entries(FISH)) FARM.goods[id] = { n: f.n, jp: f.jp, ro: f.ro, sell: f.sell, fish: 1 };
+Object.assign(FARM.recipes, {
+  sakanasuupu: { n: 'Fish soup', jp: '魚のスープ', ro: 'さかなのスープ', need: { funa: 2, carrot: 1 }, ms: 900e3, sell: 24 },
+  shioyaki: { n: 'Salt-grilled fish', jp: '塩焼き', ro: 'しおやき', need: { ayu: 2 }, ms: 1200e3, sell: 40 },
+  sakeonigiri: { n: 'Salmon rice ball', jp: '鮭おにぎり', ro: 'さけおにぎり', need: { sake: 1, rice: 2 }, ms: 1200e3, sell: 44 },
+  sushi: { n: 'Sushi', jp: '寿司', ro: 'すし', need: { tai: 1, rice: 2 }, ms: 1500e3, sell: 66 },
+  unaju: { n: 'Eel rice box', jp: '鰻重', ro: 'うなじゅう', need: { unagi: 1, rice: 2 }, ms: 1800e3, sell: 76 },
+});
+const fishSvg = ([b, bl, fn, o]) => o === 'eel' ? `<path d="M4 30C10 18 16 38 24 28C32 18 38 36 44 22" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"/><path d="M6 32C12 22 16 40 24 30" fill="none" stroke="${bl}" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="43" cy="21" r="1.4" fill="#fff"/>` : `<path d="M9 24L${o === 'bigtail' ? '1 10L3 24L1 38' : '2 14L2 34'}z" fill="${fn}" ${ln}/><path d="M9 24C14 12 31 12 40 24C31 36 14 36 9 24z" fill="${b}" ${ln}/><path d="M13 28C19 33 29 33 36 28C29 31 19 31 13 28z" fill="${bl}"/><path d="M18 15L24 8L29 15z" fill="${fn}" ${ln}/>${o === 'patch' ? '<ellipse cx="20" cy="20" rx="4" ry="3" fill="#ff8a4d"/><ellipse cx="29" cy="25" rx="3.5" ry="2.5" fill="#3a2a40"/>' : ''}${o === 'stripe' ? '<path d="M13 24H36" stroke="#ff9fb3" stroke-width="2.5" stroke-linecap="round"/>' : ''}${o === 'spots' ? '<g fill="#fff1d6"><circle cx="19" cy="20" r="1.3"/><circle cx="25" cy="19" r="1.3"/><circle cx="30" cy="22" r="1.3"/></g>' : ''}<circle cx="35" cy="21" r="1.7" fill="#fff"/><circle cx="35.5" cy="21" r=".9" fill="#3a2a40"/>`;
+Object.keys(FISH).forEach(id => { GA[id] = () => fishSvg(FISH[id].col); });
+Object.assign(GA, {
+  sakanasuupu: () => `<path d="M6 24H42C42 36 34 43 24 43C14 43 6 36 6 24z" fill="#ffd9a8" ${ln}/><ellipse cx="24" cy="24" rx="18" ry="5" fill="#f4e4a8" ${ln}/><path d="M15 24C19 20 27 20 31 24C27 28 19 28 15 24z" fill="#a9aaa0" ${ln}/><circle cx="31" cy="25" r="2" fill="#ff9a4d"/>`,
+  shioyaki: () => `<ellipse cx="24" cy="36" rx="20" ry="7" fill="#fff" ${ln}/><path d="M9 30L4 25L5 37z" fill="#e6c36a" ${ln}/><path d="M9 31C14 20 32 20 41 31C32 41 14 41 9 31z" fill="#e6c36a" ${ln}/><path d="M16 27L19 36M22 26L25 37M28 27L31 36" stroke="#a9702f" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="30" r="1.6" fill="#3a2a40"/>`,
+  sakeonigiri: () => `<path d="M24 7C31 15 38 28 40 36C40 42 8 42 8 36C10 28 17 15 24 7z" fill="#fff" ${ln}/><path d="M14 36H34V42H14z" fill="#3f5a48"/><path d="M18 24C22 20 28 20 30 26C26 30 20 30 18 24z" fill="#ff9aa8"/>`,
+  sushi: () => `<ellipse cx="24" cy="36" rx="19" ry="6" fill="#e8d4a8" ${ln}/><rect x="10" y="26" width="28" height="11" rx="5" fill="#fff" ${ln}/><path d="M7 25C13 16 35 16 41 25C35 30 13 30 7 25z" fill="#ff8a8f" ${ln}/><path d="M16 21L20 27M24 20L27 27M32 21L34 26" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`,
+  unaju: () => `<rect x="7" y="14" width="34" height="28" rx="5" fill="#8a3a2a" ${ln}/><rect x="10" y="17" width="28" height="22" rx="3" fill="#fff1d6"/><path d="M10 26C18 20 30 32 38 26V33C30 39 18 27 10 33z" fill="#6b4328" ${ln}/><path d="M14 29L16 31M22 29L24 31M30 31L32 33" stroke="#f4b860" stroke-width="1.6" stroke-linecap="round"/>`,
+});
+const fishSeasonTxt = f => f.se ? f.se.map(x => x[0].toUpperCase() + x.slice(1)).join(', ') : f.night ? 'At night' : 'All year';
+function fishPick() {
+  const se = wSeason(), h = new Date().getHours(), night = h >= 18 || h < 6;
+  const ids = Object.keys(FISH).filter(id => { const f = FISH[id]; return (!f.se || f.se.includes(se)) && (!f.night || night); });
+  let tot = ids.reduce((a, id) => a + FISH[id].w, 0), r = Math.random() * tot;
+  for (const id of ids) { r -= FISH[id].w; if (r <= 0) return id; }
+  return ids[0];
+}
+function fishUp() { const el = document.getElementById('fishbox'); if (el) el.innerHTML = fishBody(); }
+function fishStop() { if (ui.fish && ui.fish.to) clearTimeout(ui.fish.to); ui.fish = null; }
+function fishCast() {
+  if (ui.fish && ui.fish.to) clearTimeout(ui.fish.to);
+  const f = ui.fish = { st: 'wait' };
+  f.to = setTimeout(() => {
+    if (ui.fish !== f || ui.wsheet !== 'fish') return;
+    f.st = 'bite'; f.id = fishPick(); buzz(20); fishUp();
+    f.to = setTimeout(() => { if (ui.fish !== f) return; f.st = 'miss'; fishUp(); }, 1800);
+  }, 2000 + Math.random() * 4000);
+  fishUp();
+}
+function fishReel() {
+  const f = ui.fish; if (!f) return; clearTimeout(f.to);
+  if (f.st === 'wait') { ui.fish = { st: 'idle', note: 'Too early! The fish got spooked. Try again.' }; fishUp(); return; }
+  if (f.st !== 'bite') return;
+  const F = farm(), id = f.id, first = !(F.fc[id] > 0);
+  F.inv[id] = (F.inv[id] || 0) + 1; F.fc[id] = (F.fc[id] | 0) + 1; F.harv++;
+  let gift = 0; if (first) gift += 3;
+  if (first && Object.keys(FISH).every(k => F.fc[k] > 0) && !F.fcb) { F.fcb = 1; gift += 50; f.book = 1; }
+  if (gift) { S.g.bonus = (S.g.bonus || 0) + gift; gSave(); }
+  f.st = 'got'; f.new = first; f.gift = gift; fSay('harvest'); farmSave(); try { speak(FISH[id].jp); } catch (x) { /* no audio */ }
+  render();
+}
+function fishBody() {
+  const F = farm(), f = ui.fish || { st: 'idle' }, tab = ui.ftab || 'fish';
+  const tabs = `<div class="seg" role="tablist"><button data-a="ftab" data-v="fish" aria-pressed="${tab === 'fish'}">Fishing</button><button data-a="ftab" data-v="book" aria-pressed="${tab === 'book'}">Fish book ${Object.keys(FISH).filter(k => F.fc[k] > 0).length}/${Object.keys(FISH).length}</button></div>`;
+  if (tab === 'book') {
+    const rows = Object.entries(FISH).map(([id, x]) => { const n = F.fc[id] | 0; return n ? `<div class="frow">${fArt(id)}<span>${fName(x)}<br><small>Caught ${n} · ${fishSeasonTxt(x)} · sells ${x.sell}</small></span></div>` : `<div class="frow" style="opacity:.55"><span class="goalico">?</span><span><b>???</b><br><small>${fishSeasonTxt(x)}</small></span></div>`; }).join('');
+    return `${tabs}<div class="panel">${rows}<p class="note">${F.fcb ? 'Book complete! ' : 'Catch every fish for a 50 coin bonus. '}New fish also give 3 coins.</p></div>`;
+  }
+  let msg, btn, card = '';
+  if (f.st === 'idle') { msg = f.note || 'Tap Cast to drop your line. There is no rush.'; btn = '<button class="btn primary" data-a="fcast">Cast</button>'; }
+  else if (f.st === 'wait') { msg = 'Waiting… watch the bobber.'; btn = '<button class="btn" data-a="freel">Pull in</button>'; }
+  else if (f.st === 'bite') { msg = '<b>Something bit! Tap now!</b>'; btn = '<button class="btn primary" data-a="freel">Reel in!</button>'; }
+  else if (f.st === 'miss') { msg = 'It got away… no worries.'; btn = '<button class="btn primary" data-a="fcast">Cast again</button>'; }
+  else { const x = FISH[f.id]; msg = f.new ? '<b>New fish!</b>' + (f.book ? ' Book complete, +50 coins!' : ' +3 coins') : 'Nice catch!'; btn = '<button class="btn primary" data-a="fcast">Cast again</button>'; card = `<div class="frow fcard">${fArt(f.id)}<span><b lang="ja" style="font-size:1.4rem">${x.jp}</b>${fro(x.jp, x.ro)}<br><small>${x.n} · sells ${x.sell}</small></span></div>`; }
+  const bob = f.st === 'wait' || f.st === 'bite';
+  return `${tabs}<div class="panel"><div class="fpond ${bob ? 'on' : ''} ${f.st === 'bite' ? 'bite' : ''}"><span class="fb"></span></div><p class="note" style="margin:8px 0">${msg}</p>${card}${btn}</div>`;
+}
+const fishPane = () => `<div id="fishbox">${fishBody()}</div>`;
 const WANI_R = [[1, 19], [2, 19], [3, 19], [4, 19], [1, 20], [2, 20], [3, 20], [4, 20], [5, 20], [6, 20], [7, 20], [8, 20], [9, 20], [10, 20]];
 function wAniSync(F) {
   const a = W.ani || (W.ani = []);
@@ -2900,9 +3028,11 @@ function wAniUpdate(dt) {
 function wAniEnts(c, F, t, now) {
   wAniSync(F);
   return W.ani.map((a, i) => [a.y, () => {
-    const k = F.an[i].k, w = k === 'cow' ? 16 : 12, st = a.mov && Math.floor(t * 6 + i) % 2;
+    const k = F.an[i].k, w = ({ cow: 16, pig: 16, sheep: 14 })[k] || 12, st = a.mov && Math.floor(t * 6 + i) % 2;
     c.save(); c.translate(Math.round(a.x) + (a.face < 0 ? w : 0), Math.round(a.y) + 2 - (st ? 1 : 0)); c.scale(a.face, 1);
     if (k === 'cow') { wR(c, 1, 12, 13, 2, 'rgba(60,40,70,.25)'); wR(c, 2, 4, 11, 7, '#fff'); wR(c, 4, 4, 3, 3, '#3a2a40'); wR(c, 9, 6, 3, 3, '#3a2a40'); wR(c, 11, 2, 5, 6, '#fff'); wR(c, 11, 1, 1, 2, '#e8d4a8'); wR(c, 15, 1, 1, 2, '#e8d4a8'); wR(c, 13, 6, 3, 2, '#ffb3b8'); wR(c, 13, 4, 1, 1, '#3a2a40'); wR(c, 10, 3, 1, 2, '#3a2a40'); wR(c, 3, 10, 2, 3, '#fff'); wR(c, 10, 10, 2, 3, '#fff'); wR(c, 3, 12, 2, 1, '#3a2a40'); wR(c, 10, 12, 2, 1, '#3a2a40'); wR(c, 1, 4, 1, 4, '#3a2a40'); }
+    else if (k === 'sheep') { wR(c, 1, 12, 12, 2, 'rgba(60,40,70,.25)'); wR(c, 2, 4, 9, 7, '#fffaf0'); wR(c, 3, 3, 7, 1, '#fffaf0'); wR(c, 1, 5, 1, 4, '#fffaf0'); wR(c, 4, 5, 2, 2, '#f0e6d4'); wR(c, 7, 7, 2, 2, '#f0e6d4'); wR(c, 11, 3, 3, 5, '#4a3a4a'); wR(c, 10, 3, 1, 2, '#4a3a4a'); wR(c, 12, 4, 1, 1, '#fff'); wR(c, 3, 11, 2, 2, '#4a3a4a'); wR(c, 8, 11, 2, 2, '#4a3a4a'); }
+    else if (k === 'pig') { wR(c, 1, 12, 13, 2, 'rgba(60,40,70,.25)'); wR(c, 2, 5, 9, 6, '#ffb3c6'); wR(c, 10, 4, 4, 5, '#ffb3c6'); wR(c, 13, 6, 2, 2, '#ff8fab'); wR(c, 12, 5, 1, 1, '#3a2a40'); wR(c, 10, 3, 2, 2, '#ff8fab'); wR(c, 1, 6, 1, 2, '#ff8fab'); wR(c, 3, 11, 2, 2, '#ff8fab'); wR(c, 8, 11, 2, 2, '#ff8fab'); }
     else { wR(c, 1, 11, 10, 2, 'rgba(60,40,70,.25)'); wR(c, 2, 4, 7, 5, '#fff'); wR(c, 7, 2, 3, 4, '#fff'); wR(c, 8, 1, 2, 1, '#ff5a4d'); wR(c, 10, 3, 2, 1, '#ffb03c'); wR(c, 9, 3, 1, 1, '#3a2a40'); wR(c, 9, 5, 1, 1, '#ff5a4d'); wR(c, 1, 3, 2, 3, '#e8dcc8'); wR(c, 4, 9, 1, 2, '#ffb03c'); wR(c, 6, 9, 1, 2, '#ffb03c'); }
     c.restore();
     const f = F.an[i].f; if (f && now >= f) { const b = Math.sin(t * 6 + i) * 1; wR(c, a.x + 3, a.y - 9 + b, 7, 8, '#fff'); wR(c, a.x + 2, a.y - 8 + b, 9, 6, '#fff'); wR(c, a.x + 6, a.y - 8 + b, 1, 4, '#ff7a9a'); wR(c, a.x + 6, a.y - 3 + b, 1, 1, '#ff7a9a'); }
@@ -3145,6 +3275,12 @@ const FURN = {
   w_mirror: { n: 'Mirror', jp: '鏡', ro: 'かがみ', w: 1, h: 1, p: 30, wall: 1 },
   w_potion: { n: 'Potion shelf', jp: '薬', ro: 'くすり', w: 1, h: 1, p: 50, wall: 1 },
   w_wreath: { n: 'Wreath', jp: 'リース', ro: 'rīsu', w: 1, h: 1, p: 22, wall: 1 },
+  maneki: { n: 'Lucky cat', jp: '招き猫', ro: 'まねきねこ', w: 1, h: 1, p: 90, vx: 'tanuki' },
+  tstat: { n: 'Tanuki statue', jp: '狸の置物', ro: 'たぬきのおきもの', w: 1, h: 1, p: 110, vx: 'tanuki' },
+  w_fuji: { n: 'Mt. Fuji print', jp: '富士山', ro: 'ふじさん', w: 1, h: 1, p: 80, wall: 1, vx: 'tanuki' },
+  bonsai: { n: 'Bonsai', jp: '盆栽', ro: 'ぼんさい', w: 1, h: 1, p: 100, vx: 'fox' },
+  w_fan: { n: 'Folding fan', jp: '扇子', ro: 'せんす', w: 1, h: 1, p: 75, wall: 1, vx: 'fox' },
+  w_sakura: { n: 'Cherry blossoms', jp: '桜', ro: 'さくら', w: 1, h: 1, p: 85, wall: 1, vx: 'fox' },
   w_moon: { n: 'Moon painting', jp: '月', ro: 'つき', w: 1, h: 1, p: 24, wall: 1 },
 };
 let HSLOTS = [];
@@ -3152,7 +3288,7 @@ function hMkSlots(n) { const seg = 4 + n, sd = side => [...Array(seg).keys()].ma
 function hApplyEx() { const n = Math.min(3, farm().hm.ex | 0); IHOUSE = IHOUSE0.slice(0, 9).concat(Array(n * 2).fill('W.............W'), IHOUSE0.slice(9)); HSLOTS = hMkSlots(n); I.hst = null; }
 const hSlotAt = (px, py) => HSLOTS.find(q => Math.abs(px - q.cx) <= q.w / 2 && Math.abs(py - q.cy) <= q.h / 2);
 const hPlacedCount = id => { const hm = farm().hm; return hm.pl.filter(q => q.i === id).length + Object.values(hm.wall).filter(v => v === id).length; };
-const HFLAV = { w_banner: 'A cheerful banner.', w_window: 'Nice view.', w_land: 'A peaceful landscape.', w_bauer: 'Such a good boy!', w_shield: 'Ready for adventure.', w_swords: 'For brave heroes.', w_antlers: 'A fine trophy.', w_clock: 'Tick tock.', w_map: 'Where to next?', w_tapestry: 'A mighty dragon!', w_lantern: 'A warm red glow.', w_mirror: 'Looking good!', w_potion: 'Mysterious brews.', w_wreath: 'So festive.', w_moon: 'Goodnight, moon.', chair: 'So comfy!', stool: 'A sturdy little stool.', bench: 'Room for two.', candle: 'The flame flickers.', dogbed: 'Bauer approves!', lamp: 'A warm glow.', crystal: 'It hums softly…', armor: 'Standing guard.', harp: 'A gentle tune.', tank: 'Little fish swim by.', globe: 'The whole world!', shelf: 'So many stories.', plant: 'Fresh and green.', tree: 'Growing nicely.', barrel: 'Smells of oak.' };
+const HFLAV = { maneki: 'Good fortune!', tstat: 'A cheeky grin.', bonsai: 'Calm and patient.', w_fuji: 'Fuji-san!', w_fan: 'Elegant.', w_sakura: 'Sakura season!', w_banner: 'A cheerful banner.', w_window: 'Nice view.', w_land: 'A peaceful landscape.', w_bauer: 'Such a good boy!', w_shield: 'Ready for adventure.', w_swords: 'For brave heroes.', w_antlers: 'A fine trophy.', w_clock: 'Tick tock.', w_map: 'Where to next?', w_tapestry: 'A mighty dragon!', w_lantern: 'A warm red glow.', w_mirror: 'Looking good!', w_potion: 'Mysterious brews.', w_wreath: 'So festive.', w_moon: 'Goodnight, moon.', chair: 'So comfy!', stool: 'A sturdy little stool.', bench: 'Room for two.', candle: 'The flame flickers.', dogbed: 'Bauer approves!', lamp: 'A warm glow.', crystal: 'It hums softly…', armor: 'Standing guard.', harp: 'A gentle tune.', tank: 'Little fish swim by.', globe: 'The whole world!', shelf: 'So many stories.', plant: 'Fresh and green.', tree: 'Growing nicely.', barrel: 'Smells of oak.' };
 const HFLOOR = [
   { n: 'Pine', sw: '#cfa475', c: ['#cfa475', '#d6ab7c', '#a77a4e', '#b98a5a'] },
   { n: 'Dark oak', sw: '#8a6040', c: ['#8a6040', '#946a46', '#5e4029', '#6e4c33'] },
@@ -3189,6 +3325,12 @@ function furnArt(c, id, x, y, t) {
     case 'w_mirror': wR(c, x + 1, y + 1, 10, 16, '#c99a3a'); wR(c, x + 2, y + 2, 8, 14, '#bfe3ff'); wR(c, x + 3, y + 3, 1, 5, '#fff'); wR(c, x + 4, y + 9, 1, 1, '#fff'); break;
     case 'w_potion': wR(c, x, y + 8, 12, 2, K1); wR(c, x, y + 16, 12, 2, K1); wR(c, x + 1, y + 3, 3, 5, '#6fae6f'); wR(c, x + 2, y + 2, 1, 1, K1); wR(c, x + 5, y + 2, 3, 6, '#b46ad2'); wR(c, x + 6, y + 1, 1, 1, K1); wR(c, x + 9, y + 4, 2, 4, '#e85a7a'); wR(c, x + 2, y + 11, 3, 5, '#4f9fd0'); wR(c, x + 7, y + 10, 3, 6, '#ffd86b'); break;
     case 'w_wreath': wR(c, x + 3, y + 4, 6, 2, '#3f8a4f'); wR(c, x + 3, y + 12, 6, 2, '#3f8a4f'); wR(c, x + 1, y + 6, 2, 6, '#3f8a4f'); wR(c, x + 9, y + 6, 2, 6, '#3f8a4f'); wR(c, x + 2, y + 5, 1, 1, '#5fae6f'); wR(c, x + 9, y + 5, 1, 1, '#5fae6f'); wR(c, x + 3, y + 5, 1, 1, '#c0393f'); wR(c, x + 8, y + 12, 1, 1, '#c0393f'); wR(c, x + 1, y + 9, 1, 1, '#c0393f'); wR(c, x + 4, y + 13, 4, 2, '#c0393f'); break;
+    case 'maneki': { sh(10); const w = Math.round(Math.sin(t * 5)); wR(c, x + 4, y + 6, 8, 8, '#fff'); wR(c, x + 3, y + 1, 10, 6, '#fff'); wR(c, x + 3, y, 2, 2, '#fff'); wR(c, x + 11, y, 2, 2, '#fff'); wR(c, x + 4, y + 1, 1, 1, '#ff9fb8'); wR(c, x + 5, y + 3, 1, 2, K); wR(c, x + 10, y + 3, 1, 2, K); wR(c, x + 7, y + 5, 2, 1, '#ff9fb8'); wR(c, x + 4, y + 7, 8, 1, '#e0405a'); wR(c, x + 7, y + 8, 2, 2, '#ffd86b'); wR(c, x + 6, y + 10, 4, 3, '#ffd86b'); wR(c, x + 12, y + 3 + w, 2, 4, '#fff'); wR(c, x + 13, y + 3 + w, 1, 1, '#ff9fb8'); break; }
+    case 'tstat': sh(10); wR(c, x + 4, y + 6, 8, 8, '#b58b5e'); wR(c, x + 5, y + 9, 6, 5, '#f0dcb4'); wR(c, x + 3, y + 1, 10, 6, '#a07a4e'); wR(c, x + 3, y, 2, 2, '#8a6a45'); wR(c, x + 11, y, 2, 2, '#8a6a45'); wR(c, x + 4, y + 3, 3, 2, K); wR(c, x + 9, y + 3, 3, 2, K); wR(c, x + 5, y + 3, 1, 1, '#fff'); wR(c, x + 10, y + 3, 1, 1, '#fff'); wR(c, x + 7, y + 5, 2, 1, K); wR(c, x + 4, y - 1, 8, 2, '#e6c36a'); wR(c, x + 10, y + 9, 3, 4, '#d9c8a0'); break;
+    case 'bonsai': sh(10); wR(c, x + 4, y + 11, 8, 4, '#7a5a8a'); wR(c, x + 5, y + 10, 6, 1, '#6a4a7a'); wR(c, x + 7, y + 6, 2, 5, K2); wR(c, x + 5, y + 7, 2, 1, K2); wR(c, x + 3, y + 2, 5, 4, '#5fbf6a'); wR(c, x + 8, y + 3, 5, 4, '#4fae66'); wR(c, x + 5, y, 6, 3, '#6fcf7a'); break;
+    case 'w_fuji': wR(c, x, y + 2, 12, 14, K2); wR(c, x + 1, y + 3, 10, 12, '#9ed3f0'); wR(c, x + 5, y + 7, 2, 2, '#5a6fb0'); wR(c, x + 4, y + 9, 4, 2, '#5a6fb0'); wR(c, x + 2, y + 11, 8, 4, '#5a6fb0'); wR(c, x + 5, y + 7, 2, 1, '#fff'); wR(c, x + 4, y + 8, 4, 1, '#fff'); wR(c, x + 8, y + 4, 2, 2, '#ff7a7a'); break;
+    case 'w_fan': wR(c, x + 5, y + 3, 2, 1, '#e04a6a'); wR(c, x + 3, y + 4, 6, 1, '#ff9fb8'); wR(c, x + 2, y + 5, 8, 2, '#ff9fb8'); wR(c, x + 1, y + 7, 10, 3, '#ffd0dc'); wR(c, x + 6, y + 4, 1, 6, '#e04a6a'); wR(c, x + 3, y + 5, 1, 5, '#e04a6a'); wR(c, x + 9, y + 5, 1, 5, '#e04a6a'); wR(c, x + 5, y + 10, 2, 5, K2); break;
+    case 'w_sakura': wR(c, x, y + 2, 12, 14, K2); wR(c, x + 1, y + 3, 10, 12, '#fbe9ef'); wR(c, x + 1, y + 12, 9, 1, K3); wR(c, x + 3, y + 10, 1, 2, K3); wR(c, x + 3, y + 6, 2, 2, '#ff9fb8'); wR(c, x + 7, y + 5, 2, 2, '#ff9fb8'); wR(c, x + 5, y + 9, 2, 2, '#ff9fb8'); wR(c, x + 8, y + 10, 2, 2, '#ff9fb8'); wR(c, x + 3, y + 6, 1, 1, '#fff'); wR(c, x + 7, y + 5, 1, 1, '#fff'); break;
     case 'w_moon': wR(c, x, y + 2, 12, 14, K2); wR(c, x + 1, y + 3, 10, 12, '#2a3070'); wR(c, x + 3, y + 5, 5, 5, '#ffe58a'); wR(c, x + 5, y + 5, 3, 4, '#2a3070'); wR(c, x + 9, y + 4, 1, 1, '#fff'); wR(c, x + 8, y + 11, 1, 1, '#fff'); wR(c, x + 3, y + 12, 1, 1, '#fff'); break;
     case 'rug_blue': { const g = '#e8b83a'; wR(c, x, y, 48, 32, '#2f4f8f'); wR(c, x + 2, y + 2, 44, 28, '#4f6fd0'); wR(c, x + 4, y + 4, 40, 1, g); wR(c, x + 4, y + 27, 40, 1, g); wR(c, x + 4, y + 4, 1, 24, g); wR(c, x + 43, y + 4, 1, 24, g); for (let i = 0; i < 3; i++) { const cx = x + 9 + i * 12; wR(c, cx + 2, y + 12, 2, 8, g); wR(c, cx, y + 15, 6, 2, g); } break; }
     case 'rug_green': wR(c, x, y, 32, 32, '#2f6f45'); wR(c, x + 2, y + 2, 28, 28, '#4f9f62'); wR(c, x + 6, y + 6, 20, 20, '#f5efe0'); wR(c, x + 8, y + 8, 16, 16, '#4f9f62'); wR(c, x + 13, y + 13, 6, 6, '#e8b83a'); break;
@@ -3282,7 +3424,7 @@ function furnPane() {
   const ownIds = Object.keys(FURN).filter(id => (hm.own[id] | 0) > 0);
   const mine = ownIds.length ? `<span class="label">Your furniture</span>` + ownIds.map(id => { const un = hm.own[id] - placed(id); return row(id, un > 0 ? `<button class="btn primary" data-a="hsel" data-id="${id}">Place</button>` : '', `Owned ${hm.own[id]} · in the room ${placed(id)}`); }).join('') : '';
   const shopRow = id => row(id, `<button class="btn" data-a="hbuy" data-id="${id}" ${c < FURN[id].p ? 'disabled' : ''}>${coinSvg} ${FURN[id].p}</button>`, FURN[id].wall ? 'Wall decoration' : FURN[id].rug ? 'Rug · you can walk on it' : 'Furniture');
-  const byP = f => Object.keys(FURN).filter(f).sort((a, b) => FURN[a].p - FURN[b].p).map(shopRow).join('');
+  const byP = f => Object.keys(FURN).filter(id => !FURN[id].vx).filter(f).sort((a, b) => FURN[a].p - FURN[b].p).map(shopRow).join('');
   const shop = `<span class="label">Furniture shop</span>` + byP(id => !FURN[id].wall && !FURN[id].fx) + `<span class="label">Wall decorations</span>` + byP(id => FURN[id].wall && !FURN[id].fx);
   const st = (k, list, label, cost) => `<span class="label">${label}</span>` + list.map((s, i) => { const on = hm[k] === i, own = i === 0 || hm.sty[k + i]; return `<div class="frow"><span class="swatch" style="background:${s.sw}"></span><span><b>${s.n}</b></span>${on ? '<small>In use</small>' : `<button class="btn" data-a="hsty" data-k="${k}" data-v="${i}" ${!own && c < cost ? 'disabled' : ''}>${own ? 'Use' : coinSvg + ' ' + cost}</button>`}</div>`; }).join('');
   const ex = hm.ex | 0, EXC = [120, 250, 400];
@@ -3340,7 +3482,7 @@ function feedPane() {
     const perH = F.an.reduce((sum, a) => sum + (ANI[a.k].feed[id] ? ANI[a.k].feed[id] * 3600e3 / fDur(ANI[a.k].ms, F) : 0), 0), last = perH ? st / perH : 0;
     return `<div class="frow">${fArt(id)}<span>${fName(it)}<br><small>Stored ${st}/${cap} · You have ${have}${perH ? ' · lasts about ' + (last >= 1 ? Math.floor(last) + ' h' : Math.round(last * 60) + ' min') : ''}</small></span><span class="fbtns"><button class="btn" data-a="fdep" data-id="${id}" data-n="1" ${n1 < 1 ? 'disabled' : ''}>+1</button> <button class="btn" data-a="fdep" data-id="${id}" data-n="999" ${n1 < 1 ? 'disabled' : ''}>Fill</button></span></div>`;
   }).join('');
-  return `<div class="panel"><span class="label">Feed bin</span>${rows}<p class="note">The animals eat from the bin by themselves, even while you are away. Chickens eat 1 rice per egg. Cows eat 2 carrots per milk. Eggs and milk wait in the barn for you (up to ${FOUT} of each).</p></div>`;
+  return `<div class="panel"><span class="label">Feed bin</span>${rows}<p class="note">The animals eat from the bin by themselves, even while you are away. Chickens eat 1 rice per egg, cows 2 carrots per milk, sheep 2 rice per wool and pigs 3 carrots per truffle. Eggs, milk, wool and truffles wait in the barn for you (up to ${FOUT} of each).</p></div>`;
 }
 function barnDeposit(id, n) {
   const F = farm(), cap = fCap(F), amt = Math.min(n, F.inv[id] | 0, cap - (F.st[id] | 0)); if (amt < 1) return;
@@ -3348,7 +3490,7 @@ function barnDeposit(id, n) {
 }
 function barnCollect() {
   const F = farm(), msg = [];
-  for (const id of ['egg', 'milk']) { const n = F.out[id] | 0; if (n) { F.inv[id] = (F.inv[id] | 0) + n; F.out[id] = 0; msg.push('+' + n + ' ' + FI(id).jp); } }
+  for (const id of Object.keys(F.out)) { const n = F.out[id] | 0; if (n) { F.inv[id] = (F.inv[id] | 0) + n; F.out[id] = 0; msg.push('+' + n + ' ' + FI(id).jp); } }
   if (!msg.length) { gToast('まだ…', 'Nothing ready yet'); return; }
   farmSync(); farmSave(); gToast(msg.join(' '), 'Collected'); fSay('harvest'); render();
 }
@@ -3411,9 +3553,11 @@ function bDraw(t) {
   if ((F.out.milk | 0) > 0) { wR(c, 214, 8 + b, 10, 9, '#fff'); wR(c, 218, 9 + b, 2, 4, '#ff7a9a'); wR(c, 218, 14 + b, 2, 2, '#ff7a9a'); }
   const ents = [];
   I.ba.forEach((a, i) => ents.push([a.y, () => {
-    const k = F.an[i].k, w = k === 'cow' ? 16 : 12, st = a.mov && Math.floor(t * 6 + i) % 2;
+    const k = F.an[i].k, w = ({ cow: 16, pig: 16, sheep: 14 })[k] || 12, st = a.mov && Math.floor(t * 6 + i) % 2;
     c.save(); c.translate(Math.round(a.x) + (a.face < 0 ? w : 0), Math.round(a.y) + 2 - (st ? 1 : 0)); c.scale(a.face, 1);
     if (k === 'cow') { wR(c, 1, 12, 13, 2, 'rgba(60,40,70,.25)'); wR(c, 2, 4, 11, 7, '#fff'); wR(c, 4, 4, 3, 3, '#3a2a40'); wR(c, 9, 6, 3, 3, '#3a2a40'); wR(c, 11, 2, 5, 6, '#fff'); wR(c, 11, 1, 1, 2, '#e8d4a8'); wR(c, 15, 1, 1, 2, '#e8d4a8'); wR(c, 13, 6, 3, 2, '#ffb3b8'); wR(c, 13, 4, 1, 1, '#3a2a40'); wR(c, 10, 3, 1, 2, '#3a2a40'); wR(c, 3, 10, 2, 3, '#fff'); wR(c, 10, 10, 2, 3, '#fff'); wR(c, 3, 12, 2, 1, '#3a2a40'); wR(c, 10, 12, 2, 1, '#3a2a40'); wR(c, 1, 4, 1, 4, '#3a2a40'); }
+    else if (k === 'sheep') { wR(c, 1, 12, 12, 2, 'rgba(60,40,70,.25)'); wR(c, 2, 4, 9, 7, '#fffaf0'); wR(c, 3, 3, 7, 1, '#fffaf0'); wR(c, 1, 5, 1, 4, '#fffaf0'); wR(c, 4, 5, 2, 2, '#f0e6d4'); wR(c, 7, 7, 2, 2, '#f0e6d4'); wR(c, 11, 3, 3, 5, '#4a3a4a'); wR(c, 10, 3, 1, 2, '#4a3a4a'); wR(c, 12, 4, 1, 1, '#fff'); wR(c, 3, 11, 2, 2, '#4a3a4a'); wR(c, 8, 11, 2, 2, '#4a3a4a'); }
+    else if (k === 'pig') { wR(c, 1, 12, 13, 2, 'rgba(60,40,70,.25)'); wR(c, 2, 5, 9, 6, '#ffb3c6'); wR(c, 10, 4, 4, 5, '#ffb3c6'); wR(c, 13, 6, 2, 2, '#ff8fab'); wR(c, 12, 5, 1, 1, '#3a2a40'); wR(c, 10, 3, 2, 2, '#ff8fab'); wR(c, 1, 6, 1, 2, '#ff8fab'); wR(c, 3, 11, 2, 2, '#ff8fab'); wR(c, 8, 11, 2, 2, '#ff8fab'); }
     else { wR(c, 1, 11, 10, 2, 'rgba(60,40,70,.25)'); wR(c, 2, 4, 7, 5, '#fff'); wR(c, 7, 2, 3, 4, '#fff'); wR(c, 8, 1, 2, 1, '#ff5a4d'); wR(c, 10, 3, 2, 1, '#ffb03c'); wR(c, 9, 3, 1, 1, '#3a2a40'); wR(c, 9, 5, 1, 1, '#ff5a4d'); wR(c, 1, 3, 2, 3, '#e8dcc8'); wR(c, 4, 9, 1, 2, '#ffb03c'); wR(c, 6, 9, 1, 2, '#ffb03c'); }
     c.restore();
     if (!F.an[i].f) { wR(c, a.x + 2, a.y - 7 + Math.sin(t * 3 + i), 8, 6, '#fff'); wR(c, a.x + 4, a.y - 5 + Math.sin(t * 3 + i), 4, 1, '#c0507a'); wR(c, a.x + 4, a.y - 3 + Math.sin(t * 3 + i), 3, 1, '#c0507a'); }
@@ -3479,6 +3623,8 @@ function wvDraw(t) {
   // smoke
   const cooking = F.kits.length > 0;
   [[WBLD.house, true], [WBLD.kitchen, cooking]].forEach(([b, on], bi) => { if (!on && season !== 'winter') return; const X = (b[0] + b[2]) * WT - 11, Y = b[1] * WT - 16; for (let i = 0; i < 4; i++) { const ph = ((t * .5 + i / 4 + bi * .3) % 1); wR(c, X + Math.sin(ph * 6 + i) * 3 + ph * 4, Y - ph * 22, 3 + Math.floor(ph * 3), 3 + Math.floor(ph * 3), `rgba(255,255,255,${(on ? .75 : .35) * (1 - ph)})`); } });
+  if (F.kits.some(k => k && Date.now() - k.t >= fKitMs(k))) { const b = Math.sin(t * 6 + 1) * 1.5, bx = (WBLD.kitchen[0] + WBLD.kitchen[2] / 2) * WT - 5, by = WBLD.kitchen[1] * WT - 24 + b; wR(c, bx, by, 10, 9, '#fff'); wR(c, bx - 1, by + 1, 12, 7, '#fff'); wR(c, bx + 4, by + 1, 2, 5, '#ff7a9a'); wR(c, bx + 4, by + 7, 2, 2, '#ff7a9a'); }
+  if (ui.fish && ui.wsheet === 'fish' && (ui.fish.st === 'wait' || ui.fish.st === 'bite')) { const bite = ui.fish.st === 'bite', bx = 10 * WT + 4, by = 17 * WT + 4 + (bite ? Math.round(Math.abs(Math.sin(t * 14)) * 3) : Math.round(Math.sin(t * 2) * 1)); wR(c, bx - 4, by + 4, 12, 1, 'rgba(255,255,255,.5)'); wR(c, bx - 6, by + 6, 16, 1, 'rgba(255,255,255,.3)'); wR(c, bx, by, 4, 4, '#ff5a6a'); wR(c, bx, by, 4, 2, '#fff'); if (bite) { wR(c, bx + 1, by - 10, 2, 6, '#fff'); wR(c, bx + 1, by - 3, 2, 2, '#fff'); } }
   // market bunting
   { const bx = WBLD.market[0] * WT, by = WBLD.market[1] * WT + 5; for (let i = 0; i < 6; i++) { const fl = Math.round(Math.sin(t * 3 + i) * 1); wR(c, bx + 2 + i * 5, by + 18 + fl, 3, 3, ['#ff9fb8', '#ffe58a', '#a8e6cf'][i % 3]); wR(c, bx + 3 + i * 5, by + 21 + fl, 1, 1, ['#ff9fb8', '#ffe58a', '#a8e6cf'][i % 3]); } }
   // pond ripples
@@ -3486,11 +3632,11 @@ function wvDraw(t) {
   { const fe = festNow(); if (fe) wFest(c, fe.id, t, todOf(), false); }
   // open doors when someone is near
   [['house', WDOOR.house], ['kitchen', WDOOR.kitchen], ['barn', WDOOR.barn]].forEach(([k, d]) => { if (Math.hypot(W.px - d[0] * WT, W.py - d[1] * WT) < 26) { wR(c, d[0] * WT + 2, d[1] * WT - 14, 12, 14, '#3a2a40'); wR(c, d[0] * WT + 2, d[1] * WT - 14, 3, 14, '#a56f48'); wR(c, d[0] * WT + 6, d[1] * WT - 6, 4, 6, '#ffe9a0'); } });
-  if (((F.out.egg | 0) + (F.out.milk | 0)) > 0) { const b = Math.sin(t * 6) * 1.5, bx = (WBLD.barn[0] + 2) * WT - 6, by = WBLD.barn[1] * WT - 24 + b; wR(c, bx, by, 12, 11, '#fff'); wR(c, bx + 2, by + 11, 8, 2, '#fff'); wR(c, bx + 5, by + 13, 2, 2, '#fff'); wR(c, bx + 5, by + 2, 2, 5, '#ff7a9a'); wR(c, bx + 5, by + 8, 2, 2, '#ff7a9a'); }
+  if ((fOutN(F)) > 0) { const b = Math.sin(t * 6) * 1.5, bx = (WBLD.barn[0] + 2) * WT - 6, by = WBLD.barn[1] * WT - 24 + b; wR(c, bx, by, 12, 11, '#fff'); wR(c, bx + 2, by + 11, 8, 2, '#fff'); wR(c, bx + 5, by + 13, 2, 2, '#fff'); wR(c, bx + 5, by + 2, 2, 5, '#ff7a9a'); wR(c, bx + 5, by + 8, 2, 2, '#ff7a9a'); }
   // tap marker
   if (W.mark) { const a = (performance.now() - W.mark.t) / 700; if (a > 1) W.mark = null; else { const r = 3 + a * 9; c.strokeStyle = `rgba(255,255,255,${1 - a})`; c.lineWidth = 1; c.strokeRect(W.mark.x * WT + 8 - r, W.mark.y * WT + 8 - r, r * 2, r * 2); } }
   // entities y-sorted
-  const ents = [...wAniEnts(c, F, t, now), ...W.vil.map((v, i) => [v.y, () => { if (vIn(i)) return; wAnimal(c, v.k, v.x, v.y + 2, v.face, v.mov, Math.floor(t * 6 + i) % 2); const o = F.orders[i], ch = !v.talk && chatAvail(i); if (ch) { const b = Math.sin(t * 5 + i) * 1.5; wR(c, v.x + 3, v.y - 11 + b, 9, 10, '#ffe58a'); wR(c, v.x + 4, v.y - 12 + b, 7, 12, '#ffe58a'); wQ(c, v.x + 5, v.y - 10 + b, '#8a5a00'); wR(c, v.x + 6, v.y - 1 + b, 3, 1, '#ffe58a'); } else if (o && (F.inv[o.i] || 0) >= o.q && !v.talk) { const b = Math.sin(t * 6 + i) * 1; wR(c, v.x + 4, v.y - 9 + b, 7, 8, '#fff'); wR(c, v.x + 3, v.y - 8 + b, 9, 6, '#fff'); wR(c, v.x + 7, v.y - 8 + b, 1, 4, '#ff7a9a'); wR(c, v.x + 7, v.y - 3 + b, 1, 1, '#ff7a9a'); } }]), [W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]].sort((a, b) => a[0] - b[0]);
+  const ents = [...wAniEnts(c, F, t, now), ...(tvNow(F) ? [[TVY * WT, () => tvDraw(c, F, t)]] : []), ...W.vil.map((v, i) => [v.y, () => { if (vIn(i)) return; wAnimal(c, v.k, v.x, v.y + 2, v.face, v.mov, Math.floor(t * 6 + i) % 2); const o = F.orders[i], ch = !v.talk && chatAvail(i); if (ch) { const b = Math.sin(t * 5 + i) * 1.5; wR(c, v.x + 3, v.y - 11 + b, 9, 10, '#ffe58a'); wR(c, v.x + 4, v.y - 12 + b, 7, 12, '#ffe58a'); wQ(c, v.x + 5, v.y - 10 + b, '#8a5a00'); wR(c, v.x + 6, v.y - 1 + b, 3, 1, '#ffe58a'); } else if (o && (F.inv[o.i] || 0) >= o.q && !v.talk) { const b = Math.sin(t * 6 + i) * 1; wR(c, v.x + 4, v.y - 9 + b, 7, 8, '#fff'); wR(c, v.x + 3, v.y - 8 + b, 9, 6, '#fff'); wR(c, v.x + 7, v.y - 8 + b, 1, 4, '#ff7a9a'); wR(c, v.x + 7, v.y - 3 + b, 1, 1, '#ff7a9a'); } }]), [W.py, () => wPlayer(c, Math.round(W.px), Math.round(W.py) - 2, W.dir, W.moving, W.step)], [W.dy, () => wDog(c, W.dx, W.dy + 2, W.dface, W.dmov, Math.floor(t * 8) % 2, t)]].sort((a, b) => a[0] - b[0]);
   ents.forEach(e => e[1]());
   // weather and ambient
   const wx = weatherNow(), n = wx === 'rain' ? 46 : wx === 'snow' ? 38 : wx === 'petals' ? 20 : season === 'winter' ? 14 : season === 'autumn' ? 10 : season === 'spring' ? 8 : 0, kind = wx === 'clear' || wx === 'auto' ? (season === 'winter' ? 'snow' : season === 'autumn' ? 'leaf' : season === 'spring' ? 'petals' : '') : wx;
@@ -3511,7 +3657,7 @@ const wBasket = () => { const F = farm(); return Object.values(F.inv).reduce((a,
 function wSheetHTML() {
   const k = ui.wsheet; if (!k) return '';
   const F = farm(), c = coinsNow();
-  const title = { house: ['いえ', 'ie', 'Farmhouse'], market: ['いちば', 'ichiba', 'Market'], kitchen: ['酒場', 'さかば', 'Tavern'], seed: ['たね', 'tane', 'Choose a seed'], barn: ['なや', 'naya', 'Barn'], bag: ['もちもの', 'mochimono', 'Bag'], board: ['掲示板', 'けいじばん', 'Order board'], feed: ['えさ', 'esa', 'Feed bin'], furn: ['家具', 'かぐ', 'Furniture shop'], chest: ['たからばこ', 'takarabako', 'Upgrade chest'], books: ['ほん', 'hon', 'Bookshelf'], talk: [FVIL[ui.wtalk | 0].n, FVIL[ui.wtalk | 0].ro, 'Chat'] }[k];
+  const title = { house: ['いえ', 'ie', 'Farmhouse'], market: ['いちば', 'ichiba', 'Market'], kitchen: ['酒場', 'さかば', 'Tavern'], seed: ['たね', 'tane', 'Choose a seed'], barn: ['なや', 'naya', 'Barn'], bag: ['もちもの', 'mochimono', 'Bag'], board: ['掲示板', 'けいじばん', 'Order board'], feed: ['えさ', 'esa', 'Feed bin'], furn: ['家具', 'かぐ', 'Furniture shop'], chest: ['たからばこ', 'takarabako', 'Upgrade chest'], books: ['ほん', 'hon', 'Bookshelf'], fish: ['釣り', 'つり', 'Pond'], merch: ['旅の商人', 'たびのしょうにん', 'Visiting merchant'], talk: [FVIL[ui.wtalk | 0].n, FVIL[ui.wtalk | 0].ro, 'Chat'] }[k];
   let body = '';
   if (k === 'house') body = farmPane('orders') + farmPane('shop');
   else if (k === 'market') body = farmPane('basket');
@@ -3523,6 +3669,8 @@ function wSheetHTML() {
   else if (k === 'feed') body = feedPane() + farmPane('basket');
   else if (k === 'chest') body = farmPane('ups');
   else if (k === 'furn') body = furnPane();
+  else if (k === 'fish') body = fishPane() + farmPane('basket');
+  else if (k === 'merch') body = merchHTML();
   else if (k === 'books') body = farmPane('words');
   else if (k === 'seed') { body = `<div class="panel"><span class="label">Plot ${ui.farmSel + 1}</span>${fCrops().map(([id, cr]) => `<button class="frow" data-a="fplant" data-c="${id}" ${c < cr.seed ? 'aria-disabled="true"' : ''}>${fArt(id)}<span>${fName(cr)}<br><small><b>Have ${F.inv[id] || 0}</b> · ${fLeft(fDur(cr.ms, F, cr))} · gives ${cr.y} · sells ${fSell(cr)} each${fInSeason(cr) ? ' · ☀ in season' : ''}</small></span><span class="gcoinchip">${coinSvg}${cr.seed}</span></button>`).join('')}</div>`; }
   return `<div class="wscrim" data-a="wclose"></div><div class="wsheet" role="dialog" aria-label="${title[2]}"><div class="wsh-head"><b>${title[2]} <span lang="ja">${title[0]}</span>${fro(title[0], title[1])}</b><button class="btn" data-a="wclose">Close</button></div><div class="wsh-body">${body}</div></div>`;
@@ -3582,7 +3730,7 @@ const fAvail = it => { if (it.se && it.se !== wSeason()) return false; if (it.fe
 const fInSeason = it => it.se === wSeason() || (it.so || []).includes(wSeason());
 const fSell = it => Math.round(it.sell * (fInSeason(it) ? 1.25 : 1));
 const fCrops = () => Object.entries(FARM.crops).filter(([, c]) => fAvail(c));
-const fRecipes = () => Object.entries(FARM.recipes).filter(([, r]) => fAvail(r) && !(r.need.milk && !(S.farm && S.farm.up && S.farm.up.m)));
+const fRecipes = () => Object.entries(FARM.recipes).filter(([, r]) => fAvail(r) && Object.keys(r.need).every(k => !FISH[k] || ((S.farm && S.farm.fc) || {})[k] > 0) && !(r.need.milk && !(S.farm && S.farm.up && S.farm.up.m)));
 (() => {
   const bowl = (top, rice) => `<ellipse cx="24" cy="39" rx="18" ry="4" fill="#d9a77a"/><path d="M6 24H42C42 36 34 42 24 42C14 42 6 36 6 24z" fill="#ff9fb8" ${ln}/><ellipse cx="24" cy="24" rx="18" ry="6" fill="${rice || '#fff'}" ${ln}/>${top}`;
   Object.assign(GA, {
@@ -3870,6 +4018,10 @@ document.addEventListener('click', e => {
   if (a === 'hdone') { const E = I.hedit; if (E && E.sel && FURN[E.sel] && FURN[E.sel].fx) { const f = E.from; E.sel = E.sel; const id = E.sel; I.hedit = { sel: null }; if (!(f && !hPlace(id, f.x, f.y))) hEnsureFx(); } I.hedit = null; render(); return; }
   if (a === 'hstore') { if (I.hedit && !(I.hedit.sel && FURN[I.hedit.sel].fx)) I.hedit.sel = null; render(); return; }
   if (a === 'hsel') { const id = el.dataset.id; if (FURN[id]) { I.hedit = { sel: id }; if (!wWide()) ui.wsheet = null; render(); } return; }
+  if (a === 'fcast') { fishCast(); return; }
+  if (a === 'freel') { fishReel(); return; }
+  if (a === 'ftab') { ui.ftab = el.dataset.v; fishUp(); return; }
+  if (a === 'mchat') { const F = farm(), v = tvNow(F); if (v) { ui.mline = (ui.mline | 0) + 1 + Math.floor(Math.random() * 3); if (!v.c) { v.c = 1; S.g.bonus = (S.g.bonus || 0) + 4; gSave(); farmSave(); gToast('ありがとう！', 'A small gift: +4 coins'); } } render(); return; }
   if (a === 'hbuy') { const id = el.dataset.id, d = FURN[id], hm = farm().hm; if (d && fSpend(d.p)) { hm.own[id] = (hm.own[id] | 0) + 1; hm.v++; farmSave(); gToast(d.jp, 'Bought: ' + d.n.toLowerCase()); } render(); return; }
   if (a === 'hex') { const hm = farm().hm, ex = hm.ex | 0; if (ex < 3 && fSpend([120, 250, 400][ex])) { hm.ex = ex + 1; hm.v++; farmSave(); const lowY = W.py >= 8.5 * WT, lowD = W.dy >= 8.5 * WT; hApplyEx(); W.cv.height = IHOUSE.length * WT; if (W.cv.closest('.whost')) W.cv.closest('.whost').style.setProperty('--wr', (WCOLS / IHOUSE.length).toFixed(3)); W.cx = W.cv.getContext('2d'); W.cx.imageSmoothingEnabled = false; if (lowY) W.py += 32; if (lowD) W.dy += 32; W.path = []; W.after = null; gToast('ひろい', 'The room grew!'); } render(); return; }
   if (a === 'hsty') { const k = el.dataset.k, v = +el.dataset.v, hm = farm().hm, list = k === 'fl' ? HFLOOR : HWALL, key = k + v; if (!list[v]) return; if (v > 0 && !hm.sty[key]) { if (!fSpend(k === 'fl' ? 30 : 25)) { render(); return; } hm.sty[key] = 1; } hm[k] = v; hm.v++; farmSave(); render(); return; }
@@ -3881,7 +4033,7 @@ document.addEventListener('click', e => {
   if (a === 'ben') { Bau.en = !Bau.en; Bau.save(); render(); return; }
   if (a === 'gput') { const i = S.g.p.findIndex(q => q[3] === ui.g.sel); if (i >= 0) { S.g.spent = Math.max(0, S.g.spent - GALL[S.g.p[i][0]].p); S.g.p.splice(i, 1); ui.g.sel = null; gSave(); render(); } return; }
   if (a === 'mock') { startMock(); return; }
-  if (a === 'wclose') { ui.chat = null; ui.cnote = ''; ui.wsheet = null; ui.farmSel = null; ui.wtalk = null; if (W.vil) W.vil.forEach(v => { v.talk = false; }); I.v.forEach(v => { if (v) v.talk = false; }); render(); return; }
+  if (a === 'wclose') { fishStop(); ui.chat = null; ui.cnote = ''; ui.wsheet = null; ui.farmSel = null; ui.wtalk = null; if (W.vil) W.vil.forEach(v => { v.talk = false; }); I.v.forEach(v => { if (v) v.talk = false; }); render(); return; }
   if (a === 'wmore') { ui.wline = ((ui.wline | 0) + 1) % vPool(ui.wtalk | 0).length; ui.wn = (ui.wn | 0) + 1; render(); return; }
   if (a === 'wsave') { const ln = vPool(ui.wtalk | 0)[(ui.wline | 0) % vPool(ui.wtalk | 0).length]; if (!S.own.some(x => !x.x && x.w === ln[0])) { S.own.push({ id: 'o:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), w: ln[0], r: ln[0], rIn: '', ro: ln[1], m: ln[2], n: 'Villager phrase', u: Date.now() }); rebuildOwn(); markDirty(); } render(); return; }
   if (a === 'gweather') { ui.weather = WEATHERS[(WEATHERS.indexOf(ui.weather || 'auto') + 1) % WEATHERS.length]; render(); return; }
