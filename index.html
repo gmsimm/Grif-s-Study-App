@@ -596,6 +596,17 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 .hwchip .big { font-size: 1.9rem; line-height: 1.3; }
 .hwchip .t1 { font-size: .74rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .hwchip .t2 { font-size: .68rem; color: var(--muted); }
+.mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 24px; }
+.mcard { aspect-ratio: 3 / 4; border-radius: 14px; border: 2px solid var(--line); background: linear-gradient(135deg, var(--accent-soft), var(--lav)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; color: var(--fg); font: inherit; cursor: pointer; box-shadow: var(--shadow); transition: transform .12s; }
+.mcard:active { transform: scale(.96); }
+.mcard .mt-back { font-size: 1.6rem; font-weight: 800; opacity: .5; }
+.mcard.up.j { background: var(--butter); border-color: #f1d98a; }
+.mcard.up.e { background: var(--mint); border-color: #a9dcc6; }
+.mcard.ok { opacity: .55; box-shadow: none; }
+.mt-j { font-size: 1.45rem; line-height: 1.1; font-weight: 700; }
+.mt-e { font-size: .76rem; line-height: 1.15; text-align: center; overflow-wrap: anywhere; font-weight: 600; }
+.mcard small { font-size: .62rem; opacity: .75; }
+.mtrow { margin: 8px 0; line-height: 1.4; }
 /* Computer-sized layout: two columns on wide screens. Phones and narrow windows keep the original layout */
 .wdefault { display: none; }
 @media (min-width: 1000px) {
@@ -653,7 +664,7 @@ const ffresh = () => ({ plots: [null, null, null, null], inv: {}, kit: null, t: 
 const okF = f => f && Array.isArray(f.plots) && f.inv && typeof f.inv === 'object' ? f : null;
 function fresh() { return { epoch: 0, g: gfresh(), farm: ffresh(), own: [], cards: {}, days: {}, ack: {}, read: {}, settings: { newPerDay: 10, romaji: true, furigana: true, vdir: 'jp-en', st: 0 } }; }
 let S = fresh();
-let ui = { g: { cat: 'plant', arr: false, sel: null, greet: null }, view: 'home', pr: 'quiz', rd: null, cj: { kind: 'all', n: 10, run: null }, bd: { lv: 0, n: 10, run: null }, sess: null, browse: { kind: 'all', lv: 0, status: 'all', q: '', limit: 80 }, resetArm: false, exportText: '',
+let ui = { g: { cat: 'plant', arr: false, sel: null, greet: null }, view: 'home', pr: 'quiz', rd: null, cj: { kind: 'all', n: 10, run: null }, bd: { lv: 0, n: 10, run: null }, mt: { lv: 5, kind: 'all', n: 6, run: null, err: '' }, sess: null, browse: { kind: 'all', lv: 0, status: 'all', q: '', limit: 80 }, resetArm: false, exportText: '',
   qz: { kind: 'all', lv: 0, fmt: 'mc', n: 10, started: null, run: null } };
 const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
 
@@ -1141,7 +1152,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v40${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v41${window.FBAuth ? ' · web' : ''}</p>`;
 }
 const HF = { s: '', cv: null };
 function homeFarmCard() {
@@ -1828,6 +1839,62 @@ function bdRun() {
     <article class="card qprompt"><div class="efront" lang="en">${esc(q.x.en)}</div><p class="q">Put it in Japanese</p></article>${tray}${done ? '' : bank}${fb}</div><div class="actionbar"><div class="actionbar-in">${act}</div></div>`;
 }
 
+/* ---------- matching game ---------- */
+const mtEn = c => { const raw = c.t === 'k' ? c.m.slice(0, 2).join(', ') : meaningText(Array.isArray(c.m) ? c.m.slice(0, 2).join(', ') : String(c.m)).split(';')[0].trim(); return raw.length > 30 ? raw.slice(0, 28) + '…' : raw; };
+const mtJp = c => c.t === 'k' ? c.c : c.w;
+function mtPool() { const m = ui.mt; return DATA.filter(c => (m.kind === 'all' ? (c.t === 'k' || c.t === 'v') : c.t === m.kind) && (!m.lv || c.l === m.lv) && mtEn(c) && mtJp(c)); }
+function mtSetup() {
+  const p = (k, v, l) => drillSetupPill('mt', k, v, l), m = ui.mt;
+  return `<div class="panel"><h3 class="label">Match the pairs</h3><p class="note">Flip two cards to find each Japanese word and its English meaning. There is no timer, so take your time. Fewer wrong guesses earns more coins.</p>
+    <div><h3 class="label">Level</h3><div class="filters">${p('lv', 5, 'N5')}${p('lv', 4, 'N4')}${p('lv', 3, 'N3')}${p('lv', 0, 'All')}</div></div>
+    <div><h3 class="label">Cards</h3><div class="filters">${p('kind', 'all', 'Both')}${p('kind', 'v', 'Words')}${p('kind', 'k', 'Kanji')}</div></div>
+    <div><h3 class="label">Pairs</h3><div class="filters">${p('n', 6, '6')}${p('n', 8, '8')}${p('n', 10, '10')}</div></div>
+    ${m.err ? `<p class="note" style="color:var(--peach-ink)">${esc(m.err)}</p>` : ''}
+    <button class="btn primary block" data-a="mtstart" style="margin-top:12px">Start</button><p class="note" style="margin-top:10px">${mtPool().length} cards match right now. Earns coins like a quiz and does not change your study schedule.</p></div>`;
+}
+function startMatch() {
+  const m = ui.mt, seen = new Set(), picks = [];
+  for (const c of shuffle(mtPool())) { const en = mtEn(c).toLowerCase(), jp = mtJp(c); if (seen.has(en) || seen.has(jp)) continue; seen.add(en); seen.add(jp); picks.push(c); if (picks.length >= m.n) break; }
+  if (picks.length < 4) { m.err = 'Not enough cards for that mix. Try another level or both card types.'; render(); return; }
+  m.err = '';
+  m.run = { cards: shuffle(picks.flatMap((c, k) => [{ k, side: 'j', c }, { k, side: 'e', c }])), open: [], moves: 0, miss: 0, lock: false, qs: picks, score: 0, missed: [], p0: points(stats()), done: false };
+  ui.view = 'mtrun'; render(); window.scrollTo(0, 0);
+}
+function mtFlip(i) {
+  const r = ui.mt.run; if (!r || r.lock || r.done) return;
+  const cd = r.cards[i]; if (!cd || cd.matched || r.open.includes(i)) return;
+  r.open.push(i); buzz(6);
+  if (cd.side === 'j') { try { speak(mtJp(cd.c)); } catch (x) { /* no audio */ } }
+  if (r.open.length === 2) {
+    r.moves++; const [a, b] = r.open.map(j => r.cards[j]);
+    if (a.k === b.k && a.side !== b.side) {
+      a.matched = b.matched = true; r.open = []; toast(false); buzz(15);
+      if (r.cards.every(x => x.matched)) { const n = r.qs.length; r.score = Math.max(Math.ceil(n / 2), n - Math.floor(r.miss / 2)); finishDrill(r); return; }
+    } else {
+      r.miss++; r.lock = true; buzz(30); render();
+      setTimeout(() => { if (ui.mt.run === r && ui.view === 'mtrun') { r.open = []; r.lock = false; render(); } }, 1100);
+      return;
+    }
+  }
+  render();
+}
+function mtRun() {
+  const r = ui.mt.run;
+  if (r.done) {
+    const extra = `<div class="panel"><h3 class="label">This round: ${r.moves} moves, ${r.miss} wrong</h3>${r.qs.map(c => `<div class="mtrow"><b lang="ja">${esc(mtJp(c))}</b>${c.t === 'v' && c.r && c.r !== c.w ? ` <span lang="ja">${esc(c.r)}</span>` : ''}${c.ro ? ` <span class="ro">${esc(c.ro)}</span>` : ''} · ${esc(mtEn(c))}</div>`).join('')}</div>`;
+    return drillResult(r, 'pairs', 'mtstart', extra);
+  }
+  const found = r.cards.filter(x => x.matched).length / 2, total = r.qs.length, pct = Math.round(found / total * 100);
+  const grid = r.cards.map((cd, i) => {
+    const up = cd.matched || r.open.includes(i), c = cd.c;
+    const face = cd.side === 'j' ? `<span class="mt-j" lang="ja">${esc(mtJp(c))}</span>${c.t === 'v' && c.r && c.r !== c.w ? `<small lang="ja">${esc(c.r)}</small>` : ''}` : `<span class="mt-e" lang="en">${esc(mtEn(c))}</span>`;
+    return `<button class="mcard ${up ? 'up ' + cd.side : ''} ${cd.matched ? 'ok' : ''}" data-a="mflip" data-i="${i}" ${cd.matched ? 'disabled' : ''} aria-label="${up ? esc(cd.side === 'j' ? mtJp(c) : mtEn(c)) : 'Hidden card'}">${up ? face : '<span class="mt-back">?</span>'}</button>`;
+  }).join('');
+  return `<div class="study-pad"><div class="study-top"><button class="x" data-a="ccexit" aria-label="End game"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span class="left">${found}/${total}</span></div>
+    <p class="note" style="text-align:center;margin:10px 0 0">Find each Japanese card and its English match · ${r.moves} move${r.moves === 1 ? '' : 's'}</p>
+    <div class="mgrid" role="group" aria-label="Memory cards">${grid}</div></div>`;
+}
 /* ---------- kanji tracing ---------- */
 let TR = null;
 function openTrace(ch) {
@@ -3593,6 +3660,7 @@ function quizSetup() {
   if (ui.pr === 'read') return `${header()}${prSeg()}${readingList()}`;
   if (ui.pr === 'cj') return `${header()}${prSeg()}${cjSetup()}`;
   if (ui.pr === 'bd') return `${header()}${prSeg()}${bdSetup()}`;
+  if (ui.pr === 'mt') return `${header()}${prSeg()}${mtSetup()}`;
   if (z.started === null) z.started = stats().seen >= 8;
   const pill = (label, key, val) => `<button class="pill" data-a="qset" data-f="${key}" data-v="${val}" aria-pressed="${z[key] === val}">${label}</button>`;
   const n = qPool().length;
@@ -3698,7 +3766,7 @@ function browseList() {
     (rows.length > shown.length ? `<p style="text-align:center;margin-top:12px"><button class="btn" data-a="more">Show more</button></p>` : '');
 }
 const gseg = cur => `<div class="seg" role="tablist"><button data-a="tab" data-v="garden" aria-pressed="${cur === 'garden'}">Classic garden</button><button data-a="tab" data-v="stickers" aria-pressed="${cur === 'stickers'}">Stickers</button></div>`;
-const prSeg = () => `<div class="seg" role="tablist"><button data-a="prseg" data-v="quiz" aria-pressed="${ui.pr === 'quiz'}">Quizzes</button><button data-a="prseg" data-v="read" aria-pressed="${ui.pr === 'read'}">Reading</button><button data-a="prseg" data-v="cj" aria-pressed="${ui.pr === 'cj'}">Verbs</button><button data-a="prseg" data-v="bd" aria-pressed="${ui.pr === 'bd'}">Build</button></div>`;
+const prSeg = () => `<div class="seg" role="tablist"><button data-a="prseg" data-v="quiz" aria-pressed="${ui.pr === 'quiz'}">Quizzes</button><button data-a="prseg" data-v="read" aria-pressed="${ui.pr === 'read'}">Reading</button><button data-a="prseg" data-v="cj" aria-pressed="${ui.pr === 'cj'}">Verbs</button><button data-a="prseg" data-v="bd" aria-pressed="${ui.pr === 'bd'}">Build</button><button data-a="prseg" data-v="mt" aria-pressed="${ui.pr === 'mt'}">Match</button></div>`;
 function stickersView() {
   const st = stats(), have = STICKERS.filter(s => unlocked(s, st)).length;
   return `${header()}${gseg('stickers')}<div class="panel"><div class="label">Sticker book</div><div style="display:flex;gap:18px;align-items:baseline;margin-top:4px"><b style="font-size:1.6rem">${have}<span class="meta"> / ${STICKERS.length}</span></b><span class="meta">${points(st)} coins earned so far</span></div>
@@ -3750,11 +3818,11 @@ function settingsView() {
 }
 
 /* ---------- render ---------- */
-const NOTABS = ['study', 'done', 'empty', 'quizrun', 'wrun', 'qresult', 'readrun', 'cjrun', 'bdrun'];
+const NOTABS = ['study', 'done', 'empty', 'quizrun', 'wrun', 'qresult', 'readrun', 'cjrun', 'bdrun', 'mtrun'];
 function render() {
   document.documentElement.classList.toggle('hide-ro', !S.settings.romaji);
   const root = $('#root'), tabs = $('#tabs'), v = ui.view; document.body.dataset.view = v;
-  const views = { home: homeView, study: studyView, done: doneView, empty: emptyView, quiz: quizSetup, quizrun: quizRun, wrun: writeRun, progress: progressView, mine: mineView, farm: farmView, world: worldView, qresult: quizResult, readrun: readRun, cjrun: cjRun, bdrun: bdRun, browse: browseView, stickers: stickersView, garden: gardenView, settings: settingsView };
+  const views = { home: homeView, study: studyView, done: doneView, empty: emptyView, quiz: quizSetup, quizrun: quizRun, mtrun: mtRun, wrun: writeRun, progress: progressView, mine: mineView, farm: farmView, world: worldView, qresult: quizResult, readrun: readRun, cjrun: cjRun, bdrun: bdRun, browse: browseView, stickers: stickersView, garden: gardenView, settings: settingsView };
   coinMig();
   root.innerHTML = views[v]();
   tabs.hidden = NOTABS.includes(v);
@@ -3846,6 +3914,8 @@ document.addEventListener('click', e => {
   if (a === 'cjnext') { cjNext(); return; }
   if (a === 'ccexit') { ui.view = 'quiz'; render(); window.scrollTo(0, 0); return; }
   if (a === 'bdstart') { startBuild(); return; }
+  if (a === 'mtstart') { startMatch(); return; }
+  if (a === 'mflip') { mtFlip(+el.dataset.i); return; }
   if (a === 'bdbank') { bdBank(+el.dataset.j); return; }
   if (a === 'bdtray') { bdTray(+el.dataset.j); return; }
   if (a === 'bdcheck') { bdCheck(); return; }
