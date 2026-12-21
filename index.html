@@ -630,6 +630,9 @@ button.frow[aria-disabled="true"] { opacity: .5; }
 @keyframes fbob { 50% { transform: translateY(3px); } }
 @keyframes fbite { 50% { transform: translateY(12px); } }
 .fcard { margin: 8px 0; }
+.fcv { width: 100%; height: auto; display: block; border-radius: 18px; image-rendering: pixelated; background: #9ed8f5; }
+.fq { display: grid; gap: 8px; }
+.fq .btn { text-align: left; }
 </style>
 
 <div class="shell" id="root"><div class="msg">Loading your cards…</div></div>
@@ -1159,7 +1162,7 @@ function gardenView() {
   <div class="scene" data-tod="${tod}">${stageHTML(g, { arr: U.arr })}${fieldHTML()}<div class="tod" aria-hidden="true"></div><div class="wx" aria-hidden="true">${weatherHTML(w)}</div></div>
   <div id="gbar" class="gbar">${gbarHTML()}</div>
   ${tabs}${tab === 'decor' ? '' : boost}${awayHTML}${farmPane(tab)}
-  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v43${window.FBAuth ? ' · web' : ''}</p>`;
+  <p class="note" style="margin-top:12px">Coins come from studying and quizzes. Plants and cooking keep going while the app is closed.</p><p class="note" style="margin-top:6px;opacity:.6">Build v45${window.FBAuth ? ' · web' : ''}</p>`;
 }
 const HF = { s: '', cv: null };
 function homeFarmCard() {
@@ -2345,7 +2348,7 @@ function farmSync() {
   let changed = false;
   F.plots.forEach((p, i) => {
     if (!p) return; const cr = FARM.crops[p.c], d = p.d || cr.ms, ready = now - p.t >= d;
-    if (!ready || !F.up.h) return;
+    if (!ready || !F.up.h || F.hOn === false) return;
     const full = Math.floor((now - p.t) / d), c = Math.min(full, Math.min(Math.ceil(FAWAY / d), 10));
     add(p.c, c * cr.y); F.harv += c * cr.y; changed = true;
     let k = 0; while (k < c && fSpend(cr.seed)) k++;
@@ -2480,7 +2483,7 @@ function farmPane(tab) {
   }
   if (tab === 'shop' || tab === 'ups' || tab === 'words') {
     const ups = Object.entries(FUP).map(([k, u]) => { const l = F.up[k], maxed = l >= u.max, cost = u.cost[l];
-      return `<div class="frow"><span class="goalico">${k === 'h' ? '🐶' : k === 'c' ? '🐿' : k === 'b' ? '🌾' : k === 'n' ? '🐔' : k === 'm' ? '🐄' : k === 'w' ? '🐑' : k === 'g' ? '🐖' : k === 'p' ? '🌱' : k === 's' ? '✨' : '🍳'}</span><span><b>${u.n}</b> <small lang="ja">${u.jp}${fro(u.jp, u.ro)}</small><br><small>${maxed ? 'Maxed out' : u.d(l)}</small></span>${maxed ? '' : `<button class="btn" data-a="fup" data-k="${k}" ${c < cost ? 'disabled' : ''}>${coinSvg}${cost}</button>`}</div>`; }).join('');
+      return `<div class="frow"><span class="goalico">${k === 'h' ? '🐶' : k === 'c' ? '🐿' : k === 'b' ? '🌾' : k === 'n' ? '🐔' : k === 'm' ? '🐄' : k === 'w' ? '🐑' : k === 'g' ? '🐖' : k === 'p' ? '🌱' : k === 's' ? '✨' : '🍳'}</span><span><b>${u.n}</b> <small lang="ja">${u.jp}${fro(u.jp, u.ro)}</small><br><small>${k === 'h' && maxed ? (F.hOn === false ? 'Resting. Your crops wait for you.' : 'On duty: harvests and replants') : maxed ? 'Maxed out' : u.d(l)}</small></span>${k === 'h' && maxed ? `<button class="btn ${F.hOn === false ? '' : 'primary'}" data-a="hontog" aria-pressed="${F.hOn !== false}">${F.hOn === false ? 'Off' : 'On'}</button>` : maxed ? '' : `<button class="btn" data-a="fup" data-k="${k}" ${c < cost ? 'disabled' : ''}>${coinSvg}${cost}</button>`}</div>`; }).join('');
     const known = new Set(S.own.filter(o => !o.x).map(o => o.w)), all = [...Object.values(FARM.crops), ...Object.values(FARM.recipes), ...Object.values(FARM.goods)], newW = all.filter(i => !known.has(i.jp)).length;
     const upP = `<div class="panel"><span class="label">Upgrades</span>${ups}</div>`;
     const wdP = `<div class="panel"><span class="label">Farm words</span><p class="note">Every crop and dish is a Japanese word. Add them to <b>My cards</b> to study them.</p><button class="btn" data-a="fwords" ${newW ? '' : 'disabled'}>${newW ? 'Add ' + newW + ' words to My cards' : 'All farm words added'}</button></div>`;
@@ -2816,7 +2819,7 @@ const wWide = () => window.matchMedia('(min-width: 1000px)').matches;
 function wTap(tx, ty) {
   if (tx < 0 || ty < 0 || tx >= WCOLS || ty >= wRowsNow()) return;
   if (W.scene !== 'out') { if (W.scene === 'tavern') iTap(tx, ty); else if (W.scene === 'house') hTap(tx, ty); else bTap(tx, ty); return; }
-  if (wCh(tx, ty) === 'W') { wGo((x, y) => wWalk(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => wCh(x + a, y + b) === 'W'), () => { ui.fish = { st: 'idle' }; ui.ftab = 'fish'; ui.wsheet = 'fish'; render(); }, [tx, ty]); return; }
+  if (wCh(tx, ty) === 'W') { wGo((x, y) => wWalk(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => wCh(x + a, y + b) === 'W'), () => { ui.fish = { st: 'idle' }; ui.ptab = 'fish'; ui.wsheet = 'fish'; render(); fishLoop(); }, [tx, ty]); return; }
   { const F = farm(); if (tvNow(F) && tx === TVX && ty === TVY) { wGo((x, y) => wWalk(x, y) && Math.abs(x - TVX) + Math.abs(y - TVY) === 1, () => { ui.wsheet = 'merch'; render(); }, [TVX, TVY]); return; } }
   const vi = wVilAt(tx, ty);
   if (vi >= 0) { const vx = Math.round(W.vil[vi].x / WT), vy = Math.round(W.vil[vi].y / WT); wGo((x, y) => wWalk(x, y) && Math.abs(x - vx) + Math.abs(y - vy) === 1, () => wTalk(vi), [vx, vy]); return; }
@@ -2970,45 +2973,115 @@ function fishPick() {
   for (const id of ids) { r -= FISH[id].w; if (r <= 0) return id; }
   return ids[0];
 }
-function fishUp() { const el = document.getElementById('fishbox'); if (el) el.innerHTML = fishBody(); }
+const FL = { raf: 0 };
+const fSet = (f, st) => { f.st = st; f.t0 = performance.now(); };
+function fishUp() { const el = document.getElementById('fishbox'); if (el) el.innerHTML = fishBody(); fishLoop(); }
 function fishStop() { if (ui.fish && ui.fish.to) clearTimeout(ui.fish.to); ui.fish = null; }
 function fishCast() {
   if (ui.fish && ui.fish.to) clearTimeout(ui.fish.to);
-  const f = ui.fish = { st: 'wait' };
+  const f = ui.fish = {}; fSet(f, 'cast');
   f.to = setTimeout(() => {
-    if (ui.fish !== f || ui.wsheet !== 'fish') return;
-    f.st = 'bite'; f.id = fishPick(); buzz(20); fishUp();
-    f.to = setTimeout(() => { if (ui.fish !== f) return; f.st = 'miss'; fishUp(); }, 1800);
-  }, 2000 + Math.random() * 4000);
+    if (ui.fish !== f) return; fSet(f, 'wait'); fishUp();
+    f.to = setTimeout(() => {
+      if (ui.fish !== f || ui.wsheet !== 'fish') return;
+      f.id = fishPick(); fSet(f, 'bite'); buzz(20); fishUp();
+      f.to = setTimeout(() => { if (ui.fish !== f) return; fSet(f, 'miss'); fishUp(); }, 1800);
+    }, 2000 + Math.random() * 4000);
+  }, 1000);
   fishUp();
 }
 function fishReel() {
   const f = ui.fish; if (!f) return; clearTimeout(f.to);
-  if (f.st === 'wait') { ui.fish = { st: 'idle', note: 'Too early! The fish got spooked. Try again.' }; fishUp(); return; }
+  if (f.st === 'wait') { fSet(f, 'retract'); f.to = setTimeout(() => { if (ui.fish !== f) return; ui.fish = { st: 'idle', t0: performance.now(), note: 'Too early! The fish got spooked. Try again.' }; fishUp(); }, 500); fishUp(); return; }
   if (f.st !== 'bite') return;
+  if (farm().fq !== false) { fSet(f, 'quiz'); f.opts = [f.id, ...Object.keys(FISH).filter(k => k !== f.id).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5); fishUp(); return; }
+  fishLand(f);
+}
+function fishLand(f) {
   const F = farm(), id = f.id, first = !(F.fc[id] > 0);
   F.inv[id] = (F.inv[id] || 0) + 1; F.fc[id] = (F.fc[id] | 0) + 1; F.harv++;
   let gift = 0; if (first) gift += 3;
   if (first && Object.keys(FISH).every(k => F.fc[k] > 0) && !F.fcb) { F.fcb = 1; gift += 50; f.book = 1; }
   if (gift) { S.g.bonus = (S.g.bonus || 0) + gift; gSave(); }
-  f.st = 'got'; f.new = first; f.gift = gift; fSay('harvest'); farmSave(); try { speak(FISH[id].jp); } catch (x) { /* no audio */ }
-  render();
+  fSet(f, 'reel'); f.new = first; f.gift = gift; fSay('harvest'); farmSave();
+  f.to = setTimeout(() => { if (ui.fish !== f) return; fSet(f, 'got'); try { speak(FISH[id].jp); } catch (x) { /* no audio */ } fishUp(); }, 950);
+  render(); fishLoop();
+}
+function fishLoop() {
+  if (FL.raf) return;
+  const step = () => { const cv = document.getElementById('fishcv'); if (!cv || ui.wsheet !== 'fish') { FL.raf = 0; return; } try { fishDraw(cv, ui.fish || { st: 'idle' }); } catch (x) { /* keep going */ } FL.raf = requestAnimationFrame(step); };
+  FL.raf = requestAnimationFrame(step);
+}
+function fishDraw(cv, f) {
+  const c = cv.getContext('2d'), now = performance.now(), t = now / 1000, st0 = f.st || 'idle', st = st0 === 'quiz' ? 'bite' : st0, el = (now - (f.t0 || now)) / 1000;
+  const se = wSeason(), hr = new Date().getHours(), night = hr >= 19 || hr < 5, R = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
+  c.clearRect(0, 0, 160, 90);
+  const sky = night ? ['#222a5a', '#4a4f8a'] : ['#9ed8f5', '#e6f6ff'];
+  let g = c.createLinearGradient(0, 0, 0, 54); g.addColorStop(0, sky[0]); g.addColorStop(1, sky[1]); c.fillStyle = g; c.fillRect(0, 0, 160, 54);
+  if (night) { R(124, 8, 8, 8, '#fff6c8'); R(127, 7, 6, 8, '#2f3670'); for (let i = 0; i < 9; i++) R((i * 41 + 7) % 150, (i * 13) % 30 + 3, 1, 1, '#fff'); } else R(126, 8, 8, 8, '#fff2a8');
+  if (!night) { R(((t * 3) % 200) - 30, 12, 18, 4, 'rgba(255,255,255,.85)'); R(((t * 3) % 200) - 26, 9, 10, 4, 'rgba(255,255,255,.85)'); R(((t * 2 + 90) % 200) - 30, 22, 14, 3, 'rgba(255,255,255,.7)'); }
+  const tc = { spring: '#5fae6a', summer: '#3f9a5a', autumn: '#d9783a', winter: '#8fa8b8' }[se] || '#4fae66', gc = { spring: '#8fd08a', summer: '#6fbf6a', autumn: '#c9a05a', winter: '#f4f8ff' }[se] || '#6fbf6a';
+  for (let i = 0; i < 10; i++) { const x = i * 17 + 2, hh = 10 + (i * 7) % 6; R(x, 54 - hh, 10, hh, tc); R(x + 2, 54 - hh - 5, 6, 6, tc); if (se === 'winter') R(x + 2, 54 - hh - 5, 6, 2, '#fff'); }
+  g = c.createLinearGradient(0, 54, 0, 90); g.addColorStop(0, '#7cc4ee'); g.addColorStop(1, '#3f86c8'); c.fillStyle = g; c.fillRect(62, 54, 98, 36);
+  R(62, 54, 98, 1, 'rgba(255,255,255,.6)');
+  for (let i = 0; i < 7; i++) R(68 + ((i * 23 + t * 9) % 84), 58 + (i * 7) % 28, 6, 1, 'rgba(255,255,255,.35)');
+  R(0, 54, 64, 36, '#8a6a4a'); R(0, 54, 62, 4, gc); R(56, 58, 8, 32, '#8a6a4a'); R(58, 54, 4, 4, gc); R(8, 70, 4, 2, '#a98462'); R(30, 78, 5, 2, '#6f523a');
+  // Bauer
+  const wag = Math.floor(t * 6) % 2; R(2, 46 + wag, 3, 2, '#2a2a30'); R(4, 47, 9, 7, '#2a2a30'); R(10, 41, 7, 7, '#2a2a30'); R(16, 44, 3, 3, '#3a3a42'); R(11, 39, 2, 3, '#2a2a30'); R(14, 43, 1, 1, '#fff'); R(16, 47, 2, 2, '#ff9fb3'); R(5, 52, 3, 2, '#2a2a30'); R(11, 52, 3, 2, '#2a2a30');
+  // angles and points
+  const fx = 28, fy = 32, hx = fx + 13, hy = fy + 10, B = [106, 57];
+  let th = 60;
+  if (st === 'cast') th = el < .3 ? 60 + 90 * (el / .3) : el < .5 ? 150 - 115 * ((el - .3) / .2) : 35 - 0 * el;
+  else if (st === 'wait' || st === 'miss' || st === 'retract') th = 35;
+  else if (st === 'bite') th = 27 + Math.sin(t * 28) * 3;
+  else if (st === 'reel') th = 35 + 45 * Math.min(1, el / .3);
+  const rad = th * Math.PI / 180, tip = [hx + 26 * Math.cos(rad), hy - 26 * Math.sin(rad)];
+  // farmer
+  R(fx - 1, fy, 14, 2, '#e6c36a'); R(fx + 2, fy - 3, 8, 4, '#e6c36a'); R(fx + 2, fy - 1, 8, 1, '#ff8a8f');
+  R(fx + 2, fy + 2, 8, 6, '#ffd9b8'); R(fx + 8, fy + 4, 1, 2, '#3a2a40'); R(fx + 5, fy + 7, 3, 1, '#e8a58a');
+  R(fx + 1, fy + 8, 10, 8, '#6f8fe0'); R(fx + 3, fy + 8, 2, 3, '#fff6e8'); R(fx + 7, fy + 8, 2, 3, '#fff6e8');
+  R(fx + 9, fy + 9, 5, 3, '#ffd9b8'); R(fx + 2, fy + 16, 3, 6, '#4a5a9a'); R(fx + 7, fy + 16, 3, 6, '#4a5a9a'); R(fx + 1, fy + 21, 5, 1, '#5a3a2a'); R(fx + 7, fy + 21, 5, 1, '#5a3a2a');
+  for (let i = 0; i < 27; i++) R(hx + i * Math.cos(rad), hy - i * Math.sin(rad), i < 10 ? 2 : 1, i < 10 ? 2 : 1, i > 18 ? '#c98b5a' : '#8a5a3a');
+  // bobber and line
+  const ring = (x, y, r, a) => { c.strokeStyle = `rgba(255,255,255,${a})`; c.lineWidth = 1; c.beginPath(); c.ellipse(x, y, r, r * .3, 0, 0, 7); c.stroke(); };
+  let bob = null, sag = 0, fish = null;
+  if (st === 'idle' || st === 'cast' && el < .45) { bob = [tip[0], tip[1] + 10]; }
+  else if (st === 'cast') { const u = Math.min(1, (el - .45) / .55), S = [57, 22]; bob = [S[0] + (B[0] - S[0]) * u, S[1] + (B[1] - S[1]) * u - 30 * Math.sin(Math.PI * u)]; sag = 2; if (u >= 1) ring(B[0], 57, 4, .7); }
+  else if (st === 'wait') { bob = [B[0], B[1] + Math.sin(t * 2) * 1]; sag = 7; const r = (el * 14) % 22; ring(B[0], 57, r, 1 - r / 22); }
+  else if (st === 'bite') { bob = [B[0] + Math.sin(t * 25) * 1, B[1] + 3 + Math.abs(Math.sin(t * 20)) * 3]; sag = 2; const r = (el * 40) % 16; ring(B[0], 57, 5 + r, 1 - r / 16); ring(B[0], 57, 3, .8); }
+  else if (st === 'miss') { bob = [B[0], B[1]]; sag = 8; const r = Math.min(el * 18, 16); ring(B[0], 57, r, Math.max(0, 1 - r / 16)); }
+  else if (st === 'retract') { const u = Math.min(1, el / .45); bob = [B[0] + (tip[0] - B[0]) * u, B[1] + (tip[1] + 10 - B[1]) * u - 20 * Math.sin(Math.PI * u)]; sag = 2; }
+  else if (st === 'reel') { const u = Math.min(1, el / .9), P = [fx + 17, 24]; fish = [B[0] + (P[0] - B[0]) * u, B[1] + (P[1] - B[1]) * u - 26 * Math.sin(Math.PI * u)]; if (u < .35) ring(B[0], 57, u * 40, 1 - u * 2.5); }
+  else if (st === 'got') { fish = [fx + 17, 22]; }
+  const end = bob || fish;
+  if (end && st !== 'got') { c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = .8; c.beginPath(); c.moveTo(tip[0], tip[1]); c.quadraticCurveTo((tip[0] + end[0]) / 2, (tip[1] + end[1]) / 2 + sag, end[0], end[1] - (fish ? 0 : 3)); c.stroke(); }
+  if (bob) { R(bob[0] - 2, bob[1] - 3, 4, 3, '#fff'); R(bob[0] - 2, bob[1], 4, 3, '#ff5a6a'); }
+  if (st === 'wait' || st === 'bite' || st === 'miss') { const sx = st === 'bite' ? B[0] + Math.sin(t * 9) * 4 : B[0] - 16 + Math.sin(t * .9) * 12, sy = st === 'bite' ? 63 : 66 + Math.sin(t * 1.3) * 3; c.fillStyle = 'rgba(30,70,120,.35)'; c.beginPath(); c.ellipse(sx, sy, st === 'bite' ? 7 : 6, 2.6, 0, 0, 7); c.fill(); R(sx + (st === 'bite' ? 7 : 6), sy - 2, 3, 4, 'rgba(30,70,120,.3)'); }
+  if (fish) { const col = FISH[f.id].col; if (col[3] === 'eel') { R(fish[0] - 8, fish[1] - 1, 16, 3, col[0]); R(fish[0] + 6, fish[1] - 2, 3, 3, col[0]); R(fish[0] + 7, fish[1] - 1, 1, 1, '#fff'); } else { R(fish[0] - 8, fish[1] - 4, 3, 8, col[2]); R(fish[0] - 6, fish[1] - 3, 13, 7, col[0]); R(fish[0] - 3, fish[1] + 2, 8, 2, col[1]); R(fish[0] + 4, fish[1] - 2, 2, 2, '#fff'); R(fish[0] + 5, fish[1] - 2, 1, 1, '#3a2a40'); } if (st === 'reel') for (let i = 0; i < 4; i++) R(fish[0] - 9 + i * 6 + Math.sin(t * 20 + i) * 2, fish[1] + 7 + i * 2, 1, 2, 'rgba(255,255,255,.8)'); }
+  if (st0 === 'bite') { const bn = Math.abs(Math.sin(t * 12)) * 3, bx = fx + 3, by = fy - 17 - bn; R(bx, by, 10, 10, '#fff'); R(bx - 1, by + 1, 12, 8, '#fff'); R(bx + 4, by + 1, 2, 5, '#ff7a9a'); R(bx + 4, by + 7, 2, 2, '#ff7a9a'); }
+  if (se === 'winter') for (let i = 0; i < 16; i++) R((i * 37 + t * 6 + i * i) % 160, (t * 14 + i * 23) % 90, 1, 1, '#fff');
+  if (night) { c.fillStyle = 'rgba(15,20,60,.28)'; c.fillRect(0, 0, 160, 90); }
 }
 function fishBody() {
-  const F = farm(), f = ui.fish || { st: 'idle' }, tab = ui.ftab || 'fish';
-  const tabs = `<div class="seg" role="tablist"><button data-a="ftab" data-v="fish" aria-pressed="${tab === 'fish'}">Fishing</button><button data-a="ftab" data-v="book" aria-pressed="${tab === 'book'}">Fish book ${Object.keys(FISH).filter(k => F.fc[k] > 0).length}/${Object.keys(FISH).length}</button></div>`;
+  const F = farm(), f = ui.fish || { st: 'idle' }, tab = ui.ptab || 'fish';
+  const tabs = `<div class="seg" role="tablist"><button data-a="ptab" data-v="fish" aria-pressed="${tab === 'fish'}">Fishing</button><button data-a="ptab" data-v="book" aria-pressed="${tab === 'book'}">Fish book ${Object.keys(FISH).filter(k => F.fc[k] > 0).length}/${Object.keys(FISH).length}</button></div>`;
   if (tab === 'book') {
     const rows = Object.entries(FISH).map(([id, x]) => { const n = F.fc[id] | 0; return n ? `<div class="frow">${fArt(id)}<span>${fName(x)}<br><small>Caught ${n} · ${fishSeasonTxt(x)} · sells ${x.sell}</small></span></div>` : `<div class="frow" style="opacity:.55"><span class="goalico">?</span><span><b>???</b><br><small>${fishSeasonTxt(x)}</small></span></div>`; }).join('');
     return `${tabs}<div class="panel">${rows}<p class="note">${F.fcb ? 'Book complete! ' : 'Catch every fish for a 50 coin bonus. '}New fish also give 3 coins.</p></div>`;
   }
+  const busy = '<button class="btn" disabled>…</button>';
   let msg, btn, card = '';
-  if (f.st === 'idle') { msg = f.note || 'Tap Cast to drop your line. There is no rush.'; btn = '<button class="btn primary" data-a="fcast">Cast</button>'; }
+  if (f.st === 'idle') { msg = f.note || 'Tap Cast to throw your line. There is no rush.'; btn = '<button class="btn primary" data-a="fcast">Cast</button>'; }
+  else if (f.st === 'cast') { msg = 'Here goes…'; btn = busy; }
   else if (f.st === 'wait') { msg = 'Waiting… watch the bobber.'; btn = '<button class="btn" data-a="freel">Pull in</button>'; }
   else if (f.st === 'bite') { msg = '<b>Something bit! Tap now!</b>'; btn = '<button class="btn primary" data-a="freel">Reel in!</button>'; }
-  else if (f.st === 'miss') { msg = 'It got away… no worries.'; btn = '<button class="btn primary" data-a="fcast">Cast again</button>'; }
+  else if (f.st === 'retract') { msg = 'Reeling back in…'; btn = busy; }
+  else if (f.st === 'reel') { msg = 'Got one!'; btn = busy; }
+  else if (f.st === 'quiz') { const x = FISH[f.id]; msg = `<b>Hooked!</b> How do you read <b lang="ja" style="font-size:1.3rem">${x.jp}</b>? <small>(${x.n})</small>`; btn = `<div class="fq">${f.opts.map((o, i) => `<button class="btn" data-a="fans" data-i="${i}"><span lang="ja">${FISH[o].ro}</span> <small>${kanaToRo(FISH[o].ro)}</small></button>`).join('')}</div>`; }
+  else if (f.st === 'miss') { const x = FISH[f.id]; msg = f.wrong ? `It slipped off! <b lang="ja">${x.jp}</b> is read <b lang="ja">${x.ro}</b> <small>${kanaToRo(x.ro)}</small>. Next time!` : 'It got away… no worries.'; btn = '<button class="btn primary" data-a="fcast">Cast again</button>'; }
   else { const x = FISH[f.id]; msg = f.new ? '<b>New fish!</b>' + (f.book ? ' Book complete, +50 coins!' : ' +3 coins') : 'Nice catch!'; btn = '<button class="btn primary" data-a="fcast">Cast again</button>'; card = `<div class="frow fcard">${fArt(f.id)}<span><b lang="ja" style="font-size:1.4rem">${x.jp}</b>${fro(x.jp, x.ro)}<br><small>${x.n} · sells ${x.sell}</small></span></div>`; }
-  const bob = f.st === 'wait' || f.st === 'bite';
-  return `${tabs}<div class="panel"><div class="fpond ${bob ? 'on' : ''} ${f.st === 'bite' ? 'bite' : ''}"><span class="fb"></span></div><p class="note" style="margin:8px 0">${msg}</p>${card}${btn}</div>`;
+  const qt = `<p class="note" style="margin-top:10px"><button class="btn" data-a="fqtog" aria-pressed="${F.fq !== false}">Reading quiz: ${F.fq === false ? 'Off' : 'On'}</button></p>`;
+  return `${tabs}<div class="panel"><canvas id="fishcv" class="fcv" width="160" height="90" aria-label="Fishing scene"></canvas><p class="note" style="margin:8px 0">${msg}</p>${card}${btn}${f.st === 'quiz' ? '' : qt}</div>`;
 }
 const fishPane = () => `<div id="fishbox">${fishBody()}</div>`;
 const WANI_R = [[1, 19], [2, 19], [3, 19], [4, 19], [1, 20], [2, 20], [3, 20], [4, 20], [5, 20], [6, 20], [7, 20], [8, 20], [9, 20], [10, 20]];
@@ -3251,6 +3324,7 @@ const FURN = {
   barrel: { n: 'Barrel', jp: 'たる', ro: 'taru', w: 1, h: 1, p: 18 },
   candle: { n: 'Candle stand', jp: 'ろうそく', ro: 'rōsoku', w: 1, h: 1, p: 20 },
   dogbed: { n: 'Dog bed', jp: 'ベッド', ro: 'beddo', w: 1, h: 1, p: 25 },
+  tank: { n: 'Fish tank', jp: '水槽', ro: 'すいそう', w: 2, h: 1, p: 160, up: 1 },
   lamp: { n: 'Floor lamp', jp: 'ランプ', ro: 'ranpu', w: 1, h: 1, p: 35, up: 1 },
   tree: { n: 'Potted tree', jp: '木', ro: 'き', w: 1, h: 1, p: 35, up: 1 },
   bench: { n: 'Bench', jp: 'ベンチ', ro: 'benchi', w: 2, h: 1, p: 36 },
@@ -3288,7 +3362,7 @@ function hMkSlots(n) { const seg = 4 + n, sd = side => [...Array(seg).keys()].ma
 function hApplyEx() { const n = Math.min(3, farm().hm.ex | 0); IHOUSE = IHOUSE0.slice(0, 9).concat(Array(n * 2).fill('W.............W'), IHOUSE0.slice(9)); HSLOTS = hMkSlots(n); I.hst = null; }
 const hSlotAt = (px, py) => HSLOTS.find(q => Math.abs(px - q.cx) <= q.w / 2 && Math.abs(py - q.cy) <= q.h / 2);
 const hPlacedCount = id => { const hm = farm().hm; return hm.pl.filter(q => q.i === id).length + Object.values(hm.wall).filter(v => v === id).length; };
-const HFLAV = { maneki: 'Good fortune!', tstat: 'A cheeky grin.', bonsai: 'Calm and patient.', w_fuji: 'Fuji-san!', w_fan: 'Elegant.', w_sakura: 'Sakura season!', w_banner: 'A cheerful banner.', w_window: 'Nice view.', w_land: 'A peaceful landscape.', w_bauer: 'Such a good boy!', w_shield: 'Ready for adventure.', w_swords: 'For brave heroes.', w_antlers: 'A fine trophy.', w_clock: 'Tick tock.', w_map: 'Where to next?', w_tapestry: 'A mighty dragon!', w_lantern: 'A warm red glow.', w_mirror: 'Looking good!', w_potion: 'Mysterious brews.', w_wreath: 'So festive.', w_moon: 'Goodnight, moon.', chair: 'So comfy!', stool: 'A sturdy little stool.', bench: 'Room for two.', candle: 'The flame flickers.', dogbed: 'Bauer approves!', lamp: 'A warm glow.', crystal: 'It hums softly…', armor: 'Standing guard.', harp: 'A gentle tune.', tank: 'Little fish swim by.', globe: 'The whole world!', shelf: 'So many stories.', plant: 'Fresh and green.', tree: 'Growing nicely.', barrel: 'Smells of oak.' };
+const HFLAV = { tank: 'Blub blub.', maneki: 'Good fortune!', tstat: 'A cheeky grin.', bonsai: 'Calm and patient.', w_fuji: 'Fuji-san!', w_fan: 'Elegant.', w_sakura: 'Sakura season!', w_banner: 'A cheerful banner.', w_window: 'Nice view.', w_land: 'A peaceful landscape.', w_bauer: 'Such a good boy!', w_shield: 'Ready for adventure.', w_swords: 'For brave heroes.', w_antlers: 'A fine trophy.', w_clock: 'Tick tock.', w_map: 'Where to next?', w_tapestry: 'A mighty dragon!', w_lantern: 'A warm red glow.', w_mirror: 'Looking good!', w_potion: 'Mysterious brews.', w_wreath: 'So festive.', w_moon: 'Goodnight, moon.', chair: 'So comfy!', stool: 'A sturdy little stool.', bench: 'Room for two.', candle: 'The flame flickers.', dogbed: 'Bauer approves!', lamp: 'A warm glow.', crystal: 'It hums softly…', armor: 'Standing guard.', harp: 'A gentle tune.', tank: 'Little fish swim by.', globe: 'The whole world!', shelf: 'So many stories.', plant: 'Fresh and green.', tree: 'Growing nicely.', barrel: 'Smells of oak.' };
 const HFLOOR = [
   { n: 'Pine', sw: '#cfa475', c: ['#cfa475', '#d6ab7c', '#a77a4e', '#b98a5a'] },
   { n: 'Dark oak', sw: '#8a6040', c: ['#8a6040', '#946a46', '#5e4029', '#6e4c33'] },
@@ -3341,6 +3415,12 @@ function furnArt(c, id, x, y, t) {
     case 'barrel': sh(12); wR(c, x + 3, y + 3, 10, 12, K2); wR(c, x + 4, y + 2, 8, 2, K1); wR(c, x + 3, y + 5, 10, 1, '#4a4a58'); wR(c, x + 3, y + 11, 10, 1, '#4a4a58'); wR(c, x + 5, y + 3, 1, 12, K1); break;
     case 'candle': { sh(8); wR(c, x + 7, y + 7, 2, 7, '#8a6a3a'); wR(c, x + 4, y + 13, 8, 2, '#8a6a3a'); wR(c, x + 5, y + 5, 6, 2, '#c99a3a'); wR(c, x + 6, y + 1, 4, 5, '#fff1d6'); const f = Math.sin(t * 9 + x) > 0 ? 0 : 1; wR(c, x + 7, y - 2 + f, 2, 3, '#ffb84a'); wR(c, x + 7, y - 1 + f, 2, 1, '#fff2a0'); break; }
     case 'dogbed': wR(c, x + 1, y + 14, 14, 2, 'rgba(60,40,70,.25)'); wR(c, x + 1, y + 8, 14, 7, '#7a5a9a'); wR(c, x + 3, y + 7, 10, 4, '#a98bc8'); wR(c, x + 4, y + 9, 8, 3, '#c8b2e0'); wR(c, x + 6, y + 10, 4, 1, '#fff'); wR(c, x + 5, y + 9, 1, 3, '#fff'); wR(c, x + 10, y + 9, 1, 3, '#fff'); break;
+    case 'tank': { sh(30); wR(c, x + 1, y + 4, 30, 11, K2); wR(c, x + 1, y + 4, 30, 2, K1); wR(c, x + 3, y + 13, 3, 3, K3); wR(c, x + 26, y + 13, 3, 3, K3);
+      wR(c, x, y - 15, 32, 19, '#e6f6ff'); wR(c, x + 1, y - 14, 30, 17, '#8fd0f0'); wR(c, x + 1, y - 14, 30, 2, '#b8e4f8'); wR(c, x + 1, y + 1, 30, 2, '#d8c8a0'); wR(c, x + 4, y - 4, 1, 5, '#3f9a5a'); wR(c, x + 5, y - 6, 1, 7, '#5fae6a'); wR(c, x + 25, y - 3, 1, 4, '#5fae6a'); wR(c, x + 14, y, 3, 2, '#a8a8b8');
+      const F0 = farm(), ids = Object.keys(FISH).filter(k => (F0.fc[k] | 0) > 0).sort((a, b) => F0.fc[b] - F0.fc[a]).slice(0, 4), list = ids.length ? ids : ['kingyo', 'kingyo'];
+      list.forEach((id, i) => { const col = FISH[id].col, ph = t * (.5 + i * .13) + i * 2, fxp = x + 5 + (Math.sin(ph) * .5 + .5) * 19, fyp = y - 11 + i * 3 + Math.sin(t * 2 + i), dir = Math.cos(ph) > 0 ? 1 : -1;
+        if (col[3] === 'eel') { wR(c, fxp - 3, fyp, 8, 2, col[0]); wR(c, fxp + (dir > 0 ? 4 : -3), fyp, 1, 1, '#fff'); } else { wR(c, fxp, fyp, 5, 3, col[0]); wR(c, dir > 0 ? fxp - 2 : fxp + 5, fyp, 2, 3, col[2]); wR(c, dir > 0 ? fxp + 3 : fxp + 1, fyp, 1, 1, '#3a2a40'); } });
+      wR(c, x + 27, y - 14 + ((t * 7) % 14), 1, 1, '#fff'); wR(c, x + 28, y - 14 + ((t * 7 + 6) % 14), 1, 1, '#fff'); break; }
     case 'lamp': sh(8); wR(c, x + 7, y - 4, 2, 17, K3); wR(c, x + 4, y + 13, 8, 2, K3); wR(c, x + 3, y - 9, 10, 6, '#ffe58a'); wR(c, x + 4, y - 10, 8, 1, '#fff2b0'); wR(c, x + 3, y - 4, 10, 1, '#c9a24a'); break;
     case 'chair': sh(14); wR(c, x + 2, y + 1, 12, 9, '#a53f4f'); wR(c, x + 3, y + 2, 10, 6, '#c0545f'); wR(c, x + 1, y + 6, 3, 8, '#8a2f3f'); wR(c, x + 12, y + 6, 3, 8, '#8a2f3f'); wR(c, x + 4, y + 9, 8, 5, '#d9636f'); wR(c, x + 2, y + 14, 2, 2, K3); wR(c, x + 12, y + 14, 2, 2, K3); break;
     case 'bench': wR(c, x + 1, y + 14, 30, 2, 'rgba(60,40,70,.25)'); wR(c, x + 1, y + 5, 30, 4, K1); wR(c, x + 1, y + 5, 30, 1, '#c58f62'); wR(c, x + 1, y + 9, 30, 2, K2); wR(c, x + 3, y + 11, 3, 4, K3); wR(c, x + 26, y + 11, 3, 4, K3); break;
@@ -4020,7 +4100,7 @@ document.addEventListener('click', e => {
   if (a === 'hsel') { const id = el.dataset.id; if (FURN[id]) { I.hedit = { sel: id }; if (!wWide()) ui.wsheet = null; render(); } return; }
   if (a === 'fcast') { fishCast(); return; }
   if (a === 'freel') { fishReel(); return; }
-  if (a === 'ftab') { ui.ftab = el.dataset.v; fishUp(); return; }
+  if (a === 'ptab') { ui.ptab = el.dataset.v; fishUp(); return; }
   if (a === 'mchat') { const F = farm(), v = tvNow(F); if (v) { ui.mline = (ui.mline | 0) + 1 + Math.floor(Math.random() * 3); if (!v.c) { v.c = 1; S.g.bonus = (S.g.bonus || 0) + 4; gSave(); farmSave(); gToast('ありがとう！', 'A small gift: +4 coins'); } } render(); return; }
   if (a === 'hbuy') { const id = el.dataset.id, d = FURN[id], hm = farm().hm; if (d && fSpend(d.p)) { hm.own[id] = (hm.own[id] | 0) + 1; hm.v++; farmSave(); gToast(d.jp, 'Bought: ' + d.n.toLowerCase()); } render(); return; }
   if (a === 'hex') { const hm = farm().hm, ex = hm.ex | 0; if (ex < 3 && fSpend([120, 250, 400][ex])) { hm.ex = ex + 1; hm.v++; farmSave(); const lowY = W.py >= 8.5 * WT, lowD = W.dy >= 8.5 * WT; hApplyEx(); W.cv.height = IHOUSE.length * WT; if (W.cv.closest('.whost')) W.cv.closest('.whost').style.setProperty('--wr', (WCOLS / IHOUSE.length).toFixed(3)); W.cx = W.cv.getContext('2d'); W.cx.imageSmoothingEnabled = false; if (lowY) W.py += 32; if (lowD) W.dy += 32; W.path = []; W.after = null; gToast('ひろい', 'The room grew!'); } render(); return; }
@@ -4046,6 +4126,9 @@ document.addEventListener('click', e => {
   if (a === 'fen') { ui.farmEn = !ui.farmEn; render(); return; }
   if (a === 'fdeliver') { farmDeliver(+el.dataset.i); return; }
   if (a === 'fgoal') { farmGoal(el.dataset.k, +el.dataset.j); return; }
+  if (a === 'hontog') { const F = farm(); F.hOn = F.hOn === false ? true : false; farmSave(); render(); return; }
+  if (a === 'fqtog') { const F = farm(); F.fq = F.fq === false ? true : false; farmSave(); fishUp(); return; }
+  if (a === 'fans') { const f = ui.fish; if (!f || f.st !== 'quiz') return; if (f.opts[+el.dataset.i] === f.id) fishLand(f); else { f.wrong = 1; fSet(f, 'miss'); fishUp(); } return; }
   if (a === 'fup') { farmUp(el.dataset.k); return; }
   if (a === 'fwords') { farmWords(); return; }
   if (a === 'fsell') { farmSell(el.dataset.id); return; }
